@@ -1,0 +1,9 @@
+# raw and derived data — too large for git, regenerable from src/
+data/
+*.jsonl
+*.parquet
+fetch.log
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

@@ -1,0 +1,171 @@
+# Project notes — BacDive genotype-to-phenotype
+
+Rotation project, Tong Wang lab (SIM Lab), Purdue. Started Nov 2026.
+
+## Question
+
+Can microbial phenotypes — metabolite utilization and antibiotic
+susceptibility — be predicted from genome sequence, and does a protein
+language model representation beat protein-family presence/absence?
+
+Hypothesis: embeddings help where resistance/utilization depends on *which
+variant* of a gene is present (point mutations, allele differences), and tie
+with presence/absence where the trait depends on simply having the gene.
+
+## Prior work to position against
+
+- Karlsen et al. 2023, FEMS Microbiol Rev, 10.1093/femsre/fuad030 — the review
+  Wang sent. Methods survey, food-industry focus.
+- Koblitz et al. 2025, Commun Biol, 10.1038/s42003-025-08313-3 — DSMZ group.
+  Random Forest on Pfam presence/absence, 8 traits (oxygen tolerance, motility,
+  Gram stain, spore formation, growth temperature). Wrote 50,396 predicted
+  values back into BacDive. Does NOT cover metabolite utilization or AMR.
+- Li, Selim & Kuehn 2023, PLOS Comput Biol, 10.1371/journal.pcbi.1011705 —
+  carbon utilization from gene content, using BacDive (4,397 strains), KEGG
+  ortholog presence/absence, random forest, out-of-clade splits. Code:
+  github.com/zeqianli/CarbonUtilization. **Closest prior work — overlaps
+  heavily with the classical arm of this project. Ask Wang about this.**
+- AMR ML benchmark 2024, PMC11070729 — 78 species–antibiotic datasets,
+  phylogeny-aware folds. Beta-lactams predict worst.
+
+## Data provenance
+
+Source: BacDive REST API via the `bacdive` Python package (API v2).
+
+- Database size at time of fetch: 100,866 strains / 22,125 type strains
+  (bacdive.dsmz.de homepage, Nov 2026).
+- BacDive IDs are sparse AND blocky. Probed layout (Nov 2026):
+
+      1 - ~34,000          populated   (23,928 records)
+      ~34,000 - 95,000     EMPTY       (~61k dead IDs)
+      ~100,000 - ~175,000  populated   (the bulk of the database)
+      185,000+             empty
+
+  ~101k strains over ~175k IDs. Naively looping 1..180,000 wastes ~610
+  requests on the dead block; fetch the two live ranges instead.
+- Note: `client.search()` returns the number of IDs *requested*, not the
+  number found. Only `client.retrieve()` tells you what actually exists.
+- Fetched into `data/raw_strains.jsonl`, one JSON record per line.
+- **Release identifier**: each record carries a `General.doi` field of the form
+  `10.13145/bacdive<ID>.<YYYYMMDD>.<n>` — the date encodes the release. Record
+  the release used in the methods section. Re-fetching only adds *new* IDs;
+  corrections to existing records are NOT picked up, so delete and refetch
+  clean before finalizing a dataset.
+- `client.excludePredictions()` is applied: Koblitz's ML-predicted values are
+  excluded, so labels are measurements only. Keep this — training on another
+  model's output would mean learning to imitate it.
+
+## Record structure (API v2)
+
+Gotchas found the hard way:
+
+- Genome accessions: `Sequence information` → `Genome sequences` (capital G,
+  plural) → `INSDC accession` (e.g. `GCA_003269275`). API v2 changed this
+  structure; older docs and the R package show different names.
+- A strain can have several assemblies; entries also carry `assembly level`
+  (contig/scaffold/complete), `BV-BRC accession`, and a `score`.
+- `Physiology and metabolism` → `antibiotic resistance` entries have
+  `metabolite`, `is resistant`, `is sensitive`. There is **no** `is antibiotic`
+  field — filtering on it silently returns nothing.
+- `antibiogram` entries are flat dicts of antibiotic → inhibition zone in mm,
+  as strings, including ranges like `"10-12"`. Needs real parsing.
+- API strip sections are named `API <panel>` (e.g. `API rID32STR`).
+- Most strains are missing most sections. All parsers return `[]`/`None`
+  rather than raising.
+
+## Audit — full database (102,187 records, Nov 2026 release)
+
+Fetched 102,187 records; BacDive's homepage reports 100,866 strains, so the
+dump is complete.
+
+```
+strains                 102,187
+with genome accession    19,639  (19%)
+type strains             22,126
+distinct genera           4,145
+
+metabolite utilization   any  30,314   with genome  11,144
+API tests                any  24,738   with genome   6,980
+antibiotic resistance    any   6,870   with genome   2,494
+antibiogram              any     277   with genome     120
+```
+
+**Genome coverage is 19%, not the ~70% seen in the IDs 1-500 pilot.** Low
+BacDive IDs are the oldest, best-characterised DSMZ strains. Never quote
+pilot rates.
+
+### Metabolite utilization — the strong arm
+
+769,642 (strain, metabolite) pairs after normalisation; 18,613 (2.4%) dropped
+because sources disagreed. 907 distinct compounds, 88 pass the thresholds
+(>=500 strains, >=10% minority class, >=10 genera).
+
+```
+nitrate      2907+ / 4054-   1674 genera / 349 families
+maltose      3915+ / 2586-   1519 / 332
+esculin      3551+ / 2703-   1401 / 295
+sucrose      3510+ / 2376-   1419 / 330
+D-mannitol   1956+ / 3545-   1186 / 272
+```
+
+Comparison: Kuehn et al. used 4,397 strains total. Top traits here have
+4,000-7,000 strains each across 1,000+ genera.
+
+### Antibiotic resistance — thin, but a different regime
+
+25,506 pairs, only 43 conflicts. 241 antibiotics, 8 pass thresholds:
+
+```
+chloramphenicol  130+ / 478-   362 genera
+tetracycline     169+ / 408-   328
+ampicillin       207+ / 364-   342
+kanamycin        236+ / 308-   321
+gentamicin       196+ / 342-   318
+streptomycin     222+ / 296-   312
+erythromycin     120+ / 384-   285
+0129 (vibriostatic agent, not a clinical antibiotic)  877+ / 507-  347
+```
+
+~500-600 strains per drug is tiny next to clinical AMR-ML datasets (tens of
+thousands of genomes). **But 300+ genera per drug**, where existing work is
+near-exclusively deep-within-species on clinical pathogens.
+
+This reframes the AMR arm. Competing with ResFinder on clinical isolates is
+a losing proposition. The question BacDive can uniquely answer is whether
+resistance prediction generalises ACROSS genera at all — the 2024 benchmark
+found cross-genera gene transfer is rare (8 genes across distantly related
+species). No other dataset has this breadth.
+
+### Open data issues
+
+- `glucose` (n=4288) and `D-glucose` (n=4817) are separate rows. Also case
+  variants in antibiotics (`Lincomycin`/`lincomycin`, `Oxacillin`/`oxacillin`,
+  `penicillin`/`penicillin g`). Case folding is safe; merging stereoisomer or
+  near-synonym names is a judgement call that must be documented.
+- Conflict rule currently used: a (strain, analyte) pair is kept only if all
+  observations agree; contradictory pairs are dropped and counted. Conservative
+  — a contradictory label is noise in training and worse in the test set.
+- `+/-` ('variable') utilization values are dropped, not guessed at.
+
+## Plan
+
+1. Full audit on all ~101k strains → per-trait table (n, pos/neg, n_genera).
+2. **Email Wang with that table.** Ask: (a) Kuehn et al. overlap — reproduce
+   and extend, or different angle? (b) GPU/cluster access?
+3. Pick target traits: enough strains, balanced, wide genus spread.
+4. Download protein FASTA per accession from NCBI (`ncbi-datasets-cli`).
+   Record attrition from dead/withdrawn accessions.
+5. Baseline: Pfam presence/absence → random forest, per trait. Three splits —
+   random, held-out-genus, held-out-family. Report MCC and balanced accuracy,
+   never plain accuracy. The random-vs-held-out gap is the first real result.
+6. ESM-2 embeddings of selected resistance-relevant protein families, same
+   classifier and splits, compared against step 5.
+
+Steps 1–5 are rotation-sized. Step 6 is the novel part.
+
+## Environment
+
+- miniforge + mamba, env `g2p`, Python 3.11
+- Local GPU: RTX 3090, 24 GB — enough for ESM-2 650M inference (fp16) and
+  probably 3B inference. Cache embeddings to disk; they are deterministic.
+- Compute is not the bottleneck. Data availability is.

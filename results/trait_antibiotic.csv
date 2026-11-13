@@ -1,0 +1,242 @@
+antibiotic,n,n_pos,n_genera,n_families,n_neg,minority_frac,usable
+"0129 (2,4-Diamino-6,7-di-iso-propylpteridine phosphate)",1384,877,347,119,507,0.3663294797687861,True
+chloramphenicol,608,130,362,160,478,0.2138157894736842,True
+tetracycline,577,169,328,143,408,0.292894280762565,True
+ampicillin,571,207,342,146,364,0.36252189141856395,True
+kanamycin,544,236,321,136,308,0.4338235294117647,True
+gentamicin,538,196,318,134,342,0.3643122676579926,True
+streptomycin,518,222,312,136,296,0.42857142857142855,True
+erythromycin,504,120,285,132,384,0.23809523809523808,True
+novobiocin,368,96,197,94,272,0.2608695652173913,False
+vancomycin,364,128,243,121,236,0.3516483516483517,False
+rifampicin,344,56,235,111,288,0.16279069767441862,False
+nalidixic acid,339,126,192,96,213,0.37168141592920356,False
+neomycin,334,138,223,110,196,0.41317365269461076,False
+penicillin g,297,125,200,99,172,0.4208754208754209,False
+polymyxin b,278,128,178,84,150,0.460431654676259,False
+lincomycin,238,118,170,84,120,0.4957983193277311,False
+penicillin,223,94,154,80,129,0.42152466367713004,False
+carbenicillin,211,42,145,69,169,0.1990521327014218,False
+ciprofloxacin,210,46,132,79,164,0.21904761904761905,False
+amikacin,152,48,102,59,104,0.3157894736842105,False
+norfloxacin,141,41,111,66,100,0.2907801418439716,False
+tobramycin,139,50,97,50,89,0.3597122302158273,False
+cefazolin,127,25,59,39,102,0.1968503937007874,False
+amoxicillin,127,40,90,57,87,0.31496062992125984,False
+trimethoprim,112,55,88,58,57,0.49107142857142855,False
+ceftriaxone,109,16,86,56,93,0.14678899082568808,False
+sulfamethoxazole,108,54,87,59,54,0.5,False
+bacitracin,108,58,88,55,50,0.46296296296296297,False
+Nystatin,104,104,32,19,0,0.0,False
+clindamycin,103,49,85,52,54,0.47572815533980584,False
+ofloxacin,99,22,81,54,77,0.2222222222222222,False
+piperacillin,90,23,60,44,67,0.25555555555555554,False
+ceftazidime,84,36,54,39,48,0.42857142857142855,False
+cefotaxime,84,17,68,43,67,0.20238095238095238,False
+cephalothin,82,21,62,39,61,0.25609756097560976,False
+Oxacillin,80,80,24,15,0,0.0,False
+minocycline,78,18,60,48,60,0.23076923076923078,False
+doxycycline,77,20,54,37,57,0.2597402597402597,False
+oxacillin,70,52,59,41,18,0.2571428571428571,False
+Teicoplanin,69,69,20,12,0,0.0,False
+oleandomycin,69,20,55,27,49,0.2898550724637681,False
+Lincomycin,67,67,21,13,0,0.0,False
+nitrofurantoin,66,16,57,36,50,0.24242424242424243,False
+Bacitracin,65,65,20,11,0,0.0,False
+aztreonam,65,43,45,39,22,0.3384615384615385,False
+cefuroxime,64,19,44,36,45,0.296875,False
+Penicillin G,62,62,19,11,0,0.0,False
+Clindamycin,60,60,16,10,0,0.0,False
+cefoperazone,60,7,48,39,53,0.11666666666666667,False
+Quinupristin/Dalfopristin,59,59,17,10,0,0.0,False
+Vancomycin,59,59,20,11,0,0.0,False
+cefoxitin,56,16,39,27,40,0.2857142857142857,False
+spectinomycin,53,15,43,33,38,0.2830188679245283,False
+imipenem,52,4,28,25,48,0.07692307692307693,False
+Linezolid,52,52,12,5,0,0.0,False
+Aztreonam,50,50,15,12,0,0.0,False
+Ampicillin,50,50,15,10,0,0.0,False
+cefalotin,49,8,38,27,41,0.16326530612244897,False
+cephalexin,49,13,41,29,36,0.2653061224489796,False
+clarithromycin,47,10,34,25,37,0.2127659574468085,False
+colistin,45,23,36,30,22,0.4888888888888889,False
+Cefalotin,42,42,12,8,0,0.0,False
+fusidate,41,9,36,30,32,0.21951219512195122,False
+Cefazolin,41,41,13,9,0,0.0,False
+co-trimoxazole,40,9,29,23,31,0.225,False
+cephradine,39,11,34,23,28,0.28205128205128205,False
+troleandomycin,36,15,29,26,21,0.4166666666666667,False
+clavulanic acid,34,9,26,24,25,0.2647058823529412,False
+Pipemidic acid,34,34,12,10,0,0.0,False
+Nitrofurantoin,32,32,9,8,0,0.0,False
+lithium chloride,31,14,26,23,17,0.45161290322580644,False
+Ticarcillin,30,30,9,5,0,0.0,False
+cefepime,30,4,21,19,26,0.13333333333333333,False
+rifamycin sv,29,16,25,24,13,0.4482758620689655,False
+netilmycin,29,3,18,16,26,0.10344827586206896,False
+furazolidone,28,10,27,24,18,0.35714285714285715,False
+metronidazole,28,17,25,20,11,0.39285714285714285,False
+nystatin,28,21,26,18,7,0.25,False
+potassium tellurite,28,16,23,21,12,0.42857142857142855,False
+Colistin,27,27,11,9,0,0.0,False
+sulbactam,26,6,24,23,20,0.23076923076923078,False
+polymyxin,26,7,19,15,19,0.2692307692307692,False
+tetrazolium violet,26,13,23,21,13,0.5,False
+acetylspiramycin,26,4,24,17,22,0.15384615384615385,False
+Mezlocillin,25,25,8,5,0,0.0,False
+tetrazolium blue,25,12,21,21,13,0.48,False
+oxytetracycline,25,5,23,22,20,0.2,False
+guanidinium chloride,25,9,22,20,16,0.36,False
+sodium bromate,24,8,21,18,16,0.3333333333333333,False
+cefotaxime sodium,23,3,22,13,20,0.13043478260869565,False
+Ceftriaxone,23,23,10,7,0,0.0,False
+Cefotaxime,23,23,8,6,0,0.0,False
+Norfloxacin,23,23,8,6,0,0.0,False
+niaproof,22,4,19,18,18,0.18181818181818182,False
+ticarcillin,22,5,13,13,17,0.22727272727272727,False
+cloxacillin,22,18,17,16,4,0.18181818181818182,False
+levofloxacin,22,4,18,15,18,0.18181818181818182,False
+sulfamethoxydiazine,21,9,20,16,12,0.42857142857142855,False
+sodium butyrate,21,12,19,17,9,0.42857142857142855,False
+Colistin sulphate,21,21,7,7,0,0.0,False
+Erythromycin,20,20,12,8,0,0.0,False
+azithromycin,19,8,18,14,11,0.42105263157894735,False
+Kanamycin,19,19,10,8,0,0.0,False
+1 % sodium lactate,19,13,16,14,6,0.3157894736842105,False
+Tetracycline,19,19,6,3,0,0.0,False
+vibriostat,18,15,9,8,3,0.16666666666666666,False
+midecamycin,18,3,17,16,15,0.16666666666666666,False
+Amikacin,18,7,17,13,11,0.3888888888888889,False
+Chloramphenicol,18,18,7,4,0,0.0,False
+roxithromycin,17,4,16,14,13,0.23529411764705882,False
+fosfomycin,17,10,13,13,7,0.4117647058823529,False
+meropenem,17,3,14,13,14,0.17647058823529413,False
+optochin,17,12,10,8,5,0.29411764705882354,False
+tazobactam,16,3,15,14,13,0.1875,False
+lysostaphin,16,8,6,4,8,0.5,False
+Ceftazidime,15,15,5,5,0,0.0,False
+cefixime,14,11,7,6,3,0.21428571428571427,False
+Ofloxacin,14,14,7,5,0,0.0,False
+linezolid,13,5,9,9,8,0.38461538461538464,False
+teicoplanin,13,2,10,10,11,0.15384615384615385,False
+apramycin,12,6,10,10,6,0.5,False
+Fosfomycin,12,12,7,6,0,0.0,False
+Trimethoprim-sulfamethoxazole (1:19),11,11,6,6,0,0.0,False
+cycloheximide,11,10,10,10,1,0.09090909090909091,False
+moxifloxacin,11,4,6,6,7,0.36363636363636365,False
+chlortetracyclin,11,4,9,8,7,0.36363636363636365,False
+Moxifloxacin,11,11,5,3,0,0.0,False
+Piperacillin/Tazobactam,11,11,4,3,0,0.0,False
+Cefiderocol,10,10,3,3,0,0.0,False
+sulfisoxazole,10,3,9,9,7,0.3,False
+Polymyxin B,10,10,7,5,0,0.0,False
+cephalosporin,9,5,8,7,4,0.4444444444444444,False
+cefadroxil,8,4,5,4,4,0.5,False
+Gentamycin,8,8,6,5,0,0.0,False
+sodium chloride,8,4,6,6,4,0.5,False
+sulfamerazine,8,2,8,7,6,0.25,False
+lomefloxacin,8,2,8,8,6,0.25,False
+Neomycin,7,7,7,6,0,0.0,False
+(-)-anisomycin,7,0,6,4,7,0.0,False
+ertapenem,7,0,6,4,7,0.0,False
+d-serine,7,2,7,7,5,0.2857142857142857,False
+hygromycin,6,4,4,4,2,0.3333333333333333,False
+Ciprofloxacin,6,6,1,1,0,0.0,False
+tigecycline,6,0,5,4,6,0.0,False
+D-serine,6,2,6,6,4,0.3333333333333333,False
+methicillin,6,5,5,5,1,0.16666666666666666,False
+spiramycin II,6,0,6,4,6,0.0,False
+sulfonamide,5,2,4,4,3,0.4,False
+amphotericin b,5,3,5,5,2,0.4,False
+Rifampicin,5,5,4,4,0,0.0,False
+salinomycin,5,3,3,3,2,0.4,False
+mezlocillin,5,1,4,4,4,0.2,False
+oxolinate,4,2,4,4,2,0.5,False
+sodium formate,4,2,2,2,2,0.5,False
+Vibriostatic agent O/129,4,1,3,3,3,0.25,False
+thiostrepton,4,1,4,4,3,0.25,False
+cefuroxime sodium,4,2,4,4,2,0.5,False
+cefprozil,4,0,2,2,4,0.0,False
+spiramycin,4,1,3,3,3,0.25,False
+cefaclor,3,1,3,3,2,0.3333333333333333,False
+sulfamethizole,3,2,3,3,1,0.3333333333333333,False
+pristinamycin,3,1,2,2,2,0.3333333333333333,False
+Doxycycline,3,3,3,2,0,0.0,False
+neomycin sulfate,3,1,3,3,2,0.3333333333333333,False
+Imipenem,3,3,3,2,0,0.0,False
+enoxacin,3,1,3,3,2,0.3333333333333333,False
+enrofloxacin,3,1,3,3,2,0.3333333333333333,False
+ethambutol,3,2,3,3,1,0.3333333333333333,False
+fleroxacin,3,2,3,3,1,0.3333333333333333,False
+macrolide antibiotic,3,0,3,3,3,0.0,False
+sulfathiazole,3,1,3,3,2,0.3333333333333333,False
+ramoplanin,2,0,2,2,2,0.0,False
+rifabutin,2,0,1,1,2,0.0,False
+sphingomyelin,2,2,1,1,0,0.0,False
+sulfadimethoxine,2,1,2,2,1,0.5,False
+sodium lactate,2,1,2,2,1,0.5,False
+puromycin,2,0,2,2,2,0.0,False
+rifamycin,2,1,2,2,1,0.5,False
+sisomycin,2,2,1,1,0,0.0,False
+virginiamycin,2,1,2,2,1,0.5,False
+capreomycin,2,1,1,1,1,0.5,False
+netilmicin,2,0,2,2,2,0.0,False
+gramicidin s,2,0,1,1,2,0.0,False
+medicamycin,2,0,2,2,2,0.0,False
+Tigecycline,2,2,2,2,0,0.0,False
+Meropenem,2,2,2,2,0,0.0,False
+doripenem,2,0,1,1,2,0.0,False
+natamycin,2,2,2,2,0,0.0,False
+d-cycloserine,2,1,2,2,1,0.5,False
+desferrioxamine,2,0,1,1,2,0.0,False
+aminoglycoside antibiotic,2,1,2,2,1,0.5,False
+paromomycin sulfate,2,0,2,2,2,0.0,False
+colistin sulfate,2,2,1,1,0,0.0,False
+cefamandole,2,1,2,2,1,0.5,False
+Gentamicin,2,2,2,2,0,0.0,False
+cefaloridine,2,1,2,2,1,0.5,False
+cefotetan,2,2,1,1,0,0.0,False
+piperacillin + tazobactam,1,1,1,1,0,0.0,False
+cefotiam,1,0,1,1,1,0.0,False
+sulfate,1,0,1,1,1,0.0,False
+sulfanilamide,1,1,1,1,0,0.0,False
+sulfisomidine,1,0,1,1,1,0.0,False
+actinomycin d,1,0,1,1,1,0.0,False
+bleomycin,1,0,1,1,1,0.0,False
+biphenyl,1,1,1,1,0,0.0,False
+aphidicolin,1,0,1,1,1,0.0,False
+sulfamethoxypyrazine,1,1,1,1,0,0.0,False
+acridine orange,1,0,1,1,1,0.0,False
+Levofloxacin,1,1,1,1,0,0.0,False
+tunicamycin,1,0,1,1,1,0.0,False
+tween 80,1,1,1,1,0,0.0,False
+tylosin,1,0,1,1,1,0.0,False
+tyrosine,1,1,1,1,0,0.0,False
+5-fluorouracil,1,1,1,1,0,0.0,False
+sulfamonomethoxine,1,1,1,1,0,0.0,False
+cyclodextrin,1,1,1,1,0,0.0,False
+cefpodoxime,1,1,1,1,0,0.0,False
+framycetin,1,0,1,1,1,0.0,False
+pipemidic acid,1,1,1,1,0,0.0,False
+phosphomycin,1,1,1,1,0,0.0,False
+phenoxymethylpenicillin,1,1,1,1,0,0.0,False
+phenol,1,1,1,1,0,0.0,False
+pyocyanin,1,0,1,1,1,0.0,False
+nisin,1,1,1,1,0,0.0,False
+methacycline,1,0,1,1,1,0.0,False
+rifamycin b,1,0,1,1,1,0.0,False
+menaquinone,1,0,1,1,1,0.0,False
+furaxone,1,1,1,1,0,0.0,False
+florfenicol,1,0,1,1,1,0.0,False
+cinoxacin,1,0,1,1,1,0.0,False
+ethionamide,1,1,1,1,0,0.0,False
+sodium dodecyl sulfate,1,0,1,1,1,0.0,False
+elemental sulfur,1,0,1,1,1,0.0,False
+sparfloxacin,1,1,1,1,0,0.0,False
+dihydrostreptomycin,1,1,1,1,0,0.0,False
+digitonin,1,0,1,1,1,0.0,False
+daunorubicin,1,1,1,1,0,0.0,False
+daptomycin,1,1,1,1,0,0.0,False
+polychlorobiphenyl,1,1,1,1,0,0.0,False
+clofazimine,1,1,1,1,0,0.0,False
+erythritol,1,0,1,1,1,0.0,False
