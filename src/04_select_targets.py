@@ -54,7 +54,10 @@ def select(trait_csv: Path, analyte_col: str) -> pd.DataFrame:
     keep = merged[(merged["n"] >= MIN_STRAINS) &
                   (merged["minority_frac"] >= MIN_MINORITY) &
                   (merged["n_genera"] >= MIN_GENERA)]
-    return keep.sort_values("n", ascending=False).head(MAX_TRAITS)
+    # Tie-break on the name: without it, a tie at the MAX_TRAITS cutoff would
+    # let the sort algorithm, not a rule, decide which compound is selected.
+    return (keep.sort_values(["n", "analyte_norm"], ascending=[False, True])
+                .head(MAX_TRAITS))
 
 
 def build_dataset(labels_path: Path, analyte_col: str,
@@ -97,7 +100,10 @@ def main():
     abx.to_parquet(OUT / "dataset_antibiotic.parquet")
 
     accessions = sorted(set(met["accession"]) | set(abx["accession"]))
-    (OUT / "accessions.txt").write_text("\n".join(accessions) + "\n")
+    # newline="\n" keeps Unix line endings on Windows too; otherwise each line
+    # ends in "\r\n" and download tools may read accessions as "GCA_...\r".
+    (OUT / "accessions.txt").write_text("\n".join(accessions) + "\n",
+                                        newline="\n")
 
     print(f"\nmetabolite rows     {len(met):,}  "
           f"strains {met['bacdive_id'].nunique():,}")

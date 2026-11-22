@@ -165,7 +165,9 @@ def trait_table(labels: pd.DataFrame, strains: pd.DataFrame, analyte_col: str):
     out["usable"] = ((out["n"] >= MIN_STRAINS) &
                      (out["minority_frac"] >= MIN_MINORITY) &
                      (out["n_genera"] >= MIN_GENERA))
-    return out.sort_values("n", ascending=False)
+    # Tie-break on the name so equal counts come out in the same order on
+    # every machine; sorting on "n" alone leaves tie order to the sort algorithm.
+    return out.sort_values(["n", analyte_col], ascending=[False, True])
 
 
 def main():

@@ -93,8 +93,8 @@ formate,594,309,385,170,285,0.4797979797979798,True
 L-aspartate,586,335,319,129,251,0.4283276450511945,True
 methyl beta-D-glucopyranoside,585,268,207,102,317,0.4581196581196581,True
 sodium citrate,582,167,314,115,415,0.2869415807560137,True
-tween 60,577,342,340,125,235,0.4072790294627383,True
 glutamate,577,546,366,148,31,0.053726169844020795,False
+tween 60,577,342,340,125,235,0.4072790294627383,True
 methyl pyruvate,576,441,328,126,135,0.234375,True
 alanine,566,533,338,139,33,0.05830388692579505,False
 alpha-cyclodextrin,560,199,194,95,361,0.35535714285714287,True
@@ -144,24 +144,24 @@ hypoxanthine,268,84,168,70,184,0.31343283582089554,False
 L-phenylalanine,267,102,174,91,165,0.38202247191011235,False
 valerate,264,151,151,71,113,0.42803030303030304,False
 2-hydroxybutyrate,263,119,166,90,144,0.4524714828897338,False
-L-alaninamide,262,196,179,81,66,0.25190839694656486,False
 D-trehalose,262,159,165,91,103,0.3931297709923664,False
+L-alaninamide,262,196,179,81,66,0.25190839694656486,False
 L-leucine,261,98,158,86,163,0.37547892720306514,False
 xanthine,260,42,163,69,218,0.16153846153846155,False
 2-oxobutanoate,255,118,168,88,137,0.4627450980392157,False
 acetoacetate,255,187,169,90,68,0.26666666666666666,False
 4-hydroxyphenylacetic acid,254,62,164,84,192,0.2440944881889764,False
 fumarate,253,117,187,101,136,0.4624505928853755,False
-putrescine,244,121,153,72,123,0.4959016393442623,False
 L-ornithine,244,94,164,76,150,0.38524590163934425,False
+putrescine,244,121,153,72,123,0.4959016393442623,False
 uridine,235,164,167,77,71,0.3021276595744681,False
 4-hydroxybenzoate,232,88,126,57,144,0.3793103448275862,False
 D-fructose 6-phosphate,229,144,151,82,85,0.37117903930131,False
 threonine,221,201,165,87,20,0.09049773755656108,False
 leucine,220,199,161,88,21,0.09545454545454546,False
 alpha-lactose,218,111,146,73,107,0.4908256880733945,False
-thymidine,216,140,158,72,76,0.35185185185185186,False
 L-pyroglutamic acid,216,81,139,74,135,0.375,False
+thymidine,216,140,158,72,76,0.35185185185185186,False
 N-acetyl-D-glucosamine,215,108,151,73,107,0.49767441860465117,False
 stachyose,213,83,136,73,130,0.38967136150234744,False
 3-hydroxybenzoate,198,55,120,55,143,0.2777777777777778,False
@@ -187,8 +187,8 @@ alginate,150,45,105,52,105,0.3,False
 monomethyl succinate,148,99,110,61,49,0.3310810810810811,False
 hexanoate,147,30,108,61,117,0.20408163265306123,False
 D-glucarate,146,40,109,61,106,0.273972602739726,False
-acetic acid,145,102,112,64,43,0.296551724137931,False
 L-tryptophan,145,44,105,66,101,0.30344827586206896,False
+acetic acid,145,102,112,64,43,0.296551724137931,False
 agar,145,30,97,41,115,0.20689655172413793,False
 glycine-proline,143,78,103,58,65,0.45454545454545453,False
 lactulose,141,64,104,60,77,0.45390070921985815,False
@@ -203,8 +203,8 @@ n-acetylneuraminate,128,28,89,56,100,0.21875,False
 4-hydroxybutyrate,127,53,102,56,74,0.41732283464566927,False
 beta-hydroxybutyrate,126,93,94,56,33,0.2619047619047619,False
 D-psicose,124,67,95,58,57,0.4596774193548387,False
-yeast extract,123,106,112,77,17,0.13821138211382114,False
 ethanolamine,123,46,94,56,77,0.37398373983739835,False
+yeast extract,123,106,112,77,17,0.13821138211382114,False
 glycyl-l-glutamate,117,69,91,52,48,0.41025641025641024,False
 thiosulfate,117,65,92,64,52,0.4444444444444444,False
 D-galactonic acid lactone,116,43,93,56,73,0.3706896551724138,False
@@ -219,14 +219,14 @@ N-acetyl-beta-D-mannosamine,108,48,83,54,60,0.4444444444444444,False
 milk,104,39,72,49,65,0.375,False
 sebacic acid,103,29,75,43,74,0.2815533980582524,False
 D-glucosaminic acid,100,31,74,43,69,0.31,False
-phenylethylamine,99,35,75,43,64,0.35353535353535354,False
-L-methionine,99,38,74,52,61,0.3838383838383838,False
 DL-carnitine,99,45,75,43,54,0.45454545454545453,False
+L-methionine,99,38,74,52,61,0.3838383838383838,False
+phenylethylamine,99,35,75,43,64,0.35353535353535354,False
 peptone,98,72,88,64,26,0.2653061224489796,False
 sodium malonate,96,21,73,41,75,0.21875,False
 glycerol 1-phosphate,95,34,79,46,61,0.35789473684210527,False
-sulfate,87,32,72,48,55,0.367816091954023,False
 adenine,87,21,51,36,66,0.2413793103448276,False
+sulfate,87,32,72,48,55,0.367816091954023,False
 glucosamine,84,68,71,51,16,0.19047619047619047,False
 tributyrin,80,35,43,26,45,0.4375,False
 L-alanine 4-nitroanilide,78,51,66,46,27,0.34615384615384615,False
@@ -236,666 +236,608 @@ N-acetyl-D-mannosamine,76,28,63,42,48,0.3684210526315789,False
 citric acid,75,25,69,44,50,0.3333333333333333,False
 oxalate,74,11,44,31,63,0.14864864864864866,False
 skimmed milk,73,33,49,34,40,0.4520547945205479,False
-trans-aconitate,72,14,38,26,58,0.19444444444444445,False
 sulfite,72,26,57,36,46,0.3611111111111111,False
+trans-aconitate,72,14,38,26,58,0.19444444444444445,False
 ammonium,70,63,54,40,7,0.1,False
 casamino acids,69,40,61,50,29,0.42028985507246375,False
 beta-alanine,67,29,33,24,38,0.43283582089552236,False
-indole,66,11,59,47,55,0.16666666666666666,False
 glutaric acid,66,29,41,25,37,0.4393939393939394,False
-lecithin,64,12,40,30,52,0.1875,False
+indole,66,11,59,47,55,0.16666666666666666,False
 hydrogen sulfide,64,11,53,42,53,0.171875,False
-tartrate,61,20,55,41,41,0.32786885245901637,False
+lecithin,64,12,40,30,52,0.1875,False
 glycyl-L-proline,61,31,45,31,30,0.4918032786885246,False
+tartrate,61,20,55,41,41,0.32786885245901637,False
 creatine,59,32,35,23,27,0.4576271186440678,False
 azelaate,58,13,34,21,45,0.22413793103448276,False
-triphenyltetrazolium chloride,57,24,11,10,33,0.42105263157894735,False
 glycolate,57,11,34,27,46,0.19298245614035087,False
+triphenyltetrazolium chloride,57,24,11,10,33,0.42105263157894735,False
 D-rhamnose,56,28,43,35,28,0.5,False
+L-isoleucine,53,30,44,33,23,0.4339622641509434,False
 butanol,53,25,46,29,28,0.4716981132075472,False
 potassium tellurite,53,33,34,27,20,0.37735849056603776,False
-L-isoleucine,53,30,44,33,23,0.4339622641509434,False
-hydroxyproline,52,23,42,29,29,0.4423076923076923,False
-sodium butyrate,52,25,41,30,27,0.4807692307692308,False
 aztreonam,52,37,35,28,15,0.28846153846153844,False
+hydroxyproline,52,23,42,29,29,0.4423076923076923,False
 nalidixic acid,52,34,33,27,18,0.34615384615384615,False
-n-acetyl-D-galactosamine,51,24,45,35,27,0.47058823529411764,False
-maltitol,51,13,34,22,38,0.2549019607843137,False
+sodium butyrate,52,25,41,30,27,0.4807692307692308,False
 D-tryptophan,51,44,39,29,7,0.13725490196078433,False
+maltitol,51,13,34,22,38,0.2549019607843137,False
+n-acetyl-D-galactosamine,51,24,45,35,27,0.47058823529411764,False
 phenol,50,22,23,19,28,0.44,False
 L-lactate,49,35,41,30,14,0.2857142857142857,False
 sodium bromate,49,17,28,23,32,0.3469387755102041,False
-betaine,48,7,30,24,41,0.14583333333333334,False
-alpha-hydroxybutyrate,48,25,44,35,23,0.4791666666666667,False
 1 % sodium lactate,48,40,31,21,8,0.16666666666666666,False
+alpha-hydroxybutyrate,48,25,44,35,23,0.4791666666666667,False
+betaine,48,7,30,24,41,0.14583333333333334,False
 O-nitrophenyl-beta-D-galactopyranosid,47,22,42,24,25,0.46808510638297873,False
 fusidate,47,21,36,28,26,0.44680851063829785,False
 maltotriose,47,34,40,30,13,0.2765957446808511,False
-glycerol 3-phosphate,46,18,43,37,28,0.391304347826087,False
 2-oxogluconate,46,17,35,32,29,0.3695652173913043,False
+glycerol 3-phosphate,46,18,43,37,28,0.391304347826087,False
 guanine,46,12,25,16,34,0.2608695652173913,False
+cyclodextrin,44,3,24,13,41,0.06818181818181818,False
 lithium chloride,44,25,32,23,19,0.4318181818181818,False
 methionine,44,15,35,27,29,0.3409090909090909,False
 suberate,44,8,37,27,36,0.18181818181818182,False
-cyclodextrin,44,3,24,13,41,0.06818181818181818,False
+L-pyroglutamate,43,14,36,27,29,0.32558139534883723,False
 cysteine,43,13,36,27,30,0.3023255813953488,False
 maltose hydrate,43,33,39,28,10,0.23255813953488372,False
-L-pyroglutamate,43,14,36,27,29,0.32558139534883723,False
-tagatose,42,10,25,18,32,0.23809523809523808,False
 mesaconate,42,3,31,19,39,0.07142857142857142,False
+tagatose,42,10,25,18,32,0.23809523809523808,False
 tryptone,41,34,38,27,7,0.17073170731707318,False
-arabinitol,40,9,35,26,31,0.225,False
 (R)-malic acid,40,19,35,26,21,0.475,False
+arabinitol,40,9,35,26,31,0.225,False
 propanol,39,14,35,27,25,0.358974358974359,False
 L-tartrate,38,11,16,12,27,0.2894736842105263,False
 acetamide,38,8,21,16,30,0.21052631578947367,False
-guanidinium chloride,37,20,26,22,17,0.4594594594594595,False
 4-oxopentanoate,37,10,8,7,27,0.2702702702702703,False
+guanidinium chloride,37,20,26,22,17,0.4594594594594595,False
 sodium pyruvate,37,29,33,28,8,0.21621621621621623,False
+ferric citrate,36,20,35,24,16,0.4444444444444444,False
 isoleucine,36,18,30,23,18,0.5,False
 sodium propionate,36,14,31,28,22,0.3888888888888889,False
-ferric citrate,36,20,35,24,16,0.4444444444444444,False
 valine,35,17,34,26,18,0.4857142857142857,False
-dihydrogen,34,16,26,22,18,0.47058823529411764,False
-oxaloacetate,34,20,17,13,14,0.4117647058823529,False
 (S)-malic acid,34,15,30,21,19,0.4411764705882353,False
 dextran,34,16,23,23,18,0.47058823529411764,False
-n-acetyl-neuraminic acid,33,5,26,25,28,0.15151515151515152,False
+dihydrogen,34,16,26,22,18,0.47058823529411764,False
+oxaloacetate,34,20,17,13,14,0.4117647058823529,False
 methyl beta-D-galactoside,33,13,27,20,20,0.3939393939393939,False
+n-acetyl-neuraminic acid,33,5,26,25,28,0.15151515151515152,False
 L-proline-4-nitroanilide,32,20,23,17,12,0.375,False
 adenosine,32,17,25,19,15,0.46875,False
 corn oil,31,3,23,19,28,0.0967741935483871,False
-trigonelline,30,7,10,8,23,0.23333333333333334,False
+4-nitrophenyl beta-D-glucopyranoside,30,17,26,21,13,0.43333333333333335,False
 laminarin,30,25,23,16,5,0.16666666666666666,False
 methyl alpha-D-galactoside,30,10,24,18,20,0.3333333333333333,False
-4-nitrophenyl beta-D-glucopyranoside,30,17,26,21,13,0.43333333333333335,False
+trigonelline,30,7,10,8,23,0.23333333333333334,False
 D-sorbose,29,9,25,20,20,0.3103448275862069,False
+galactonate,29,29,25,18,0,0.0,False
 sodium formate,29,9,24,17,20,0.3103448275862069,False
 tetrathionate,29,16,15,13,13,0.4482758620689655,False
 tetrazolium blue,29,23,21,19,6,0.20689655172413793,False
-galactonate,29,29,25,18,0,0.0,False
-sodium lactate,28,16,27,24,12,0.42857142857142855,False
 glyoxylate,28,6,12,12,22,0.21428571428571427,False
 lincomycin,28,22,18,15,6,0.21428571428571427,False
-niaproof,27,12,16,16,15,0.4444444444444444,False
-glutamine,27,14,24,22,13,0.48148148148148145,False
-tetrazolium violet,27,21,20,19,6,0.2222222222222222,False
-histamine,27,4,8,6,23,0.14814814814814814,False
+sodium lactate,28,16,27,24,12,0.42857142857142855,False
 elastin,27,8,16,13,19,0.2962962962962963,False
+glutamine,27,14,24,22,13,0.48148148148148145,False
+histamine,27,4,8,6,23,0.14814814814814814,False
+niaproof,27,12,16,16,15,0.4444444444444444,False
+tetrazolium violet,27,21,20,19,6,0.2222222222222222,False
+N-acetyl-L-glutamate,26,13,22,15,13,0.5,False
 citraconate,26,2,9,7,24,0.07692307692307693,False
 glucuronate,26,10,20,16,16,0.38461538461538464,False
-N-acetyl-L-glutamate,26,13,22,15,13,0.5,False
-bis-4-nitrophenyl phosphate,25,17,18,15,8,0.32,False
 2-deoxyadenosine,25,12,22,16,13,0.48,False
 D-glucosamine,25,17,20,17,8,0.32,False
+bis-4-nitrophenyl phosphate,25,17,18,15,8,0.32,False
 methylamine,25,9,23,21,16,0.36,False
+3-methylglucose,24,7,23,20,17,0.2916666666666667,False
+D-lactic acid methyl ester,24,9,19,15,15,0.375,False
 gamma-cyclodextrin,24,15,24,19,9,0.375,False
-sodium chloride,24,18,22,20,6,0.25,False
-potassium nitrate,24,16,22,21,8,0.3333333333333333,False
-tryptamine,24,6,7,6,18,0.25,False
-troleandomycin,24,13,16,15,11,0.4583333333333333,False
-rifamycin sv,24,21,16,16,3,0.125,False
 glutarate,24,7,18,14,17,0.2916666666666667,False
 octanoate,24,3,18,15,21,0.125,False
+potassium nitrate,24,16,22,21,8,0.3333333333333333,False
+rifamycin sv,24,21,16,16,3,0.125,False
 sarcosine,24,7,19,14,17,0.2916666666666667,False
-3-methylglucose,24,7,23,20,17,0.2916666666666667,False
+sodium chloride,24,18,22,20,6,0.25,False
 sodium succinate,24,10,20,20,14,0.4166666666666667,False
-D-lactic acid methyl ester,24,9,19,15,15,0.375,False
-tricarballylate,23,5,6,6,18,0.21739130434782608,False
-4-nitrophenyl beta-D-galactopyranoside hydrolysate,23,13,20,16,10,0.43478260869565216,False
+troleandomycin,24,13,16,15,11,0.4583333333333333,False
+tryptamine,24,6,7,6,18,0.25,False
 4-nitrophenyl alpha-D-glucopyranoside,23,11,21,18,12,0.4782608695652174,False
-dl-alanine,22,8,19,19,14,0.36363636363636365,False
-sulfide,22,16,17,15,6,0.2727272727272727,False
-lichenin,22,16,15,9,6,0.2727272727272727,False
+4-nitrophenyl beta-D-galactopyranoside hydrolysate,23,13,20,16,10,0.43478260869565216,False
+tricarballylate,23,5,6,6,18,0.21739130434782608,False
 allantoin,22,10,11,9,12,0.45454545454545453,False
 chitosan,22,4,18,13,18,0.18181818181818182,False
+dl-alanine,22,8,19,19,14,0.36363636363636365,False
 gentisate,22,11,5,5,11,0.5,False
-beta-gentiobiose,21,8,14,14,13,0.38095238095238093,False
-vancomycin,21,13,15,15,8,0.38095238095238093,False
-sodium gluconate,21,8,19,14,13,0.38095238095238093,False
+lichenin,22,16,15,9,6,0.2727272727272727,False
+sulfide,22,16,17,15,6,0.2727272727272727,False
 beta-cyclodextrin,21,12,20,16,9,0.42857142857142855,False
+beta-gentiobiose,21,8,14,14,13,0.38095238095238093,False
 gamma-L-glutamate-4-nitroanilide,21,5,15,11,16,0.23809523809523808,False
+sodium gluconate,21,8,19,14,13,0.38095238095238093,False
+vancomycin,21,13,15,15,8,0.38095238095238093,False
 (R)-lactate,20,10,16,16,10,0.5,False
-"yeast extract (0.01 %, w/v)",20,15,14,14,5,0.25,False
 3-O-methyl alpha-D-glucopyranoside,20,7,17,13,13,0.35,False
 4-nitrophenyl beta-D-glucuronide,20,1,19,16,19,0.05,False
 4-nitrophenyl beta-D-xylopyranoside,20,7,19,16,13,0.35,False
-sodium alginate,19,2,16,13,17,0.10526315789473684,False
+"yeast extract (0.01 %, w/v)",20,15,14,14,5,0.25,False
+ferric iron,19,11,18,14,8,0.42105263157894735,False
 glycerate,19,12,12,9,7,0.3684210526315789,False
 minocycline,19,6,14,14,13,0.3157894736842105,False
-uridine 5'-monophosphate,19,7,17,12,12,0.3684210526315789,False
-ferric iron,19,11,18,14,8,0.42105263157894735,False
 pyrazinamide,19,11,3,3,8,0.42105263157894735,False
-thymidine 5'-monophosphate,18,6,16,11,12,0.3333333333333333,False
-egg yolk,18,4,10,6,14,0.2222222222222222,False
-beta-D-glucuronic acid,18,11,18,15,7,0.3888888888888889,False
+sodium alginate,19,2,16,13,17,0.10526315789473684,False
+uridine 5'-monophosphate,19,7,17,12,12,0.3684210526315789,False
+L-citrulline,18,5,15,11,13,0.2777777777777778,False
 L-cystine,18,11,17,17,7,0.3888888888888889,False
 alpha-D-glucose 6-phosphate,18,10,18,17,8,0.4444444444444444,False
-L-citrulline,18,5,15,11,13,0.2777777777777778,False
+beta-D-glucuronic acid,18,11,18,15,7,0.3888888888888889,False
+egg yolk,18,4,10,6,14,0.2222222222222222,False
 magnesium(2+),18,8,17,11,10,0.4444444444444444,False
-trimethylamine,17,6,17,15,11,0.35294117647058826,False
-meso-tartrate,17,6,12,8,11,0.35294117647058826,False
-dimethyl sulfoxide,17,7,16,12,10,0.4117647058823529,False
+thymidine 5'-monophosphate,18,6,16,11,12,0.3333333333333333,False
 ammonium chloride,17,13,16,12,4,0.23529411764705882,False
 bis-4-nitrophenyl-phosphorylcholine,17,6,17,14,11,0.35294117647058826,False
-mannan,17,2,15,11,15,0.11764705882352941,False
+dimethyl sulfoxide,17,7,16,12,10,0.4117647058823529,False
 isocitrate,17,5,16,14,12,0.29411764705882354,False
+mannan,17,2,15,11,15,0.11764705882352941,False
+meso-tartrate,17,6,12,8,11,0.35294117647058826,False
 sedoheptulosan,17,3,15,10,14,0.17647058823529413,False
-lactamide,16,4,14,10,12,0.25,False
+trimethylamine,17,6,17,15,11,0.35294117647058826,False
 L-galactonate,16,11,15,13,5,0.3125,False
-lyxose,16,7,15,14,9,0.4375,False
 carnitine,16,4,15,14,12,0.25,False
 fucoidan,16,3,12,8,13,0.1875,False
+lactamide,16,4,14,10,12,0.25,False
+lyxose,16,7,15,14,9,0.4375,False
+amp,15,5,13,11,10,0.3333333333333333,False
+carbon dioxide,15,10,14,10,5,0.3333333333333333,False
 dioxygen,15,11,13,12,4,0.26666666666666666,False
 hydroxyethylcellulose,15,4,15,11,11,0.26666666666666666,False
-amp,15,5,13,11,10,0.3333333333333333,False
-sodium L-glutamate,15,8,14,14,7,0.4666666666666667,False
 maleic acid,15,3,13,11,12,0.2,False
-carbon dioxide,15,10,14,10,5,0.3333333333333333,False
-L-glutamate-gamma-3-carboxy-4-nitroanilide,14,8,14,12,6,0.42857142857142855,False
-D-tartrate,14,0,10,7,14,0.0,False
-disodium malate,14,7,14,12,7,0.5,False
+sodium L-glutamate,15,8,14,14,7,0.4666666666666667,False
 2-aminobutyrate,14,8,10,9,6,0.42857142857142855,False
-salicylate,14,2,12,10,12,0.14285714285714285,False
-5-oxoproline,14,7,13,11,7,0.5,False
 5-aminovaleric acid,14,7,8,5,7,0.5,False
+5-oxoproline,14,7,13,11,7,0.5,False
+D-tartrate,14,0,10,7,14,0.0,False
+L-glutamate-gamma-3-carboxy-4-nitroanilide,14,8,14,12,6,0.42857142857142855,False
 L-pyroglutamic acid 2-naphthylamide,14,4,13,13,10,0.2857142857142857,False
 casein hydrolysate,14,8,13,12,6,0.42857142857142855,False
+disodium malate,14,7,14,12,7,0.5,False
+salicylate,14,2,12,10,12,0.14285714285714285,False
 4-aminobutyrate,13,7,11,8,6,0.46153846153846156,False
-dinitrogen,13,8,12,13,5,0.38461538461538464,False
-methane,13,6,11,8,7,0.46153846153846156,False
+D-lactate,13,8,12,10,5,0.38461538461538464,False
 L-fructose,13,11,11,9,2,0.15384615384615385,False
 acetoin,13,6,12,9,7,0.46153846153846156,False
-D-lactate,13,8,12,10,5,0.38461538461538464,False
-disodium fumarate,12,3,11,10,9,0.25,False
+dinitrogen,13,8,12,13,5,0.38461538461538464,False
+methane,13,6,11,8,7,0.46153846153846156,False
 (R)-amygdalin,12,1,12,10,11,0.08333333333333333,False
 3-aminobutyrate,12,3,9,6,9,0.25,False
-bis-4-nitrophenyl-phenyl phosphonate,12,5,12,11,7,0.4166666666666667,False
-pimelate,12,3,7,4,9,0.25,False
-leucrose,12,8,8,4,4,0.3333333333333333,False
-agarose,12,8,9,7,4,0.3333333333333333,False
-norleucine,12,1,8,5,11,0.08333333333333333,False
-methyl alpha-D-xylopyranoside,12,1,11,8,11,0.08333333333333333,False
-crab shell chitin,12,0,12,9,12,0.0,False
 D-galactonate,12,6,10,8,6,0.5,False
+agarose,12,8,9,7,4,0.3333333333333333,False
+bis-4-nitrophenyl-phenyl phosphonate,12,5,12,11,7,0.4166666666666667,False
+crab shell chitin,12,0,12,9,12,0.0,False
 crotonate,12,5,11,10,7,0.4166666666666667,False
+disodium fumarate,12,3,11,10,9,0.25,False
 isobutyrate,12,6,9,7,6,0.5,False
-carrageenan,11,7,9,6,4,0.36363636363636365,False
-p-nitrophenyl phenyl phosphonate,11,6,5,4,5,0.45454545454545453,False
+leucrose,12,8,8,4,4,0.3333333333333333,False
+methyl alpha-D-xylopyranoside,12,1,11,8,11,0.08333333333333333,False
+norleucine,12,1,8,5,11,0.08333333333333333,False
+pimelate,12,3,7,4,9,0.25,False
 L-lyxose,11,5,9,9,6,0.45454545454545453,False
-sodium nitrate,11,4,11,11,7,0.36363636363636365,False
-indole-3-acetic acid,11,7,11,10,4,0.36363636363636365,False
 aconitate,11,2,7,4,9,0.18181818181818182,False
 beta-d-glucose,11,8,11,10,3,0.2727272727272727,False
+carrageenan,11,7,9,6,4,0.36363636363636365,False
+indole-3-acetic acid,11,7,11,10,4,0.36363636363636365,False
 nonanoate,11,2,7,6,9,0.18181818181818182,False
-thiocyanate,10,0,6,4,10,0.0,False
+p-nitrophenyl phenyl phosphonate,11,6,5,4,5,0.45454545454545453,False
+sodium nitrate,11,4,11,11,7,0.36363636363636365,False
 (+)-D-glycogen,10,1,3,2,9,0.1,False
-esculin hydrolysate,10,6,10,10,4,0.4,False
 (-)-D-fructose,10,8,7,6,2,0.2,False
-hexadecane,10,3,8,8,7,0.3,False
+2-deoxythymidine-5'-4-nitrophenyl phosphate,10,4,10,9,6,0.4,False
+4-aminobenzoate,10,4,8,7,6,0.4,False
 chondroitin sulfate,10,5,10,7,5,0.5,False
 crystalline cellulose,10,1,6,6,9,0.1,False
+esculin hydrolysate,10,6,10,10,4,0.4,False
+hexadecane,10,3,8,8,7,0.3,False
 iron,10,3,7,4,7,0.3,False
+isovalerate,10,5,8,6,5,0.5,False
 manganese,10,3,7,5,7,0.3,False
-2-deoxythymidine-5'-4-nitrophenyl phosphate,10,4,10,9,6,0.4,False
-spectinomycin,10,6,10,10,4,0.4,False
-4-aminobenzoate,10,4,8,7,6,0.4,False
 protocatechuate,10,7,8,8,3,0.3,False
 psicose,10,3,7,6,7,0.3,False
-isovalerate,10,5,8,6,5,0.5,False
-glycyl-L-glutamate,9,4,9,8,5,0.4444444444444444,False
-uric acid,9,5,7,5,4,0.4444444444444444,False
-methylmalonic acid,9,4,7,7,5,0.4444444444444444,False
-toluene,9,3,7,7,6,0.3333333333333333,False
-phthalate,9,1,6,3,8,0.1111111111111111,False
-terephthalate,9,2,5,2,7,0.2222222222222222,False
+spectinomycin,10,6,10,10,4,0.4,False
+thiocyanate,10,0,6,4,10,0.0,False
 (+)-D-arabitol,9,1,2,2,8,0.1111111111111111,False
+L-arginine-2-naphthylamide,9,4,9,9,5,0.4444444444444444,False
 acetone,9,1,9,9,8,0.1111111111111111,False
 ammonia,9,9,9,7,0,0.0,False
 ascorbate,9,3,9,8,6,0.3333333333333333,False
 benzene,9,2,6,6,7,0.2222222222222222,False
-L-arginine-2-naphthylamide,9,4,9,9,5,0.4444444444444444,False
 dimethylamine,9,3,9,8,6,0.3333333333333333,False
+glycyl-L-glutamate,9,4,9,8,5,0.4444444444444444,False
+methylmalonic acid,9,4,7,7,5,0.4444444444444444,False
+phthalate,9,1,6,3,8,0.1111111111111111,False
+terephthalate,9,2,5,2,7,0.2222222222222222,False
+toluene,9,3,7,7,6,0.3333333333333333,False
+uric acid,9,5,7,5,4,0.4444444444444444,False
+(+)-D-fucose,8,0,1,1,8,0.0,False
+(-)-L-xylose,8,0,1,1,8,0.0,False
+(S)-mandelic acid,8,2,5,3,6,0.25,False
+2-aminopentanoic acid,8,3,6,4,5,0.375,False
 ammonium sulfate,8,7,8,8,1,0.125,False
-isophthalate,8,1,5,2,7,0.125,False
+biotin,8,4,5,6,4,0.5,False
+choline,8,2,7,5,6,0.25,False
+ethylamine,8,0,5,3,8,0.0,False
 formaldehyde,8,0,8,6,8,0.0,False
 gellan gum,8,7,7,7,1,0.125,False
-choline,8,2,7,5,6,0.25,False
-(S)-mandelic acid,8,2,5,3,6,0.25,False
 heptanoate,8,2,6,4,6,0.25,False
-biotin,8,4,5,6,4,0.5,False
-(-)-L-xylose,8,0,1,1,8,0.0,False
-ethylamine,8,0,5,3,8,0.0,False
-(+)-D-fucose,8,0,1,1,8,0.0,False
+isophthalate,8,1,5,2,7,0.125,False
 maltodextrin,8,7,3,2,1,0.125,False
-2-aminopentanoic acid,8,3,6,4,5,0.375,False
-D-threonine,7,2,7,7,5,0.2857142857142857,False
-coumarate,7,1,5,5,6,0.14285714285714285,False
-2-deoxy-d-ribose,7,3,7,7,4,0.42857142857142855,False
-thiamine,7,5,6,6,2,0.2857142857142857,False
 (R)-mandelate,7,0,4,2,7,0.0,False
-arabinogalactan,7,5,7,7,2,0.2857142857142857,False
-pentan-1-amine,7,2,4,2,5,0.2857142857142857,False
-L-norleucine,7,5,4,3,2,0.2857142857142857,False
-spermine,7,2,4,2,5,0.2857142857142857,False
 "1,2-propandiol",7,0,7,7,7,0.0,False
-butan-1-amine,7,2,3,2,5,0.2857142857142857,False
-beef extract,7,7,7,6,0,0.0,False
 2-aminobenzoate,7,1,5,4,6,0.14285714285714285,False
-benzylamine,7,1,4,2,6,0.14285714285714285,False
-polygalacturonic acid,7,3,7,6,4,0.42857142857142855,False
+2-deoxy-d-ribose,7,3,7,7,4,0.42857142857142855,False
 2-propanol,7,1,6,5,6,0.14285714285714285,False
-selenite,7,3,5,5,4,0.42857142857142855,False
-dodecanoate,7,3,7,7,4,0.42857142857142855,False
-vanillate,7,4,7,7,3,0.42857142857142855,False
+D-threonine,7,2,7,7,5,0.2857142857142857,False
+L-norleucine,7,5,4,3,2,0.2857142857142857,False
 L-serine 2-naphthylamide,7,3,7,7,4,0.42857142857142855,False
+arabinogalactan,7,5,7,7,2,0.2857142857142857,False
+beef extract,7,7,7,6,0,0.0,False
+benzylamine,7,1,4,2,6,0.14285714285714285,False
+butan-1-amine,7,2,3,2,5,0.2857142857142857,False
+coumarate,7,1,5,5,6,0.14285714285714285,False
+dodecanoate,7,3,7,7,4,0.42857142857142855,False
 ferrihydrite,7,3,7,7,4,0.42857142857142855,False
-glycol,6,2,6,6,4,0.3333333333333333,False
-carbon monoxide,6,2,5,5,4,0.3333333333333333,False
-ferric oxide,6,1,6,6,5,0.16666666666666666,False
-xanthan,6,3,6,6,3,0.5,False
-glutamyl-glutamic acid,6,5,6,5,1,0.16666666666666666,False
-hydroxy-L-proline,6,4,4,4,2,0.3333333333333333,False
-nicotinate,6,1,6,6,5,0.16666666666666666,False
-cobalamin,6,6,4,3,0,0.0,False
-sodium nitrite,6,1,6,6,5,0.16666666666666666,False
+pentan-1-amine,7,2,4,2,5,0.2857142857142857,False
+polygalacturonic acid,7,3,7,6,4,0.42857142857142855,False
+selenite,7,3,5,5,4,0.42857142857142855,False
+spermine,7,2,4,2,5,0.2857142857142857,False
+thiamine,7,5,6,6,2,0.2857142857142857,False
+vanillate,7,4,7,7,3,0.42857142857142855,False
 "2,2-dimethylsuccinic acid",6,3,6,5,3,0.5,False
-cationic chitosan,6,0,3,1,6,0.0,False
-lactone,6,4,5,5,2,0.3333333333333333,False
 amorphous iron (iii) oxide,6,1,5,4,5,0.16666666666666666,False
+carbon monoxide,6,2,5,5,4,0.3333333333333333,False
+cationic chitosan,6,0,3,1,6,0.0,False
+cobalamin,6,6,4,3,0,0.0,False
 cystine,6,2,6,6,4,0.3333333333333333,False
+ferric oxide,6,1,6,6,5,0.16666666666666666,False
+glutamyl-glutamic acid,6,5,6,5,1,0.16666666666666666,False
+glycol,6,2,6,6,4,0.3333333333333333,False
+hydroxy-L-proline,6,4,4,4,2,0.3333333333333333,False
 kynurenine,6,1,4,2,5,0.16666666666666666,False
+lactone,6,4,5,5,2,0.3333333333333333,False
+nicotinate,6,1,6,6,5,0.16666666666666666,False
 rna,6,5,5,5,1,0.16666666666666666,False
+sodium nitrite,6,1,6,6,5,0.16666666666666666,False
 thioglycolate,6,2,5,5,4,0.3333333333333333,False
+xanthan,6,3,6,6,3,0.5,False
+(2)-D-lactose,5,5,4,4,0,0.0,False
+3-aminobenzoate,5,0,3,2,5,0.0,False
 3-phenylpropionate,5,0,3,3,5,0.0,False
-sodium tartrate,5,0,3,3,5,0.0,False
+4-coumarate,5,2,5,5,3,0.4,False
+4-nitrophenyl N-acetyl-beta-D-glucosaminide,5,2,3,3,3,0.4,False
+4-nitrophenyl-beta-D-galactoside,5,1,5,4,4,0.2,False
+D-proline,5,0,5,5,5,0.0,False
+L-cysteine 2-naphthylamide,5,2,5,5,3,0.4,False
+L-phenylalanine 2-naphthylamide,5,3,5,5,2,0.4,False
 N-glutaryl-L-phenylalanine 2-naphthylamide,5,3,4,4,2,0.4,False
-lignin,5,1,5,5,4,0.2,False
-trithionate,5,5,4,4,0,0.0,False
+acetylene,5,4,3,3,1,0.2,False
+amino acid,5,1,5,4,4,0.2,False
 arsenate,5,4,5,5,1,0.2,False
-trimethoxybenzoate,5,3,5,5,2,0.4,False
+beta-phenylethylamine,5,2,5,5,3,0.4,False
+cetrimide,5,0,3,2,5,0.0,False
+collagen,5,4,4,4,1,0.2,False
+ferulate,5,4,5,5,1,0.2,False
+galactomannan,5,3,5,5,2,0.4,False
+hexane,5,2,3,3,3,0.4,False
+indoxyl acetate,5,1,3,2,4,0.2,False
+lignin,5,1,5,5,4,0.2,False
+sodium malate,5,2,3,3,3,0.4,False
+sodium tartrate,5,0,3,3,5,0.0,False
 sorbic acid,5,1,4,4,4,0.2,False
 tellurite,5,1,3,2,4,0.2,False
-4-nitrophenyl-beta-D-galactoside,5,1,5,4,4,0.2,False
-beta-phenylethylamine,5,2,5,5,3,0.4,False
-sodium malate,5,2,3,3,3,0.4,False
-amino acid,5,1,5,4,4,0.2,False
-indoxyl acetate,5,1,3,2,4,0.2,False
-4-nitrophenyl N-acetyl-beta-D-glucosaminide,5,2,3,3,3,0.4,False
-L-cysteine 2-naphthylamide,5,2,5,5,3,0.4,False
-hexane,5,2,3,3,3,0.4,False
-L-phenylalanine 2-naphthylamide,5,3,5,5,2,0.4,False
-(2)-D-lactose,5,5,4,4,0,0.0,False
-D-proline,5,0,5,5,5,0.0,False
-galactomannan,5,3,5,5,2,0.4,False
-collagen,5,4,4,4,1,0.2,False
-4-coumarate,5,2,5,5,3,0.4,False
-ferulate,5,4,5,5,1,0.2,False
-3-aminobenzoate,5,0,3,2,5,0.0,False
-cetrimide,5,0,3,2,5,0.0,False
-acetylene,5,4,3,3,1,0.2,False
-glucomannan,4,3,4,4,1,0.25,False
-phenanthrene,4,3,4,3,1,0.25,False
-hexadecanoate,4,0,4,3,4,0.0,False
-galactan,4,2,4,4,2,0.5,False
-inuline,4,0,3,3,4,0.0,False
-polyethylene glycol,4,3,3,3,1,0.25,False
-DL-2-gamma-aminobutyrate,4,3,4,4,1,0.25,False
-manganese dioxide,4,1,4,4,3,0.25,False
-phenyl beta-D-glucuronide,4,3,4,4,1,0.25,False
+trimethoxybenzoate,5,3,5,5,2,0.4,False
+trithionate,5,5,4,4,0,0.0,False
+(+)-D-galactose,4,2,3,3,2,0.5,False
+"1,3-beta-d-glucan",4,2,4,4,2,0.5,False
+2-naphthyl dihydrogen phosphate,4,3,4,4,1,0.25,False
+4-nitrophenyl alpha-D-galactoside,4,3,4,4,1,0.25,False
 D-methionine,4,2,4,4,2,0.5,False
+DL-2-gamma-aminobutyrate,4,3,4,4,1,0.25,False
+L-histidine 2-naphthylamide,4,1,4,4,3,0.25,False
+L-leucylglycine 2-naphthylamide,4,3,4,4,1,0.25,False
+L-valine 2-naphthylamide,4,1,4,4,3,0.25,False
+ammonium nitrate,4,3,4,4,1,0.25,False
+amylose,4,3,4,4,1,0.25,False
 beta-D-galactoside,4,2,4,4,2,0.5,False
+catechol,4,1,4,4,3,0.25,False
 citrulline,4,2,3,3,2,0.5,False
 erythrose,4,1,4,4,3,0.25,False
-(+)-D-galactose,4,2,3,3,2,0.5,False
-4-nitrophenyl alpha-D-galactoside,4,3,4,4,1,0.25,False
-sodium(+),4,4,4,3,0,0.0,False
-catechol,4,1,4,4,3,0.25,False
-tetradecane,4,2,4,4,2,0.5,False
-syringate,4,2,3,3,2,0.5,False
-L-valine 2-naphthylamide,4,1,4,4,3,0.25,False
 ethylene glycol,4,0,3,3,4,0.0,False
-amylose,4,3,4,4,1,0.25,False
-ammonium nitrate,4,3,4,4,1,0.25,False
+galactan,4,2,4,4,2,0.5,False
+glucomannan,4,3,4,4,1,0.25,False
 goethite,4,1,3,2,3,0.25,False
+hexadecanoate,4,0,4,3,4,0.0,False
+inuline,4,0,3,3,4,0.0,False
+manganese dioxide,4,1,4,4,3,0.25,False
+phenanthrene,4,3,4,3,1,0.25,False
+phenyl beta-D-glucuronide,4,3,4,4,1,0.25,False
+polyethylene glycol,4,3,3,3,1,0.25,False
 sodium benzoate,4,0,4,4,4,0.0,False
-2-naphthyl dihydrogen phosphate,4,3,4,4,1,0.25,False
-"1,3-beta-d-glucan",4,2,4,4,2,0.5,False
-L-leucylglycine 2-naphthylamide,4,3,4,4,1,0.25,False
-L-histidine 2-naphthylamide,4,1,4,4,3,0.25,False
-decane,3,3,3,3,0,0.0,False
-dinitrogen oxide,3,1,3,3,2,0.3333333333333333,False
-D-histidine,3,1,3,3,2,0.3333333333333333,False
-(+)-D-xylose,3,1,2,2,2,0.3333333333333333,False
+sodium(+),4,4,4,3,0,0.0,False
+syringate,4,2,3,3,2,0.5,False
+tetradecane,4,2,4,4,2,0.5,False
 (+)-D-mannose,3,1,2,2,2,0.3333333333333333,False
-sec-butylamine,3,0,3,3,3,0.0,False
-D-leucine,3,1,3,3,2,0.3333333333333333,False
-arabinoxylan,3,1,3,3,2,0.3333333333333333,False
-p-nitrophenylphosphocholine,3,1,3,3,2,0.3333333333333333,False
+(+)-D-xylose,3,1,2,2,2,0.3333333333333333,False
 (+)-L-aspartate,3,1,2,2,2,0.3333333333333333,False
-p-nitrophenyl palmitate,3,0,2,2,3,0.0,False
-molybdate,3,0,3,3,3,0.0,False
-antipyrine,3,1,1,1,2,0.3333333333333333,False
-L-inositol,3,0,3,3,3,0.0,False
-malonamide,3,2,1,1,1,0.3333333333333333,False
-olive oil,3,0,2,2,3,0.0,False
-(+)-L-rhamnose,3,1,2,2,2,0.3333333333333333,False
 (+)-L-ornithine,3,1,2,2,2,0.3333333333333333,False
-pyrene,3,2,3,3,1,0.3333333333333333,False
-synanthrin,3,0,3,3,3,0.0,False
-sodium sulfate,3,0,3,3,3,0.0,False
-fibrin,3,1,2,2,2,0.3333333333333333,False
+(+)-L-rhamnose,3,1,2,2,2,0.3333333333333333,False
 "1,2-butandiol",3,0,3,3,3,0.0,False
-"casamino acids (0.01 %, w/v)",3,3,1,1,0,0.0,False
-propionamide,3,3,1,1,0,0.0,False
-glycylglycine,3,2,2,2,1,0.3333333333333333,False
-spermidine,3,0,1,1,3,0.0,False
-trimethylamine n-oxide,3,1,3,3,2,0.3333333333333333,False
-heparin,3,0,3,2,3,0.0,False
-alpha-L-rhamnose,3,1,3,3,2,0.3333333333333333,False
-glutathione,3,2,3,3,1,0.3333333333333333,False
-alpha-hydroxyglutarate-gamma-lactone,3,1,3,3,2,0.3333333333333333,False
-selenate,3,3,3,3,0,0.0,False
-triethylamine,3,1,3,3,2,0.3333333333333333,False
-L-proline 2-naphthylamide,3,1,3,3,2,0.3333333333333333,False
-formamide,3,1,3,3,2,0.3333333333333333,False
-dimethyl sulfide,3,2,3,3,1,0.3333333333333333,False
-chromate,3,0,3,3,3,0.0,False
-melanin,3,1,3,3,2,0.3333333333333333,False
-meat extract,3,3,2,2,0,0.0,False
 4-nitrophenyl 6-O-phosphono-beta-D-galactoside,3,2,2,2,1,0.3333333333333333,False
-cinnamate,3,1,3,3,2,0.3333333333333333,False
-testosterone,3,0,3,3,3,0.0,False
-ethylenediaminetetraacetatoferrate,3,0,2,1,3,0.0,False
-pentanol,3,0,3,3,3,0.0,False
-nad,3,1,1,1,2,0.3333333333333333,False
 4-nitrophenyl phosphate,3,1,3,3,2,0.3333333333333333,False
-"peptone (0.01 %, w/v)",3,2,2,2,1,0.3333333333333333,False
+D-histidine,3,1,3,3,2,0.3333333333333333,False
+D-leucine,3,1,3,3,2,0.3333333333333333,False
+L-inositol,3,0,3,3,3,0.0,False
+L-proline 2-naphthylamide,3,1,3,3,2,0.3333333333333333,False
+alpha-L-rhamnose,3,1,3,3,2,0.3333333333333333,False
+alpha-hydroxyglutarate-gamma-lactone,3,1,3,3,2,0.3333333333333333,False
+antipyrine,3,1,1,1,2,0.3333333333333333,False
+arabinoxylan,3,1,3,3,2,0.3333333333333333,False
 beta-D-fucose,3,1,3,3,2,0.3333333333333333,False
+"casamino acids (0.01 %, w/v)",3,3,1,1,0,0.0,False
+chromate,3,0,3,3,3,0.0,False
+cinnamate,3,1,3,3,2,0.3333333333333333,False
+decane,3,3,3,3,0,0.0,False
+dimethyl sulfide,3,2,3,3,1,0.3333333333333333,False
+dinitrogen oxide,3,1,3,3,2,0.3333333333333333,False
+ethylenediaminetetraacetatoferrate,3,0,2,1,3,0.0,False
+fibrin,3,1,2,2,2,0.3333333333333333,False
+formamide,3,1,3,3,2,0.3333333333333333,False
+glutathione,3,2,3,3,1,0.3333333333333333,False
+glycylglycine,3,2,2,2,1,0.3333333333333333,False
+heparin,3,0,3,2,3,0.0,False
 iron trichloride,3,0,3,3,3,0.0,False
-L-mannitol,2,0,2,2,2,0.0,False
-soyton,2,2,2,2,0,0.0,False
-L-tyrosine 2-naphthylamide,2,1,2,2,1,0.5,False
-nonane,2,2,2,2,0,0.0,False
-octadecanoate,2,0,2,2,2,0.0,False
-m-xylene,2,1,2,2,1,0.5,False
-oleate,2,1,2,2,1,0.5,False
-D-Arabinose,2,0,2,2,2,0.0,False
-Arbutin,2,0,2,2,2,0.0,False
-D-valine,2,1,2,2,1,0.5,False
-"D-ribono-1,4-lactone",2,1,2,2,1,0.5,False
-Cellobiose,2,0,2,2,2,0.0,False
-pyridine,2,2,2,2,0,0.0,False
-pyrite,2,1,2,2,1,0.5,False
-D-glycerate,2,1,2,1,1,0.5,False
-D-glyceraldehyde,2,0,2,2,2,0.0,False
-L-homoserine,2,0,2,2,2,0.0,False
-D-glucuronolactone,2,1,2,2,1,0.5,False
-riboflavin,2,1,2,2,1,0.5,False
-D-Arabitol,2,0,2,2,2,0.0,False
-rifampicin,2,1,2,2,1,0.5,False
-D-alloisoleucine zwitterion,2,0,2,2,2,0.0,False
-D-Xylose,2,1,2,2,1,0.5,False
-D-Sorbitol,2,0,2,2,2,0.0,False
-Glycerol,2,1,2,2,1,0.5,False
-Amygdalin,2,0,2,2,2,0.0,False
-Inulin,2,0,2,2,2,0.0,False
-potassium sodium L-tartrate,2,0,1,1,2,0.0,False
-p-xylene,2,1,2,2,1,0.5,False
-pectate,2,2,1,1,0,0.0,False
-sodium sulfite,2,0,2,2,2,0.0,False
-L-carnitine,2,0,1,1,2,0.0,False
-phosphocholine,2,1,2,2,1,0.5,False
-L-aniline-4-nitroanilide,2,0,2,1,2,0.0,False
+malonamide,3,2,1,1,1,0.3333333333333333,False
+meat extract,3,3,2,2,0,0.0,False
+melanin,3,1,3,3,2,0.3333333333333333,False
+molybdate,3,0,3,3,3,0.0,False
+nad,3,1,1,1,2,0.3333333333333333,False
+olive oil,3,0,2,2,3,0.0,False
+p-nitrophenyl palmitate,3,0,2,2,3,0.0,False
+p-nitrophenylphosphocholine,3,1,3,3,2,0.3333333333333333,False
+pentanol,3,0,3,3,3,0.0,False
+"peptone (0.01 %, w/v)",3,2,2,2,1,0.3333333333333333,False
+propionamide,3,3,1,1,0,0.0,False
+pyrene,3,2,3,3,1,0.3333333333333333,False
+sec-butylamine,3,0,3,3,3,0.0,False
+selenate,3,3,3,3,0,0.0,False
+sodium sulfate,3,0,3,3,3,0.0,False
+spermidine,3,0,1,1,3,0.0,False
+synanthrin,3,0,3,3,3,0.0,False
+testosterone,3,0,3,3,3,0.0,False
+triethylamine,3,1,3,3,2,0.3333333333333333,False
+trimethylamine n-oxide,3,1,3,3,2,0.3333333333333333,False
+(+)-D-glucosamine,2,1,1,1,1,0.5,False
+(+)-L-glutamate,2,2,1,1,0,0.0,False
+(+)-L-lyxitol,2,1,1,1,1,0.5,False
+(-)-D-rhamnose,2,1,1,1,1,0.5,False
+(2)-D-fructose,2,1,1,1,1,0.5,False
+(2)-D-lyxose,2,1,1,1,1,0.5,False
+1% sodium chloride,2,2,1,1,0,0.0,False
+"1,2-dichloroethane",2,2,2,2,0,0.0,False
+1h-indol-3-ylacetic acid,2,0,1,1,2,0.0,False
+2-butanol,2,0,2,2,2,0.0,False
+2-naphthyl tetradecanoate,2,1,2,2,1,0.5,False
+3-dehydro-D-gluconate,2,1,2,2,1,0.5,False
 4-nitrophenyl phosphate disodium salt,2,0,2,2,2,0.0,False
 4-nitrophenyl-alpha-D-maltopyranoside,2,0,2,2,2,0.0,False
-N-acetyl-beta-D-glucosaminide,2,0,2,2,2,0.0,False
 5-aminovalerate,2,0,2,2,2,0.0,False
-L-Xylose,2,0,2,2,2,0.0,False
 6-deoxy-d-galactose,2,1,2,2,1,0.5,False
-L-Rhamnose,2,0,2,2,2,0.0,False
-L-Arabinose,2,1,2,2,1,0.5,False
-sodium azide,2,0,2,2,2,0.0,False
-Melibiose,2,0,2,2,2,0.0,False
+Amygdalin,2,0,2,2,2,0.0,False
+Arbutin,2,0,2,2,2,0.0,False
+Cellobiose,2,0,2,2,2,0.0,False
+D-Arabinose,2,0,2,2,2,0.0,False
+D-Arabitol,2,0,2,2,2,0.0,False
+D-Fucose,2,0,2,2,2,0.0,False
 D-Galactose,2,1,2,2,1,0.5,False
-trehalose dihydrate,2,0,1,1,2,0.0,False
-2-butanol,2,0,2,2,2,0.0,False
-lipid,2,0,2,2,2,0.0,False
-thioacetamide,2,1,2,2,1,0.5,False
+D-Sorbitol,2,0,2,2,2,0.0,False
+D-Xylose,2,1,2,2,1,0.5,False
+D-alloisoleucine zwitterion,2,0,2,2,2,0.0,False
+D-glucuronolactone,2,1,2,2,1,0.5,False
+D-glyceraldehyde,2,0,2,2,2,0.0,False
+D-glycerate,2,1,2,1,1,0.5,False
+"D-ribono-1,4-lactone",2,1,2,2,1,0.5,False
+D-valine,2,1,2,2,1,0.5,False
+Glycerol,2,1,2,2,1,0.5,False
+Inulin,2,0,2,2,2,0.0,False
+L-Arabinose,2,1,2,2,1,0.5,False
+L-Rhamnose,2,0,2,2,2,0.0,False
+L-Xylose,2,0,2,2,2,0.0,False
+L-aniline-4-nitroanilide,2,0,2,1,2,0.0,False
+L-carnitine,2,0,1,1,2,0.0,False
+L-homoserine,2,0,2,2,2,0.0,False
+L-mannitol,2,0,2,2,2,0.0,False
+L-tyrosine 2-naphthylamide,2,1,2,2,1,0.5,False
+Melibiose,2,0,2,2,2,0.0,False
+N-acetyl-beta-D-glucosaminide,2,0,2,2,2,0.0,False
+Peptidoglycan(N-acetyl-D-glucosamine),2,2,2,2,0,0.0,False
+Salicin,2,0,2,2,2,0.0,False
+Starch,2,1,2,2,1,0.5,False
+alpha-L-fucose,2,1,2,2,1,0.5,False
+amorphous fe(iii) oxyhydroxid,2,1,2,2,1,0.5,False
 arginine hydrochloride,2,0,1,1,2,0.0,False
-lactitol,2,1,2,2,1,0.5,False
 benzamide,2,0,2,2,2,0.0,False
-(2)-D-fructose,2,1,1,1,1,0.5,False
-creatinine,2,0,2,2,2,0.0,False
-(2)-D-lyxose,2,1,1,1,1,0.5,False
-citramalate,2,1,2,2,1,0.5,False
-chloridazon,2,1,1,1,1,0.5,False
 beta lactose,2,0,2,2,2,0.0,False
 beta-D-allose,2,1,2,2,1,0.5,False
-tyramine,2,0,2,2,2,0.0,False
-1h-indol-3-ylacetic acid,2,0,1,1,2,0.0,False
-1% sodium chloride,2,2,1,1,0,0.0,False
 beta-D-glucan,2,1,2,2,1,0.5,False
-icosane,2,2,2,2,0,0.0,False
 beta-D-xylose,2,1,2,2,1,0.5,False
 beta-lactose,2,2,1,1,0,0.0,False
-Peptidoglycan(N-acetyl-D-glucosamine),2,2,2,2,0,0.0,False
-hydrogencarbonate,2,1,2,2,1,0.5,False
 bile acid,2,2,1,1,0,0.0,False
-"1,2-dichloroethane",2,2,2,2,0,0.0,False
-calcium(2+),2,2,2,2,0,0.0,False
 butanamide,2,0,2,2,2,0.0,False
-locust bean gum,2,1,2,2,1,0.5,False
-leucylglycine,2,1,2,2,1,0.5,False
-tetrazolium,2,2,1,1,0,0.0,False
-alpha-L-fucose,2,1,2,2,1,0.5,False
-(+)-D-glucosamine,2,1,1,1,1,0.5,False
-erythromycin,2,0,2,2,2,0.0,False
-3-dehydro-D-gluconate,2,1,2,2,1,0.5,False
-Salicin,2,0,2,2,2,0.0,False
-(+)-L-glutamate,2,2,1,1,0,0.0,False
-ethylbenzene,2,0,2,2,2,0.0,False
-Starch,2,1,2,2,1,0.5,False
-D-Fucose,2,0,2,2,2,0.0,False
-(+)-L-lyxitol,2,1,1,1,1,0.5,False
-folate,2,2,2,2,0,0.0,False
-dihydroxyacetone,2,2,2,2,0,0.0,False
-ferrous ion,2,1,2,2,1,0.5,False
-henicosane,2,2,2,2,0,0.0,False
+calcium(2+),2,2,2,2,0,0.0,False
+chloridazon,2,1,1,1,1,0.5,False
+citramalate,2,1,2,2,1,0.5,False
+creatinine,2,0,2,2,2,0.0,False
 cytosine,2,1,2,2,1,0.5,False
-melibionic acid,2,1,2,2,1,0.5,False
-2-naphthyl tetradecanoate,2,1,2,2,1,0.5,False
-(-)-D-rhamnose,2,1,1,1,1,0.5,False
 diammonium hydrogen phosphate,2,1,2,2,1,0.5,False
-amorphous fe(iii) oxyhydroxid,2,1,2,2,1,0.5,False
+dihydroxyacetone,2,2,2,2,0,0.0,False
+erythromycin,2,0,2,2,2,0.0,False
+ethylbenzene,2,0,2,2,2,0.0,False
+ferrous ion,2,1,2,2,1,0.5,False
+folate,2,2,2,2,0,0.0,False
+henicosane,2,2,2,2,0,0.0,False
+hydrogencarbonate,2,1,2,2,1,0.5,False
+icosane,2,2,2,2,0,0.0,False
+lactitol,2,1,2,2,1,0.5,False
+leucylglycine,2,1,2,2,1,0.5,False
+lipid,2,0,2,2,2,0.0,False
+locust bean gum,2,1,2,2,1,0.5,False
+m-xylene,2,1,2,2,1,0.5,False
+melibionic acid,2,1,2,2,1,0.5,False
+nonane,2,2,2,2,0,0.0,False
+octadecanoate,2,0,2,2,2,0.0,False
+oleate,2,1,2,2,1,0.5,False
+p-xylene,2,1,2,2,1,0.5,False
+pectate,2,2,1,1,0,0.0,False
+phosphocholine,2,1,2,2,1,0.5,False
+potassium sodium L-tartrate,2,0,1,1,2,0.0,False
+pyridine,2,2,2,2,0,0.0,False
+pyrite,2,1,2,2,1,0.5,False
+riboflavin,2,1,2,2,1,0.5,False
+rifampicin,2,1,2,2,1,0.5,False
+sodium azide,2,0,2,2,2,0.0,False
+sodium sulfite,2,0,2,2,2,0.0,False
+soyton,2,2,2,2,0,0.0,False
+tetrazolium,2,2,1,1,0,0.0,False
+thioacetamide,2,1,2,2,1,0.5,False
+trehalose dihydrate,2,0,1,1,2,0.0,False
+tyramine,2,0,2,2,2,0.0,False
 "1,1,2,2-tetrachloroethane",1,1,1,1,0,0.0,False
-tritriacontane,1,1,1,1,0,0.0,False
-trypsin,1,0,1,1,1,0.0,False
+"1,1,2-trichloroethane",1,1,1,1,0,0.0,False
+"1,2,3-trichloropropane",1,1,1,1,0,0.0,False
 "1,2-dichloropropane",1,1,1,1,0,0.0,False
 "1,4-propandiol",1,0,1,1,1,0.0,False
-"1,2,3-trichloropropane",1,1,1,1,0,0.0,False
-"1,1,2-trichloroethane",1,1,1,1,0,0.0,False
-undecane,1,1,1,1,0,0.0,False
-xyloside,1,1,1,1,0,0.0,False
-uracil,1,0,1,1,1,0.0,False
-shikimate,1,0,1,1,1,0.0,False
-xanthan gum,1,1,1,1,0,0.0,False
-uronic acid,1,0,1,1,1,0.0,False
-vitamin B12,1,0,1,1,1,0.0,False
-vanadate,1,0,1,1,1,0.0,False
-Capric acid,1,0,1,1,1,0.0,False
-xylene,1,0,1,1,1,0.0,False
-3-nitropropanoate,1,1,1,1,0,0.0,False
 1-chlorobutane,1,1,1,1,0,0.0,False
-6-O-alpha-D-glucopyranosyl-D-gluconic acid,1,0,1,1,1,0.0,False
-tetraphene,1,1,1,1,0,0.0,False
-sorbate,1,0,1,1,1,0.0,False
-tetracycline,1,0,1,1,1,0.0,False
-tetracosane,1,1,1,1,0,0.0,False
-4-methylumbelliferone beta-d-glucuronide,1,1,1,1,0,0.0,False
-taurine,1,0,1,1,1,0.0,False
-tannic acid,1,1,1,1,0,0.0,False
-3-O-methylgallate,1,0,1,1,1,0.0,False
-synthetic sea salts (sss),1,1,1,1,0,0.0,False
-3-[(4-nitrophenyl)carbamoylamino]propanoic acid,1,0,1,1,1,0.0,False
-4-Nitrophenyl N-acetyl-beta-D-glucosaminide,1,0,1,1,1,0.0,False
-3-coumarate,1,0,1,1,1,0.0,False
-sulfanilamide,1,0,1,1,1,0.0,False
-"4,4-dihydroxy-biphenyl",1,1,1,1,0,0.0,False
-sulbactam,1,1,1,1,0,0.0,False
-succinimide,1,1,1,1,0,0.0,False
-3-hydroxy 2-butanone,1,1,1,1,0,0.0,False
-tetratriacontane,1,1,1,1,0,0.0,False
-thiodiglycol,1,1,1,1,0,0.0,False
-"2,4-butanediol",1,0,1,1,1,0.0,False
-triacontane,1,1,1,1,0,0.0,False
-5-bromo-3-indolyl nonanoate,1,0,1,1,1,0.0,False
-tridecane,1,1,1,1,0,0.0,False
-tricosane,1,1,1,1,0,0.0,False
 1-chloropropane,1,1,1,1,0,0.0,False
-sodium dithionite,1,0,1,1,1,0.0,False
 1-methylphenanthrene,1,1,1,1,0,0.0,False
-sodium fumarate,1,0,1,1,1,0.0,False
-sodium glutamate,1,0,1,1,1,0.0,False
-4-nitrophenyl alpha-L-arabinoside,1,0,1,1,1,0.0,False
 1-o-methyl alpha-galactopyranoside,1,1,1,1,0,0.0,False
-trans-4-hydroxy-L-proline,1,1,1,1,0,0.0,False
-4-nitrophenyl beta-lactoside,1,0,1,1,1,0.0,False
 2'-deoxyinosine,1,0,1,1,1,0.0,False
-4-nitrophenyl beta-L-fucoside,1,0,1,1,1,0.0,False
 "2,3-butanone",1,0,1,1,1,0.0,False
+"2,4-butanediol",1,0,1,1,1,0.0,False
+3-O-methylgallate,1,0,1,1,1,0.0,False
+3-[(4-nitrophenyl)carbamoylamino]propanoic acid,1,0,1,1,1,0.0,False
+3-coumarate,1,0,1,1,1,0.0,False
+3-hydroxy 2-butanone,1,1,1,1,0,0.0,False
+3-nitropropanoate,1,1,1,1,0,0.0,False
+"4,4-dihydroxy-biphenyl",1,1,1,1,0,0.0,False
+4-Nitrophenyl N-acetyl-beta-D-glucosaminide,1,0,1,1,1,0.0,False
+4-methylumbelliferone beta-d-glucuronide,1,1,1,1,0,0.0,False
+4-nitrophenyl alpha-L-arabinoside,1,0,1,1,1,0.0,False
 4-nitrophenyl alpha-L-fucoside,1,0,1,1,1,0.0,False
-dotriacontane,1,1,1,1,0,0.0,False
-octane,1,1,1,1,0,0.0,False
-sea salts,1,1,1,1,0,0.0,False
-heptane,1,1,1,1,0,0.0,False
-hydantoin,1,1,1,1,0,0.0,False
-biphenyl,1,1,1,1,0,0.0,False
-blood,1,0,1,1,1,0.0,False
-hexatriacontane,1,1,1,1,0,0.0,False
-butamine,1,1,1,1,0,0.0,False
-hexacosane,1,1,1,1,0,0.0,False
-heptadecane,1,1,1,1,0,0.0,False
-carminate,1,1,1,1,0,0.0,False
-heptacosane,1,1,1,1,0,0.0,False
-hentriacontane,1,1,1,1,0,0.0,False
-hemicellulose,1,1,1,1,0,0.0,False
-guar gum,1,0,1,1,1,0.0,False
-"butane-1,4-diol",1,1,1,1,0,0.0,False
-guaiacol,1,0,1,1,1,0.0,False
-hydroxybutanoic acid,1,0,1,1,1,0.0,False
-beta-D-galacto-pyranosyl-D-arabinose,1,1,1,1,0,0.0,False
-beta-D-fructofuranose,1,0,1,1,1,0.0,False
-isobutanol,1,0,1,1,1,0.0,False
-isoorientin,1,1,1,1,0,0.0,False
-benzyl alcohol,1,1,1,1,0,0.0,False
-isovitexin,1,1,1,1,0,0.0,False
-benzoin,1,1,1,1,0,0.0,False
-kanamycin,1,0,1,1,1,0.0,False
-karaya gum,1,0,1,1,1,0.0,False
-keratin,1,1,1,1,0,0.0,False
-barium chloride,1,1,1,1,0,0.0,False
-arabinan,1,0,1,1,1,0.0,False
-lipoate,1,0,1,1,1,0.0,False
-antimonate,1,1,1,1,0,0.0,False
-"anthraquinone-2,6-disulfonic acid",1,0,1,1,1,0.0,False
-m-coumaric acid,1,0,1,1,1,0.0,False
-glycylglycylglycine,1,1,1,1,0,0.0,False
-glycyl-L-bromosuccinic glutamic acid,1,1,1,1,0,0.0,False
-anisic acid,1,0,1,1,1,0.0,False
-dithionite,1,0,1,1,1,0.0,False
-fluorene,1,1,1,1,0,0.0,False
-ferrous sulfate,1,1,1,1,0,0.0,False
-diphenylamine,1,0,1,1,1,0.0,False
-dipic acid,1,0,1,1,1,0.0,False
-fermented rumen extract,1,0,1,1,1,0.0,False
-fe(iii) citrate,1,0,1,1,1,0.0,False
-dithionitrobenzoic acid,1,0,1,1,1,0.0,False
-casitone,1,1,1,1,0,0.0,False
-diydrogen,1,1,1,1,0,0.0,False
-dl-octopamine,1,0,1,1,1,0.0,False
-dnase agar,1,0,1,1,1,0.0,False
-erythrulose,1,0,1,1,1,0.0,False
-docosane,1,1,1,1,0,0.0,False
-dodecane,1,1,1,1,0,0.0,False
-diethylamine,1,1,1,1,0,0.0,False
-furazolidone,1,1,1,1,0,0.0,False
-dibenzofuran,1,1,1,1,0,0.0,False
-deoxycholic acid,1,0,1,1,1,0.0,False
-d-serine,1,0,1,1,1,0.0,False
-crude oil,1,1,1,1,0,0.0,False
-coconut  oil,1,0,1,1,1,0.0,False
-cobalt dichloride,1,0,1,1,1,0.0,False
-clindamycin,1,0,1,1,1,0.0,False
-citramalic acid,1,0,1,1,1,0.0,False
-cholesterol,1,0,1,1,1,0.0,False
-chlorate,1,0,1,1,1,0.0,False
-cellotriose,1,1,1,1,0,0.0,False
-cellotetraose,1,1,1,1,0,0.0,False
-glycine 1%,1,1,1,1,0,0.0,False
-glycine 2-naphthylamide,1,0,1,1,1,0.0,False
-cefuroxime,1,0,1,1,1,0.0,False
-anthracene,1,1,1,1,0,0.0,False
-ampicillin,1,1,1,1,0,0.0,False
-rumen extract,1,0,1,1,1,0.0,False
-L-glutamyl-L-glutamic acid 2-naphthylamide,1,0,1,1,1,0.0,False
-poly(ethylene terephthalate),1,1,1,1,0,0.0,False
-poly(caprolactone),1,1,1,1,0,0.0,False
-L-alanyl-L-alanine 2-naphthylamide,1,0,1,1,1,0.0,False
-picolinate,1,0,1,1,1,0.0,False
-phosphate,1,0,1,1,1,0.0,False
-L-cysteic acid,1,0,1,1,1,0.0,False
-pentatriacontane,1,1,1,1,0,0.0,False
-oxacillin,1,1,1,1,0,0.0,False
-pentane,1,1,1,1,0,0.0,False
-pentadecane,1,1,1,1,0,0.0,False
-pentacosane,1,1,1,1,0,0.0,False
-penicillin g,1,0,1,1,1,0.0,False
-L-glycine,1,1,1,1,0,0.0,False
-oxalomalic acid,1,1,1,1,0,0.0,False
-poly(hexamethylene carbonate),1,1,1,1,0,0.0,False
-poly(tetramethylene carbonate),1,1,1,1,0,0.0,False
-polymyxin b,1,0,1,1,1,0.0,False
-polypeptone,1,1,1,1,0,0.0,False
-potassium,1,1,1,1,0,0.0,False
-potassium 2-ketogluconate,1,0,1,1,1,0.0,False
-potassium hydrogen phthalate,1,1,1,1,0,0.0,False
-"L-2,4-diaminobutyrate",1,0,1,1,1,0.0,False
-pristane,1,1,1,1,0,0.0,False
-"propane-1,3-diol",1,0,1,1,1,0.0,False
-proteose,1,0,1,1,1,0.0,False
-D-ornithine,1,1,1,1,0,0.0,False
-quercetin,1,0,1,1,1,0.0,False
-resazurin,1,0,1,1,1,0.0,False
-resorcinol,1,0,1,1,1,0.0,False
+4-nitrophenyl beta-L-fucoside,1,0,1,1,1,0.0,False
+4-nitrophenyl beta-lactoside,1,0,1,1,1,0.0,False
+5-bromo-3-indolyl nonanoate,1,0,1,1,1,0.0,False
+6-O-alpha-D-glucopyranosyl-D-gluconic acid,1,0,1,1,1,0.0,False
+Capric acid,1,0,1,1,1,0.0,False
 D-arabinonate,1,0,1,1,1,0.0,False
-rifabutin,1,1,1,1,0,0.0,False
+D-ornithine,1,1,1,1,0,0.0,False
+"L-2,4-diaminobutyrate",1,0,1,1,1,0.0,False
+L-alanyl-L-alanine 2-naphthylamide,1,0,1,1,1,0.0,False
+L-cysteic acid,1,0,1,1,1,0.0,False
+L-glutamyl-L-glutamic acid 2-naphthylamide,1,0,1,1,1,0.0,False
+L-glycine,1,1,1,1,0,0.0,False
 L-leucine 2-naphthylamide,1,0,1,1,1,0.0,False
-oil of cedar wood,1,0,1,1,1,0.0,False
-mandelate,1,0,1,1,1,0.0,False
-alpha-D-rhamnose,1,0,1,1,1,0.0,False
-methyl beta-D-glucuronic acid,1,0,1,1,1,0.0,False
+L-lysine 2-naphthylamide,1,0,1,1,1,0.0,False
+L-xanthine,1,0,1,1,1,0.0,False
+N-benzoyl-DL-arginine 2-naphthylamide,1,0,1,1,1,0.0,False
+Peptidoglycan(N-acetyl-D-glucosamine)p,1,1,1,1,0,0.0,False
+Phe-Ala-Pro,1,0,1,1,1,0.0,False
+Sodium citrate,1,0,1,1,1,0.0,False
 abietate,1,0,1,1,1,0.0,False
 acetylsalicylate,1,0,1,1,1,0.0,False
 acrylate,1,0,1,1,1,0.0,False
 adenosine 5'-monophosphate,1,0,1,1,1,0.0,False
 allose,1,0,1,1,1,0.0,False
+alpha-D-rhamnose,1,0,1,1,1,0.0,False
 alpha-L-arabinofuranoside,1,0,1,1,1,0.0,False
-octopamine,1,0,1,1,1,0.0,False
 alpha-L-arabinopyranose,1,0,1,1,1,0.0,False
 altrarate,1,0,1,1,1,0.0,False
 amikacin,1,0,1,1,1,0.0,False
-mannoic acid gamma-lactone,1,0,1,1,1,0.0,False
 aminophenazone,1,1,1,1,0,0.0,False
+ampicillin,1,1,1,1,0,0.0,False
+anisic acid,1,0,1,1,1,0.0,False
+anthracene,1,1,1,1,0,0.0,False
+"anthraquinone-2,6-disulfonic acid",1,0,1,1,1,0.0,False
+antimonate,1,1,1,1,0,0.0,False
+arabinan,1,0,1,1,1,0.0,False
+barium chloride,1,1,1,1,0,0.0,False
+benzoin,1,1,1,1,0,0.0,False
+benzyl alcohol,1,1,1,1,0,0.0,False
+beta-D-fructofuranose,1,0,1,1,1,0.0,False
+beta-D-galacto-pyranosyl-D-arabinose,1,1,1,1,0,0.0,False
+biphenyl,1,1,1,1,0,0.0,False
+blood,1,0,1,1,1,0.0,False
+butamine,1,1,1,1,0,0.0,False
+"butane-1,4-diol",1,1,1,1,0,0.0,False
+carminate,1,1,1,1,0,0.0,False
+casitone,1,1,1,1,0,0.0,False
+cefuroxime,1,0,1,1,1,0.0,False
+cellotetraose,1,1,1,1,0,0.0,False
+cellotriose,1,1,1,1,0,0.0,False
+chlorate,1,0,1,1,1,0.0,False
+cholesterol,1,0,1,1,1,0.0,False
+citramalic acid,1,0,1,1,1,0.0,False
+clindamycin,1,0,1,1,1,0.0,False
+cobalt dichloride,1,0,1,1,1,0.0,False
+coconut  oil,1,0,1,1,1,0.0,False
+crude oil,1,1,1,1,0,0.0,False
+d-serine,1,0,1,1,1,0.0,False
+deoxycholic acid,1,0,1,1,1,0.0,False
+dibenzofuran,1,1,1,1,0,0.0,False
+diethylamine,1,1,1,1,0,0.0,False
+diphenylamine,1,0,1,1,1,0.0,False
+dipic acid,1,0,1,1,1,0.0,False
+dithionite,1,0,1,1,1,0.0,False
+dithionitrobenzoic acid,1,0,1,1,1,0.0,False
+diydrogen,1,1,1,1,0,0.0,False
+dl-octopamine,1,0,1,1,1,0.0,False
+dnase agar,1,0,1,1,1,0.0,False
+docosane,1,1,1,1,0,0.0,False
+dodecane,1,1,1,1,0,0.0,False
+dotriacontane,1,1,1,1,0,0.0,False
+doxycycline,1,0,1,1,1,0.0,False
+erythrulose,1,0,1,1,1,0.0,False
+fe(iii) citrate,1,0,1,1,1,0.0,False
+fermented rumen extract,1,0,1,1,1,0.0,False
+ferrous sulfate,1,1,1,1,0,0.0,False
+fluorene,1,1,1,1,0,0.0,False
+furazolidone,1,1,1,1,0,0.0,False
+glycine 1%,1,1,1,1,0,0.0,False
+glycine 2-naphthylamide,1,0,1,1,1,0.0,False
+glycyl-L-bromosuccinic glutamic acid,1,1,1,1,0,0.0,False
+glycylglycylglycine,1,1,1,1,0,0.0,False
+guaiacol,1,0,1,1,1,0.0,False
+guar gum,1,0,1,1,1,0.0,False
+hemicellulose,1,1,1,1,0,0.0,False
+hentriacontane,1,1,1,1,0,0.0,False
+heptacosane,1,1,1,1,0,0.0,False
+heptadecane,1,1,1,1,0,0.0,False
+heptane,1,1,1,1,0,0.0,False
+hexacosane,1,1,1,1,0,0.0,False
+hexatriacontane,1,1,1,1,0,0.0,False
+hydantoin,1,1,1,1,0,0.0,False
+hydroxybutanoic acid,1,0,1,1,1,0.0,False
+isobutanol,1,0,1,1,1,0.0,False
+isoorientin,1,1,1,1,0,0.0,False
+isovitexin,1,1,1,1,0,0.0,False
+kanamycin,1,0,1,1,1,0.0,False
+karaya gum,1,0,1,1,1,0.0,False
+keratin,1,1,1,1,0,0.0,False
+lipoate,1,0,1,1,1,0.0,False
+m-coumaric acid,1,0,1,1,1,0.0,False
+mandelate,1,0,1,1,1,0.0,False
 manganous ion,1,0,1,1,1,0.0,False
+mannoic acid gamma-lactone,1,0,1,1,1,0.0,False
+methyl beta-D-glucuronic acid,1,0,1,1,1,0.0,False
 methyl beta-D-mannoside,1,1,1,1,0,0.0,False
-Sodium citrate,1,0,1,1,1,0.0,False
-Phe-Ala-Pro,1,0,1,1,1,0.0,False
 methylene blue,1,1,1,1,0,0.0,False
-Peptidoglycan(N-acetyl-D-glucosamine)p,1,1,1,1,0,0.0,False
 midecamycin,1,0,1,1,1,0.0,False
-N-benzoyl-DL-arginine 2-naphthylamide,1,0,1,1,1,0.0,False
-L-xanthine,1,0,1,1,1,0.0,False
 nicotinamide,1,1,1,1,0,0.0,False
 nonacosane,1,1,1,1,0,0.0,False
 nonadecane,1,1,1,1,0,0.0,False
@@ -903,6 +845,64 @@ nucleoside,1,0,1,1,1,0.0,False
 o-xylene,1,0,1,1,1,0.0,False
 octacosane,1,1,1,1,0,0.0,False
 octadecane,1,1,1,1,0,0.0,False
-doxycycline,1,0,1,1,1,0.0,False
-L-lysine 2-naphthylamide,1,0,1,1,1,0.0,False
+octane,1,1,1,1,0,0.0,False
+octopamine,1,0,1,1,1,0.0,False
+oil of cedar wood,1,0,1,1,1,0.0,False
+oxacillin,1,1,1,1,0,0.0,False
+oxalomalic acid,1,1,1,1,0,0.0,False
+penicillin g,1,0,1,1,1,0.0,False
+pentacosane,1,1,1,1,0,0.0,False
+pentadecane,1,1,1,1,0,0.0,False
+pentane,1,1,1,1,0,0.0,False
+pentatriacontane,1,1,1,1,0,0.0,False
+phosphate,1,0,1,1,1,0.0,False
+picolinate,1,0,1,1,1,0.0,False
+poly(caprolactone),1,1,1,1,0,0.0,False
+poly(ethylene terephthalate),1,1,1,1,0,0.0,False
+poly(hexamethylene carbonate),1,1,1,1,0,0.0,False
+poly(tetramethylene carbonate),1,1,1,1,0,0.0,False
+polymyxin b,1,0,1,1,1,0.0,False
+polypeptone,1,1,1,1,0,0.0,False
+potassium,1,1,1,1,0,0.0,False
+potassium 2-ketogluconate,1,0,1,1,1,0.0,False
+potassium hydrogen phthalate,1,1,1,1,0,0.0,False
+pristane,1,1,1,1,0,0.0,False
+"propane-1,3-diol",1,0,1,1,1,0.0,False
+proteose,1,0,1,1,1,0.0,False
+quercetin,1,0,1,1,1,0.0,False
+resazurin,1,0,1,1,1,0.0,False
+resorcinol,1,0,1,1,1,0.0,False
+rifabutin,1,1,1,1,0,0.0,False
+rumen extract,1,0,1,1,1,0.0,False
+sea salts,1,1,1,1,0,0.0,False
+shikimate,1,0,1,1,1,0.0,False
+sodium dithionite,1,0,1,1,1,0.0,False
+sodium fumarate,1,0,1,1,1,0.0,False
+sodium glutamate,1,0,1,1,1,0.0,False
+sorbate,1,0,1,1,1,0.0,False
+succinimide,1,1,1,1,0,0.0,False
+sulbactam,1,1,1,1,0,0.0,False
+sulfanilamide,1,0,1,1,1,0.0,False
+synthetic sea salts (sss),1,1,1,1,0,0.0,False
+tannic acid,1,1,1,1,0,0.0,False
+taurine,1,0,1,1,1,0.0,False
+tetracosane,1,1,1,1,0,0.0,False
+tetracycline,1,0,1,1,1,0.0,False
+tetraphene,1,1,1,1,0,0.0,False
+tetratriacontane,1,1,1,1,0,0.0,False
+thiodiglycol,1,1,1,1,0,0.0,False
+trans-4-hydroxy-L-proline,1,1,1,1,0,0.0,False
+triacontane,1,1,1,1,0,0.0,False
+tricosane,1,1,1,1,0,0.0,False
+tridecane,1,1,1,1,0,0.0,False
+tritriacontane,1,1,1,1,0,0.0,False
+trypsin,1,0,1,1,1,0.0,False
+undecane,1,1,1,1,0,0.0,False
+uracil,1,0,1,1,1,0.0,False
+uronic acid,1,0,1,1,1,0.0,False
+vanadate,1,0,1,1,1,0.0,False
+vitamin B12,1,0,1,1,1,0.0,False
+xanthan gum,1,1,1,1,0,0.0,False
+xylene,1,0,1,1,1,0.0,False
+xyloside,1,1,1,1,0,0.0,False
 zinc dichloride,1,0,1,1,1,0.0,False

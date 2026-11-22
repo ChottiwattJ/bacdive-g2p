@@ -1,5 +1,4 @@
 
-
 strains                 102,187
 with genome accession   19,639 (19%)
 type strains            22,126
@@ -66,8 +65,8 @@ distinct antibiotics        241   usable 8
                                                amikacin  152     48    104           0.32       102          59   False
                                             norfloxacin  141     41    100           0.29       111          66   False
                                              tobramycin  139     50     89           0.36        97          50   False
-                                              cefazolin  127     25    102           0.20        59          39   False
                                             amoxicillin  127     40     87           0.31        90          57   False
+                                              cefazolin  127     25    102           0.20        59          39   False
                                            trimethoprim  112     55     57           0.49        88          58   False
 metabolite targets  30
        analyte_norm    n  n_pos  n_neg  minority_frac  n_genera
