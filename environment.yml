@@ -11,5 +11,7 @@ dependencies:
   - pip:
       # PyPI rather than bioconda: bioconda has no Windows builds,
       # PyPI ships Windows wheels for both
-      - pyrodigal   # Prodigal gene calling: genome DNA -> proteins
-      - pyhmmer     # HMMER: scan proteins against Pfam profiles
+      # exact versions: every machine (PC, Mac, Azure) must produce
+      # identical gene calls and Pfam hits
+      - pyrodigal==3.7.1   # Prodigal gene calling: genome DNA -> proteins
+      - pyhmmer==0.12.3    # HMMER: scan proteins against Pfam profiles

@@ -131,15 +131,21 @@ def pick_best_genome(genomes: list[dict]) -> dict | None:
     Ties are broken by assembly level (complete first), then by accession,
     so the choice is identical on every run and machine.
     """
-    if not genomes:
-        return None
+    ranked = rank_genomes(genomes)
+    return ranked[0] if ranked else None
 
+
+def rank_genomes(genomes: list[dict]) -> list[dict]:
+    """All assemblies, best first, by the pick_best_genome() rule.
+
+    The second entry is the fallback when the first cannot be downloaded.
+    """
     def sort_key(g):
         score = g["score"] if isinstance(g["score"], (int, float)) else -1
         level = _LEVEL_RANK.get(g["assembly_level"], len(_LEVEL_RANK))
         return (-score, level, g["accession"])
 
-    return min(genomes, key=sort_key)
+    return sorted(genomes, key=sort_key)
 
 
 def get_genome_accessions(record: dict) -> list[str]:
