@@ -1,0 +1,9 @@
+name: g2p
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - pyarrow     # parquet read/write for data/*.parquet
+  - bacdive     # official DSMZ API client (v2 API)
+  - ipykernel   # lets VS Code / Jupyter run notebooks/ in this env
