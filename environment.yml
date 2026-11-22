@@ -7,3 +7,9 @@ dependencies:
   - pyarrow     # parquet read/write for data/*.parquet
   - bacdive     # official DSMZ API client (v2 API)
   - ipykernel   # lets VS Code / Jupyter run notebooks/ in this env
+  - pip
+  - pip:
+      # PyPI rather than bioconda: bioconda has no Windows builds,
+      # PyPI ships Windows wheels for both
+      - pyrodigal   # Prodigal gene calling: genome DNA -> proteins
+      - pyhmmer     # HMMER: scan proteins against Pfam profiles
