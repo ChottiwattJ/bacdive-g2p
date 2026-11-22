@@ -101,11 +101,20 @@ n-acetylglucosamine 4339   2228   2111           0.49      1048
             salicin 3160   1481   1679           0.47       923
          d-sorbitol 2948    604   2344           0.20       841
 
-antibiotic targets  1
+antibiotic targets  8
                                            analyte_norm    n  n_pos  n_neg  minority_frac  n_genera
 0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate) 1384    877    507           0.37       347
+                                        chloramphenicol  626    148    478           0.24       362
+                                             ampicillin  621    257    364           0.41       342
+                                           tetracycline  596    188    408           0.32       328
+                                              kanamycin  563    255    308           0.45       321
+                                             gentamicin  540    198    342           0.37       318
+                                           erythromycin  524    140    384           0.27       285
+                                           streptomycin  518    222    296           0.43       312
+  labels_metabolite.parquet: dropped 1 case-variant conflicts
 
-metabolite rows     130,550  strains 10,915
-antibiotic rows     1,384  strains 1,384
-genomes to download 10,921
-  assembly levels: {'contig': 59105, 'scaffold': 39625, 'complete': 29240, 'chromosome': 2580}
+metabolite rows     130,546  strains 10,915
+antibiotic rows     5,370  strains 2,244  (per-drug targets)
+antibiotic pooled   13,643  strains 2,489  drugs 200
+genomes to download 10,946  (AMR arm 2,489)
+  assembly levels: {'contig': 59105, 'scaffold': 39621, 'complete': 29240, 'chromosome': 2580}

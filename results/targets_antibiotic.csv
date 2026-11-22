@@ -1,0 +1,9 @@
+analyte_norm,n,n_pos,n_neg,n_genera,n_families,raw_names,minority_frac
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",1384,877,507,347,119,"0129 (2,4-Diamino-6,7-di-iso-propylpteridine phosphate)",0.3663294797687861
+chloramphenicol,626,148,478,362,160,Chloramphenicol | chloramphenicol,0.2364217252396166
+ampicillin,621,257,364,342,146,Ampicillin | ampicillin,0.4138486312399356
+tetracycline,596,188,408,328,143,Tetracycline | tetracycline,0.31543624161073824
+kanamycin,563,255,308,321,136,Kanamycin | kanamycin,0.45293072824156305
+gentamicin,540,198,342,318,134,Gentamicin | gentamicin,0.36666666666666664
+erythromycin,524,140,384,285,132,Erythromycin | erythromycin,0.26717557251908397
+streptomycin,518,222,296,312,136,streptomycin,0.42857142857142855

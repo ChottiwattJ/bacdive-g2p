@@ -167,22 +167,41 @@ species). No other dataset has this breadth.
     in the metabolite modelling set) have a best score of 0, and 1,508
     modelling strains score < 50. **A minimum-score filter is not yet
     decided** — set it as part of the evaluation protocol, before results.
+- **AMR arm design (decided 2026-11-22): per-drug models AND pooling.**
+  - Per-drug: antibiotics use `MIN_STRAINS_ABX = 500` (metabolites stay at
+    800). Eight drugs pass: O/129 (1,384 strains), chloramphenicol 626,
+    ampicillin 621, tetracycline 596, kanamycin 563, gentamicin 540,
+    erythromycin 524, streptomycin 518. Error bars will be wide; report them.
+    O/129 is a vibriostatic identification agent, not a clinical antibiotic.
+  - Pooling ladder, from `dataset_antibiotic_pooled.parquet` (13,643 labels,
+    2,489 strains, 200 drugs; `drug_class` / `drug_target` set for the seven
+    drugs): single drug (~520–630) → same class (aminoglycosides 1,620) →
+    same target (ribosome 30S+50S 3,365) → all drugs (13,643).
+  - Caveat: ~1.14 strains per species and 85% type strains, so the AMR arm
+    tests cross-genus transfer far more than within-species variant effects.
+- Case variants ('Lincomycin'/'lincomycin') are collapsed per strain with the
+  same agree-or-drop rule as source conflicts. This removed 3 duplicate rows
+  and 1 conflicting pair (strain 170920, glycerol) from the metabolite dataset.
 
-## Plan
+## Plan (updated 2026-11-22)
 
-1. Full audit on all ~101k strains → per-trait table (n, pos/neg, n_genera).
-2. **Email Wang with that table.** Ask: (a) Kuehn et al. overlap — reproduce
-   and extend, or different angle? (b) GPU/cluster access?
-3. Pick target traits: enough strains, balanced, wide genus spread.
-4. Download protein FASTA per accession from NCBI (`ncbi-datasets-cli`).
-   Record attrition from dead/withdrawn accessions.
-5. Baseline: Pfam presence/absence → random forest, per trait. Three splits —
-   random, held-out-genus, held-out-family. Report MCC and balanced accuracy,
-   never plain accuracy. The random-vs-held-out gap is the first real result.
-6. ESM-2 embeddings of selected resistance-relevant protein families, same
-   classifier and splits, compared against step 5.
+Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
 
-Steps 1–5 are rotation-sized. Step 6 is the novel part.
+1. ~~Audit~~ and ~~target selection~~ — done.
+2. Download genome DNA for `data/accessions_amr.txt` (2,489) first, then the
+   rest of `accessions.txt`. NCBI's download endpoint needs versioned
+   accessions (`GCA_x.1`), so resolve versions via the dataset_report
+   endpoint first. Log failures; fall back to the next-best assembly.
+3. Gene calling with Prodigal (pyrodigal) on every genome — one tool for all,
+   to avoid annotation batch effects. ~1–4 s per genome.
+4. Pfam 39.0 scan (pyhmmer, GA cutoffs, all 53,275 families) → strain ×
+   family presence/absence. Measured 40–105 s per genome on 12 threads
+   (~34 h for the AMR arm, ~6 days for everything). Dedup identical proteins.
+5. Known-gene baseline for AMR (AMRFinderPlus or DIAMOND vs CARD).
+6. ESM-2 embeddings of selected families (GPU, alongside step 4).
+7. Splits (random / held-out genus / held-out family), written once.
+8. Models: per drug and pooling ladder; MCC + balanced accuracy, never plain
+   accuracy. The random-vs-held-out gap is the first real result.
 
 ## Environment
 
