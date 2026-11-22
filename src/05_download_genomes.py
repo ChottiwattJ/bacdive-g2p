@@ -29,7 +29,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import gzip
 import io
 import json
 import os
@@ -45,6 +44,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
 import bacdive_io as bio  # noqa: E402
+from runtime import keep_awake, write_gz_atomic  # noqa: E402
 
 API = "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/"
 BATCH = 20               # genomes per request; ~20-60 MB per zip
@@ -121,10 +121,7 @@ def fasta_stats(raw: bytes) -> tuple[int, int]:
 def save_genome(out_dir: Path, versioned: str, raw: bytes) -> str:
     """Write <versioned>.fna.gz atomically: a crash never leaves half a file."""
     final = out_dir / f"{versioned}.fna.gz"
-    tmp = final.with_suffix(".gz.tmp")
-    with gzip.open(tmp, "wb", compresslevel=6) as fh:
-        fh.write(raw)
-    tmp.replace(final)
+    write_gz_atomic(final, raw)
     return final.name
 
 
@@ -142,16 +139,6 @@ def append_manifest(path: Path, row: dict) -> None:
         if new:
             w.writeheader()
         w.writerow(row)
-
-
-def keep_awake() -> None:
-    """Stop Windows from sleeping while this process runs (no-op elsewhere;
-    on macOS run the script under `caffeinate -i`)."""
-    if sys.platform == "win32":
-        import ctypes
-        ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
-        ctypes.windll.kernel32.SetThreadExecutionState(
-            ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
 
 
 def fallback_candidates(raw_jsonl: Path, bacdive_ids: set[int]) -> dict[int, list[str]]:
