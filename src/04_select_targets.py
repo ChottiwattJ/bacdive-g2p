@@ -69,11 +69,12 @@ def build_dataset(labels_path: Path, analyte_col: str,
 
     with_genome = strains.loc[strains["n_genomes"] > 0,
                               ["bacdive_id", "accession", "genus", "family",
-                               "species", "assembly_level", "genome_score"]]
+                               "species", "is_type_strain", "assembly_level",
+                               "genome_score"]]
     df = labels.merge(with_genome, on="bacdive_id", how="inner")
     return df[["bacdive_id", "accession", "genus", "family", "species",
-               "assembly_level", "genome_score", "analyte_norm", "label",
-               "n_obs"]]
+               "is_type_strain", "assembly_level", "genome_score",
+               "analyte_norm", "label", "n_obs"]]
 
 
 def main():
