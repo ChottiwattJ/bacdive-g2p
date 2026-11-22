@@ -62,8 +62,11 @@ Gotchas found the hard way:
 - Genome accessions: `Sequence information` → `Genome sequences` (capital G,
   plural) → `INSDC accession` (e.g. `GCA_003269275`). API v2 changed this
   structure; older docs and the R package show different names.
-- A strain can have several assemblies; entries also carry `assembly level`
-  (contig/scaffold/complete), `BV-BRC accession`, and a `score`.
+- A strain can have several assemblies, listed in **no reliable order** (sorted
+  by score for only 48% of multi-assembly strains). Entries also carry
+  `assembly level` (contig/scaffold/chromosome/complete), `BV-BRC accession`,
+  `IMG accession`, `NCBI tax ID`, `description` and a `score`. Some entries
+  have no `INSDC accession` (BV-BRC/IMG only) and are skipped.
 - `Physiology and metabolism` → `antibiotic resistance` entries have
   `metabolite`, `is resistant`, `is sensitive`. There is **no** `is antibiotic`
   field — filtering on it silently returns nothing.
@@ -146,6 +149,24 @@ species). No other dataset has this breadth.
   observations agree; contradictory pairs are dropped and counted. Conservative
   — a contradictory label is noise in training and worse in the test set.
 - `+/-` ('variable') utilization values are dropped, not guessed at.
+- **Assembly choice (decided 2026-11-22): highest BacDive score**, ties broken
+  by assembly level (complete > chromosome > scaffold > contig), then by
+  accession. Implemented in `bacdive_io.pick_best_genome()`.
+  - Score definition (hub.dsmz.de/wiki/bacdive/genomes/): start at 100;
+    −25 not in RefSeq; −50 GenBank suppressed / −30 replaced; − contigs/5;
+    − (100 − CheckM completeness); − CheckM contamination; floored at 0.
+    BacDive states it exists to rank assemblies and recommend a best one.
+  - Chosen over level-first because the score also penalises contamination
+    (false gene presence) and suppressed/replaced records (likely download
+    failures); level-first ignores both (e.g. strain 17: level-first picks a
+    scaffold scoring 0 over a contig scoring 38.6).
+  - Affects 4,991 strains with >1 INSDC assembly; changes the pick vs. the
+    old `genomes[0]` for 2,227 of them (1,636 accessions in
+    `accessions.txt`). Labels and strain sets are unchanged.
+  - Chosen genome's score is kept as `genome_score`. 620 genome strains (279
+    in the metabolite modelling set) have a best score of 0, and 1,508
+    modelling strains score < 50. **A minimum-score filter is not yet
+    decided** — set it as part of the evaluation protocol, before results.
 
 ## Plan
 
@@ -165,7 +186,9 @@ Steps 1–5 are rotation-sized. Step 6 is the novel part.
 
 ## Environment
 
-- miniforge + mamba, env `g2p`, Python 3.11
+- miniforge + mamba, env `g2p`, Python 3.11; recreate with
+  `mamba env create -f environment.yml` (works on macOS and Windows; the
+  Windows env resolves to pandas 3.x and reproduces the macOS outputs)
 - Local GPU: RTX 3090, 24 GB — enough for ESM-2 650M inference (fp16) and
   probably 3B inference. Cache embeddings to disk; they are deterministic.
 - Compute is not the bottleneck. Data availability is.

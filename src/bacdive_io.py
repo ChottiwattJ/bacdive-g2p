@@ -94,7 +94,9 @@ def get_taxonomy(record: dict) -> dict:
 def get_genomes(record: dict) -> list[dict]:
     """[{accession, assembly_level, bvbrc, score}] — one row per assembly.
 
-    Several assemblies can be listed for one strain; prefer the most complete.
+    Several assemblies can be listed for one strain, in no reliable order;
+    use pick_best_genome() to choose one. Entries without an INSDC accession
+    (BV-BRC / IMG only) are skipped, since genomes are fetched from NCBI.
     """
     seq = _section(record, "Sequence information") or {}
     rows = []
@@ -111,6 +113,33 @@ def get_genomes(record: dict) -> list[dict]:
             "score": entry.get("score"),
         })
     return rows
+
+
+# Lower is better. Unknown levels sort last.
+_LEVEL_RANK = {"complete": 0, "chromosome": 1, "scaffold": 2, "contig": 3}
+
+
+def pick_best_genome(genomes: list[dict]) -> dict | None:
+    """Choose one assembly per strain: highest BacDive score wins.
+
+    BacDive's score (hub.dsmz.de/wiki/bacdive/genomes/) starts at 100 and
+    deducts for: not in RefSeq (-25), GenBank suppressed (-50) or replaced
+    (-30), contigs / 5, (100 - CheckM completeness), and CheckM
+    contamination; floored at 0. It therefore already penalises
+    fragmentation, missing genes, contamination and withdrawn records.
+
+    Ties are broken by assembly level (complete first), then by accession,
+    so the choice is identical on every run and machine.
+    """
+    if not genomes:
+        return None
+
+    def sort_key(g):
+        score = g["score"] if isinstance(g["score"], (int, float)) else -1
+        level = _LEVEL_RANK.get(g["assembly_level"], len(_LEVEL_RANK))
+        return (-score, level, g["accession"])
+
+    return min(genomes, key=sort_key)
 
 
 def get_genome_accessions(record: dict) -> list[str]:

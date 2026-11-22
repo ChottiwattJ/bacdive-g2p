@@ -108,4 +108,4 @@ antibiotic targets  1
 metabolite rows     130,550  strains 10,915
 antibiotic rows     1,384  strains 1,384
 genomes to download 10,921
-  assembly levels: {'contig': 62571, 'scaffold': 41637, 'complete': 24000, 'chromosome': 2342}
+  assembly levels: {'contig': 59105, 'scaffold': 39625, 'complete': 29240, 'chromosome': 2580}

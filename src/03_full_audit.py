@@ -94,13 +94,15 @@ def collect(raw: Path):
             continue
         tax = bio.get_taxonomy(rec)
         genomes = bio.get_genomes(rec)
+        best = bio.pick_best_genome(genomes) or {}
 
         strain_rows.append({
             "bacdive_id": sid,
             **tax,
             "n_genomes": len(genomes),
-            "accession": genomes[0]["accession"] if genomes else None,
-            "assembly_level": genomes[0]["assembly_level"] if genomes else None,
+            "accession": best.get("accession"),
+            "assembly_level": best.get("assembly_level"),
+            "genome_score": best.get("score"),
             "n_metabolite": len(bio.get_metabolite_utilization(rec)),
             "n_api": len(bio.get_api_tests(rec)),
             "n_resistance": len(bio.get_antibiotic_resistance(rec)),
