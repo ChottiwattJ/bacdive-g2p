@@ -84,6 +84,9 @@ def get_id(record: dict):
 def get_taxonomy(record: dict) -> dict:
     tax = _section(record, "Name and taxonomic classification") or {}
     return {
+        "phylum": tax.get("phylum"),
+        "class": tax.get("class"),
+        "order": tax.get("order"),
         "genus": tax.get("genus"),
         "species": tax.get("species"),
         "family": tax.get("family"),

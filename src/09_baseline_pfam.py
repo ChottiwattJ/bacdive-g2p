@@ -1,0 +1,157 @@
+"""Per-drug baseline models on Pfam presence/absence, under all three splits.
+
+    python src/09_baseline_pfam.py
+    python src/09_baseline_pfam.py --exclude-score-zero   # sensitivity check
+
+Inputs: data/pfam_matrix.npz (07), results/splits_amr.csv (08),
+data/dataset_antibiotic.parquet (04).
+
+Features: presence (copy number > 0) of Pfam families found in at least
+MIN_FAMILY_FRAC of the AMR genomes and not in all of them. The filter uses
+no labels, so applying it to all genomes before splitting leaks nothing.
+
+Models, fixed settings (no tuning, so no nested CV is needed):
+- taxonomy:  majority label of the closest training relatives: same genus,
+             else family, order, class, phylum, else all training strains.
+             Uses no genome at all; it shows how much "prediction" is just
+             relatedness, including broad groups such as phylum.
+- logreg:    L2 logistic regression, C=0.1, balanced class weights.
+- forest:    random forest, 500 trees, balanced class weights.
+
+Metrics (never plain accuracy): MCC and balanced accuracy on the
+out-of-fold predictions of all 5 folds together, plus the per-fold MCC
+mean and SD to show the spread.
+
+Writes results/baseline_pfam_amr[_noscore0].csv and the out-of-fold
+predictions to data/oof_pfam_amr[_noscore0].parquet.
+"""
+
+from __future__ import annotations
+
+import argparse
+import time
+import warnings
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import balanced_accuracy_score, matthews_corrcoef
+
+MIN_FAMILY_FRAC = 0.01
+SPLITS = ["fold_random", "fold_genus", "fold_family"]
+TAX_RANKS = ["genus", "family", "order", "class", "phylum"]   # closest first
+
+
+def taxonomy_predict(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
+    """Majority label of the closest training relatives, no genome used.
+
+    Tries genus, then family, order, class, phylum (a rank is skipped if
+    no training strain shares it, or if its vote is tied), then all
+    training strains. Under the family split this still sees the test
+    strain's order / class / phylum, so it is the fair reference for
+    "does Pfam know more than broad taxonomy?".
+    """
+    overall = train.label.mean() >= 0.5
+    votes = [train.groupby(r).label.mean() for r in TAX_RANKS]
+    out = []
+    for ranks in test[TAX_RANKS].itertuples(index=False):
+        for name, vote in zip(ranks, votes):
+            if name in vote.index and vote[name] != 0.5:
+                out.append(vote[name] > 0.5)
+                break
+        else:
+            out.append(overall)
+    return np.array(out)
+
+
+def make_models():
+    return {
+        "logreg": LogisticRegression(C=0.1, class_weight="balanced",
+                                     solver="liblinear", max_iter=2000),
+        "forest": RandomForestClassifier(n_estimators=500, max_features="sqrt",
+                                         class_weight="balanced_subsample",
+                                         n_jobs=-1, random_state=0),
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--exclude-score-zero", action="store_true",
+                    help="drop strains whose chosen genome has BacDive score 0")
+    args = ap.parse_args()
+    tag = "_noscore0" if args.exclude_score_zero else ""
+
+    m = np.load("data/pfam_matrix.npz")
+    present = m["X"] > 0
+    freq = present.mean(axis=0)
+    keep = (freq >= MIN_FAMILY_FRAC) & (freq < 1)
+    X_all = present[:, keep].astype(np.float32)
+    row_of = {a: i for i, a in enumerate(m["accession"])}
+    print(f"features: {keep.sum():,} of {len(keep):,} families "
+          f"(in >= {MIN_FAMILY_FRAC:.0%} of genomes, not in all)")
+
+    splits = pd.read_csv("results/splits_amr.csv")
+    labels = pd.read_parquet("data/dataset_antibiotic.parquet")
+    # taxonomy comes from the splits table (one cleaned placement per genus)
+    data = labels.drop(columns=["genus", "family"]).merge(
+        splits[["bacdive_id", *TAX_RANKS, *SPLITS]], on="bacdive_id")
+    data = data[data.accession.isin(row_of)]
+    if args.exclude_score_zero:
+        before = len(data)
+        data = data[data.genome_score > 0]
+        print(f"excluding score-0 genomes: {before - len(data)} labels dropped")
+
+    results, oof_rows = [], []
+    t0 = time.time()
+    for drug, dd in data.groupby("analyte_norm"):
+        dd = dd.reset_index(drop=True)
+        X = X_all[dd.accession.map(row_of).to_numpy()]
+        y = dd.label.to_numpy().astype(int)
+        for split in SPLITS:
+            preds = {name: np.zeros(len(dd), dtype=int)
+                     for name in ["taxonomy", "logreg", "forest"]}
+            fold_mcc = {name: [] for name in preds}
+            for k in sorted(dd[split].unique()):
+                te = (dd[split] == k).to_numpy()
+                tr = ~te
+                preds["taxonomy"][te] = taxonomy_predict(dd[tr], dd[te])
+                for name, model in make_models().items():
+                    model.fit(X[tr], y[tr])
+                    preds[name][te] = model.predict(X[te])
+                for name in preds:
+                    with warnings.catch_warnings():
+                        warnings.simplefilter("ignore")
+                        fold_mcc[name].append(matthews_corrcoef(y[te], preds[name][te]))
+            for name, p in preds.items():
+                results.append({
+                    "drug": drug, "split": split.removeprefix("fold_"),
+                    "model": name, "n": len(y), "n_resistant": int(y.sum()),
+                    "mcc": matthews_corrcoef(y, p),
+                    "balanced_acc": balanced_accuracy_score(y, p),
+                    "mcc_fold_mean": np.mean(fold_mcc[name]),
+                    "mcc_fold_sd": np.std(fold_mcc[name], ddof=1)})
+                oof_rows.append(pd.DataFrame({
+                    "bacdive_id": dd.bacdive_id, "drug": drug,
+                    "split": split.removeprefix("fold_"), "model": name,
+                    "label": y, "pred": p}))
+        print(f"  {drug[:30]:30s} n={len(y):>5}  done ({time.time() - t0:.0f} s)",
+              flush=True)
+
+    res = pd.DataFrame(results)
+    res.to_csv(f"results/baseline_pfam_amr{tag}.csv", index=False,
+               float_format="%.3f", lineterminator="\n")
+    pd.concat(oof_rows).to_parquet(f"data/oof_pfam_amr{tag}.parquet", index=False)
+
+    short = res.assign(drug=res.drug.str.slice(0, 15))
+    table = short.pivot_table(index="drug", columns=["split", "model"],
+                              values="mcc").round(2)
+    table = table.reindex(columns=pd.MultiIndex.from_product(
+        [["random", "genus", "family"], ["taxonomy", "logreg", "forest"]]))
+    print("\nMCC (out-of-fold, all 5 folds):\n" + table.to_string())
+    print(f"\nwrote results/baseline_pfam_amr{tag}.csv")
+
+
+if __name__ == "__main__":
+    main()

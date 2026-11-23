@@ -221,8 +221,46 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
 5. Known-gene baseline for AMR (AMRFinderPlus or DIAMOND vs CARD).
 6. ESM-2 embeddings of selected families (GPU, alongside step 4).
 7. Splits (random / held-out genus / held-out family), written once.
+   **Done (2026-11-23): `src/08_splits.py` → `results/splits_amr.csv`.**
+   5 folds per scheme, assigned per strain (shared by every drug and the
+   pooled models); grouped folds balanced greedily, fixed seed.
+   - Taxonomy had to be cleaned first, or the family split leaks. BacDive
+     records placement per strain: after reclassifications 14 genera (126
+     strains) sat in two families (e.g. *Bradyrhizobium* in
+     Bradyrhizobiaceae and Nitrobacteraceae), and 10 of them straddled
+     family folds. Phyla mixed pre- and post-2021 names (26 names → 19
+     phyla). Fix (`clean_ranks()`): synonyms unified, then every genus gets
+     one placement — the most common fully assigned one across all of
+     BacDive. *Aliarcobacter* has none anywhere and is set by hand (LPSN);
+     5 genera only partly placed get their own group at the missing ranks.
+     The script asserts no genus spans two folds in either grouped split.
+   - Known residual: families/orders renamed between genera (not within a
+     genus) still count as different groups, so the family split is
+     slightly easier than its name says. A genome-based taxonomy (GTDB)
+     would fix this if it matters.
 8. Models: per drug and pooling ladder; MCC + balanced accuracy, never plain
    accuracy. The random-vs-held-out gap is the first real result.
+   **First baseline done (2026-11-23): `src/09_baseline_pfam.py` →
+   `results/baseline_pfam_amr.csv`**, per drug only (pooling not yet).
+   Settings fixed in advance, no tuning: all genomes kept (score-0
+   sensitivity run still to do); features = Pfam presence for the 15,252
+   families in ≥1% of genomes; L2 logistic regression (C=0.1) and random
+   forest (500 trees), both class-balanced. Reference model "taxonomy"
+   uses no genome: majority label of the closest training relatives, from
+   genus up through family, order, class, phylum.
+   - Random splits flatter everything: taxonomy alone reaches MCC
+     0.24–0.54, Pfam 0.32–0.57.
+   - **With a fair taxonomy reference, Pfam mostly ties.** On held-out
+     families taxonomy still gets MCC 0.12–0.38 from order/class/phylum
+     alone (Gram-type-level knowledge). An earlier version that stopped at
+     family made Pfam look far better (taxonomy ≈ 0); that comparison was
+     unfair and is superseded.
+   - Pfam beats taxonomy consistently (≥4 of 5 folds) only for
+     **chloramphenicol** (logreg, family split: +0.24 MCC, 5/5 folds) and
+     **ampicillin** (+0.05–0.11, 4–5/5 folds, both grouped splits). The
+     other six drugs tie within fold noise (fold SD ±0.1–0.2).
+   - So far the AMR signal Pfam captures beyond relatedness is drug-specific;
+     the known-gene baseline (step 5) is the next test.
 
 ## Environment
 
@@ -232,3 +270,7 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
 - Local GPU: RTX 3090, 24 GB — enough for ESM-2 650M inference (fp16) and
   probably 3B inference. Cache embeddings to disk; they are deterministic.
 - Compute is not the bottleneck. Data availability is.
+- scikit-learn 1.9 added for the baselines (Mac: `mamba env update -f
+  environment.yml`). On Windows, run scipy/sklearn code in an activated env
+  (or `conda run -n g2p`); calling `envs\g2p\python.exe` directly crashes
+  with `0xc06d007f` because the wrong DLLs load.
