@@ -1,0 +1,601 @@
+drug,split,model,fold,mcc
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,taxonomy,0,0.478
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,logreg,0,0.576
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,forest,0,0.539
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,logreg+tax,0,0.576
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,forest+tax,0,0.530
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,taxonomy,1,0.592
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,logreg,1,0.527
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,forest,1,0.612
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,logreg+tax,1,0.527
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,forest+tax,1,0.604
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,taxonomy,2,0.623
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,logreg,2,0.525
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,forest,2,0.559
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,logreg+tax,2,0.525
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,forest+tax,2,0.562
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,taxonomy,3,0.520
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,logreg,3,0.537
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,forest,3,0.566
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,logreg+tax,3,0.537
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,forest+tax,3,0.566
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,taxonomy,4,0.540
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,logreg,4,0.553
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,forest,4,0.531
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,logreg+tax,4,0.553
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,forest+tax,4,0.524
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,taxonomy,0,0.493
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,logreg,0,0.320
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,forest,0,0.539
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,logreg+tax,0,0.320
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,forest+tax,0,0.424
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,taxonomy,1,0.485
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,logreg,1,0.366
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,forest,1,0.317
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,logreg+tax,1,0.366
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,forest+tax,1,0.334
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,taxonomy,2,0.191
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,logreg,2,0.331
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,forest,2,0.310
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,logreg+tax,2,0.331
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,forest+tax,2,0.306
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,taxonomy,3,0.308
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,logreg,3,0.369
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,forest,3,0.288
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,logreg+tax,3,0.369
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,forest+tax,3,0.238
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,taxonomy,4,0.547
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,logreg,4,0.523
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,forest,4,0.586
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,logreg+tax,4,0.525
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,forest+tax,4,0.611
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,taxonomy,0,0.002
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,logreg,0,0.154
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,forest,0,0.018
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,logreg+tax,0,0.154
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,forest+tax,0,0.002
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,taxonomy,1,0.492
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,logreg,1,0.302
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,forest,1,0.461
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,logreg+tax,1,0.302
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,forest+tax,1,0.433
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,taxonomy,2,0.124
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,logreg,2,0.040
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,forest,2,0.167
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,logreg+tax,2,0.040
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,forest+tax,2,0.093
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,taxonomy,3,0.379
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,logreg,3,0.417
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,forest,3,0.268
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,logreg+tax,3,0.426
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,forest+tax,3,0.268
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,taxonomy,4,0.340
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,logreg,4,0.345
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,forest,4,0.479
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,logreg+tax,4,0.337
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,forest+tax,4,0.521
+ampicillin,random,taxonomy,0,0.417
+ampicillin,random,logreg,0,0.525
+ampicillin,random,forest,0,0.570
+ampicillin,random,logreg+tax,0,0.525
+ampicillin,random,forest+tax,0,0.574
+ampicillin,random,taxonomy,1,0.412
+ampicillin,random,logreg,1,0.409
+ampicillin,random,forest,1,0.499
+ampicillin,random,logreg+tax,1,0.409
+ampicillin,random,forest+tax,1,0.499
+ampicillin,random,taxonomy,2,0.546
+ampicillin,random,logreg,2,0.467
+ampicillin,random,forest,2,0.528
+ampicillin,random,logreg+tax,2,0.467
+ampicillin,random,forest+tax,2,0.514
+ampicillin,random,taxonomy,3,0.428
+ampicillin,random,logreg,3,0.480
+ampicillin,random,forest,3,0.552
+ampicillin,random,logreg+tax,3,0.480
+ampicillin,random,forest+tax,3,0.530
+ampicillin,random,taxonomy,4,0.316
+ampicillin,random,logreg,4,0.349
+ampicillin,random,forest,4,0.460
+ampicillin,random,logreg+tax,4,0.349
+ampicillin,random,forest+tax,4,0.419
+ampicillin,genus,taxonomy,0,0.397
+ampicillin,genus,logreg,0,0.354
+ampicillin,genus,forest,0,0.434
+ampicillin,genus,logreg+tax,0,0.354
+ampicillin,genus,forest+tax,0,0.402
+ampicillin,genus,taxonomy,1,0.235
+ampicillin,genus,logreg,1,0.343
+ampicillin,genus,forest,1,0.226
+ampicillin,genus,logreg+tax,1,0.343
+ampicillin,genus,forest+tax,1,0.257
+ampicillin,genus,taxonomy,2,0.425
+ampicillin,genus,logreg,2,0.415
+ampicillin,genus,forest,2,0.406
+ampicillin,genus,logreg+tax,2,0.415
+ampicillin,genus,forest+tax,2,0.445
+ampicillin,genus,taxonomy,3,0.168
+ampicillin,genus,logreg,3,0.282
+ampicillin,genus,forest,3,0.340
+ampicillin,genus,logreg+tax,3,0.282
+ampicillin,genus,forest+tax,3,0.300
+ampicillin,genus,taxonomy,4,0.314
+ampicillin,genus,logreg,4,0.600
+ampicillin,genus,forest,4,0.674
+ampicillin,genus,logreg+tax,4,0.600
+ampicillin,genus,forest+tax,4,0.635
+ampicillin,family,taxonomy,0,0.670
+ampicillin,family,logreg,0,0.388
+ampicillin,family,forest,0,0.506
+ampicillin,family,logreg+tax,0,0.419
+ampicillin,family,forest+tax,0,0.517
+ampicillin,family,taxonomy,1,0.049
+ampicillin,family,logreg,1,0.246
+ampicillin,family,forest,1,0.244
+ampicillin,family,logreg+tax,1,0.246
+ampicillin,family,forest+tax,1,0.344
+ampicillin,family,taxonomy,2,0.029
+ampicillin,family,logreg,2,0.237
+ampicillin,family,forest,2,0.268
+ampicillin,family,logreg+tax,2,0.237
+ampicillin,family,forest+tax,2,0.306
+ampicillin,family,taxonomy,3,0.262
+ampicillin,family,logreg,3,0.318
+ampicillin,family,forest,3,0.488
+ampicillin,family,logreg+tax,3,0.318
+ampicillin,family,forest+tax,3,0.451
+ampicillin,family,taxonomy,4,0.426
+ampicillin,family,logreg,4,0.519
+ampicillin,family,forest,4,0.498
+ampicillin,family,logreg+tax,4,0.519
+ampicillin,family,forest+tax,4,0.591
+chloramphenicol,random,taxonomy,0,0.459
+chloramphenicol,random,logreg,0,0.378
+chloramphenicol,random,forest,0,0.311
+chloramphenicol,random,logreg+tax,0,0.378
+chloramphenicol,random,forest+tax,0,0.364
+chloramphenicol,random,taxonomy,1,0.530
+chloramphenicol,random,logreg,1,0.554
+chloramphenicol,random,forest,1,0.477
+chloramphenicol,random,logreg+tax,1,0.554
+chloramphenicol,random,forest+tax,1,0.477
+chloramphenicol,random,taxonomy,2,0.505
+chloramphenicol,random,logreg,2,0.584
+chloramphenicol,random,forest,2,0.676
+chloramphenicol,random,logreg+tax,2,0.584
+chloramphenicol,random,forest+tax,2,0.637
+chloramphenicol,random,taxonomy,3,0.625
+chloramphenicol,random,logreg,3,0.361
+chloramphenicol,random,forest,3,0.423
+chloramphenicol,random,logreg+tax,3,0.361
+chloramphenicol,random,forest+tax,3,0.423
+chloramphenicol,random,taxonomy,4,0.555
+chloramphenicol,random,logreg,4,0.595
+chloramphenicol,random,forest,4,0.579
+chloramphenicol,random,logreg+tax,4,0.595
+chloramphenicol,random,forest+tax,4,0.579
+chloramphenicol,genus,taxonomy,0,0.423
+chloramphenicol,genus,logreg,0,0.433
+chloramphenicol,genus,forest,0,0.181
+chloramphenicol,genus,logreg+tax,0,0.433
+chloramphenicol,genus,forest+tax,0,0.112
+chloramphenicol,genus,taxonomy,1,0.514
+chloramphenicol,genus,logreg,1,0.458
+chloramphenicol,genus,forest,1,0.496
+chloramphenicol,genus,logreg+tax,1,0.458
+chloramphenicol,genus,forest+tax,1,0.496
+chloramphenicol,genus,taxonomy,2,0.185
+chloramphenicol,genus,logreg,2,0.316
+chloramphenicol,genus,forest,2,0.149
+chloramphenicol,genus,logreg+tax,2,0.316
+chloramphenicol,genus,forest+tax,2,0.126
+chloramphenicol,genus,taxonomy,3,0.480
+chloramphenicol,genus,logreg,3,0.464
+chloramphenicol,genus,forest,3,0.309
+chloramphenicol,genus,logreg+tax,3,0.464
+chloramphenicol,genus,forest+tax,3,0.309
+chloramphenicol,genus,taxonomy,4,0.344
+chloramphenicol,genus,logreg,4,0.645
+chloramphenicol,genus,forest,4,0.296
+chloramphenicol,genus,logreg+tax,4,0.645
+chloramphenicol,genus,forest+tax,4,0.296
+chloramphenicol,family,taxonomy,0,-0.111
+chloramphenicol,family,logreg,0,0.203
+chloramphenicol,family,forest,0,0.000
+chloramphenicol,family,logreg+tax,0,0.203
+chloramphenicol,family,forest+tax,0,0.000
+chloramphenicol,family,taxonomy,1,-0.049
+chloramphenicol,family,logreg,1,0.433
+chloramphenicol,family,forest,1,0.174
+chloramphenicol,family,logreg+tax,1,0.433
+chloramphenicol,family,forest+tax,1,0.174
+chloramphenicol,family,taxonomy,2,0.167
+chloramphenicol,family,logreg,2,0.224
+chloramphenicol,family,forest,2,0.167
+chloramphenicol,family,logreg+tax,2,0.224
+chloramphenicol,family,forest+tax,2,0.064
+chloramphenicol,family,taxonomy,3,0.410
+chloramphenicol,family,logreg,3,0.487
+chloramphenicol,family,forest,3,0.510
+chloramphenicol,family,logreg+tax,3,0.487
+chloramphenicol,family,forest+tax,3,0.512
+chloramphenicol,family,taxonomy,4,0.233
+chloramphenicol,family,logreg,4,0.429
+chloramphenicol,family,forest,4,0.261
+chloramphenicol,family,logreg+tax,4,0.429
+chloramphenicol,family,forest+tax,4,0.311
+erythromycin,random,taxonomy,0,0.486
+erythromycin,random,logreg,0,0.559
+erythromycin,random,forest,0,0.477
+erythromycin,random,logreg+tax,0,0.559
+erythromycin,random,forest+tax,0,0.477
+erythromycin,random,taxonomy,1,0.282
+erythromycin,random,logreg,1,0.448
+erythromycin,random,forest,1,0.255
+erythromycin,random,logreg+tax,1,0.448
+erythromycin,random,forest+tax,1,0.322
+erythromycin,random,taxonomy,2,0.355
+erythromycin,random,logreg,2,0.435
+erythromycin,random,forest,2,0.344
+erythromycin,random,logreg+tax,2,0.435
+erythromycin,random,forest+tax,2,0.392
+erythromycin,random,taxonomy,3,0.189
+erythromycin,random,logreg,3,0.256
+erythromycin,random,forest,3,0.229
+erythromycin,random,logreg+tax,3,0.256
+erythromycin,random,forest+tax,3,0.229
+erythromycin,random,taxonomy,4,0.492
+erythromycin,random,logreg,4,0.339
+erythromycin,random,forest,4,0.463
+erythromycin,random,logreg+tax,4,0.358
+erythromycin,random,forest+tax,4,0.463
+erythromycin,genus,taxonomy,0,0.147
+erythromycin,genus,logreg,0,0.303
+erythromycin,genus,forest,0,0.172
+erythromycin,genus,logreg+tax,0,0.303
+erythromycin,genus,forest+tax,0,0.245
+erythromycin,genus,taxonomy,1,0.248
+erythromycin,genus,logreg,1,0.238
+erythromycin,genus,forest,1,0.384
+erythromycin,genus,logreg+tax,1,0.238
+erythromycin,genus,forest+tax,1,0.267
+erythromycin,genus,taxonomy,2,0.105
+erythromycin,genus,logreg,2,0.196
+erythromycin,genus,forest,2,0.166
+erythromycin,genus,logreg+tax,2,0.196
+erythromycin,genus,forest+tax,2,0.065
+erythromycin,genus,taxonomy,3,0.227
+erythromycin,genus,logreg,3,0.259
+erythromycin,genus,forest,3,0.093
+erythromycin,genus,logreg+tax,3,0.259
+erythromycin,genus,forest+tax,3,0.165
+erythromycin,genus,taxonomy,4,0.430
+erythromycin,genus,logreg,4,0.506
+erythromycin,genus,forest,4,0.492
+erythromycin,genus,logreg+tax,4,0.506
+erythromycin,genus,forest+tax,4,0.492
+erythromycin,family,taxonomy,0,0.377
+erythromycin,family,logreg,0,0.332
+erythromycin,family,forest,0,0.259
+erythromycin,family,logreg+tax,0,0.332
+erythromycin,family,forest+tax,0,0.259
+erythromycin,family,taxonomy,1,0.212
+erythromycin,family,logreg,1,0.296
+erythromycin,family,forest,1,0.214
+erythromycin,family,logreg+tax,1,0.296
+erythromycin,family,forest+tax,1,0.214
+erythromycin,family,taxonomy,2,0.108
+erythromycin,family,logreg,2,0.134
+erythromycin,family,forest,2,0.000
+erythromycin,family,logreg+tax,2,0.134
+erythromycin,family,forest+tax,2,0.000
+erythromycin,family,taxonomy,3,0.339
+erythromycin,family,logreg,3,0.313
+erythromycin,family,forest,3,0.290
+erythromycin,family,logreg+tax,3,0.313
+erythromycin,family,forest+tax,3,0.261
+erythromycin,family,taxonomy,4,0.269
+erythromycin,family,logreg,4,0.023
+erythromycin,family,forest,4,0.069
+erythromycin,family,logreg+tax,4,0.023
+erythromycin,family,forest+tax,4,0.189
+gentamicin,random,taxonomy,0,0.410
+gentamicin,random,logreg,0,0.260
+gentamicin,random,forest,0,0.346
+gentamicin,random,logreg+tax,0,0.260
+gentamicin,random,forest+tax,0,0.346
+gentamicin,random,taxonomy,1,0.390
+gentamicin,random,logreg,1,0.339
+gentamicin,random,forest,1,0.399
+gentamicin,random,logreg+tax,1,0.339
+gentamicin,random,forest+tax,1,0.454
+gentamicin,random,taxonomy,2,0.437
+gentamicin,random,logreg,2,0.542
+gentamicin,random,forest,2,0.500
+gentamicin,random,logreg+tax,2,0.542
+gentamicin,random,forest+tax,2,0.478
+gentamicin,random,taxonomy,3,0.362
+gentamicin,random,logreg,3,0.471
+gentamicin,random,forest,3,0.500
+gentamicin,random,logreg+tax,3,0.471
+gentamicin,random,forest+tax,3,0.500
+gentamicin,random,taxonomy,4,0.357
+gentamicin,random,logreg,4,0.452
+gentamicin,random,forest,4,0.533
+gentamicin,random,logreg+tax,4,0.452
+gentamicin,random,forest+tax,4,0.512
+gentamicin,genus,taxonomy,0,0.437
+gentamicin,genus,logreg,0,0.369
+gentamicin,genus,forest,0,0.437
+gentamicin,genus,logreg+tax,0,0.369
+gentamicin,genus,forest+tax,0,0.437
+gentamicin,genus,taxonomy,1,0.468
+gentamicin,genus,logreg,1,0.567
+gentamicin,genus,forest,1,0.514
+gentamicin,genus,logreg+tax,1,0.567
+gentamicin,genus,forest+tax,1,0.514
+gentamicin,genus,taxonomy,2,0.356
+gentamicin,genus,logreg,2,0.393
+gentamicin,genus,forest,2,0.502
+gentamicin,genus,logreg+tax,2,0.393
+gentamicin,genus,forest+tax,2,0.502
+gentamicin,genus,taxonomy,3,0.420
+gentamicin,genus,logreg,3,0.437
+gentamicin,genus,forest,3,0.393
+gentamicin,genus,logreg+tax,3,0.437
+gentamicin,genus,forest+tax,3,0.393
+gentamicin,genus,taxonomy,4,0.484
+gentamicin,genus,logreg,4,0.345
+gentamicin,genus,forest,4,0.484
+gentamicin,genus,logreg+tax,4,0.345
+gentamicin,genus,forest+tax,4,0.449
+gentamicin,family,taxonomy,0,-0.055
+gentamicin,family,logreg,0,-0.049
+gentamicin,family,forest,0,-0.055
+gentamicin,family,logreg+tax,0,-0.049
+gentamicin,family,forest+tax,0,-0.055
+gentamicin,family,taxonomy,1,0.177
+gentamicin,family,logreg,1,0.322
+gentamicin,family,forest,1,0.317
+gentamicin,family,logreg+tax,1,0.322
+gentamicin,family,forest+tax,1,0.351
+gentamicin,family,taxonomy,2,0.497
+gentamicin,family,logreg,2,0.505
+gentamicin,family,forest,2,0.529
+gentamicin,family,logreg+tax,2,0.497
+gentamicin,family,forest+tax,2,0.542
+gentamicin,family,taxonomy,3,0.439
+gentamicin,family,logreg,3,0.338
+gentamicin,family,forest,3,0.481
+gentamicin,family,logreg+tax,3,0.338
+gentamicin,family,forest+tax,3,0.481
+gentamicin,family,taxonomy,4,0.281
+gentamicin,family,logreg,4,0.198
+gentamicin,family,forest,4,0.278
+gentamicin,family,logreg+tax,4,0.198
+gentamicin,family,forest+tax,4,0.338
+kanamycin,random,taxonomy,0,0.193
+kanamycin,random,logreg,0,0.319
+kanamycin,random,forest,0,0.273
+kanamycin,random,logreg+tax,0,0.304
+kanamycin,random,forest+tax,0,0.326
+kanamycin,random,taxonomy,1,0.342
+kanamycin,random,logreg,1,0.327
+kanamycin,random,forest,1,0.383
+kanamycin,random,logreg+tax,1,0.327
+kanamycin,random,forest+tax,1,0.403
+kanamycin,random,taxonomy,2,0.341
+kanamycin,random,logreg,2,0.450
+kanamycin,random,forest,2,0.504
+kanamycin,random,logreg+tax,2,0.450
+kanamycin,random,forest+tax,2,0.521
+kanamycin,random,taxonomy,3,0.429
+kanamycin,random,logreg,3,0.362
+kanamycin,random,forest,3,0.487
+kanamycin,random,logreg+tax,3,0.362
+kanamycin,random,forest+tax,3,0.513
+kanamycin,random,taxonomy,4,0.367
+kanamycin,random,logreg,4,0.472
+kanamycin,random,forest,4,0.390
+kanamycin,random,logreg+tax,4,0.472
+kanamycin,random,forest+tax,4,0.449
+kanamycin,genus,taxonomy,0,0.196
+kanamycin,genus,logreg,0,0.221
+kanamycin,genus,forest,0,0.304
+kanamycin,genus,logreg+tax,0,0.221
+kanamycin,genus,forest+tax,0,0.283
+kanamycin,genus,taxonomy,1,0.278
+kanamycin,genus,logreg,1,0.220
+kanamycin,genus,forest,1,0.314
+kanamycin,genus,logreg+tax,1,0.220
+kanamycin,genus,forest+tax,1,0.314
+kanamycin,genus,taxonomy,2,0.357
+kanamycin,genus,logreg,2,0.372
+kanamycin,genus,forest,2,0.423
+kanamycin,genus,logreg+tax,2,0.372
+kanamycin,genus,forest+tax,2,0.438
+kanamycin,genus,taxonomy,3,0.375
+kanamycin,genus,logreg,3,0.309
+kanamycin,genus,forest,3,0.376
+kanamycin,genus,logreg+tax,3,0.309
+kanamycin,genus,forest+tax,3,0.377
+kanamycin,genus,taxonomy,4,0.194
+kanamycin,genus,logreg,4,0.143
+kanamycin,genus,forest,4,0.202
+kanamycin,genus,logreg+tax,4,0.143
+kanamycin,genus,forest+tax,4,0.202
+kanamycin,family,taxonomy,0,-0.104
+kanamycin,family,logreg,0,-0.231
+kanamycin,family,forest,0,0.234
+kanamycin,family,logreg+tax,0,-0.214
+kanamycin,family,forest+tax,0,0.234
+kanamycin,family,taxonomy,1,0.290
+kanamycin,family,logreg,1,0.332
+kanamycin,family,forest,1,0.266
+kanamycin,family,logreg+tax,1,0.332
+kanamycin,family,forest+tax,1,0.238
+kanamycin,family,taxonomy,2,0.312
+kanamycin,family,logreg,2,0.314
+kanamycin,family,forest,2,0.347
+kanamycin,family,logreg+tax,2,0.314
+kanamycin,family,forest+tax,2,0.376
+kanamycin,family,taxonomy,3,0.349
+kanamycin,family,logreg,3,0.260
+kanamycin,family,forest,3,0.320
+kanamycin,family,logreg+tax,3,0.260
+kanamycin,family,forest+tax,3,0.351
+kanamycin,family,taxonomy,4,0.380
+kanamycin,family,logreg,4,0.216
+kanamycin,family,forest,4,0.478
+kanamycin,family,logreg+tax,4,0.216
+kanamycin,family,forest+tax,4,0.503
+streptomycin,random,taxonomy,0,0.237
+streptomycin,random,logreg,0,0.182
+streptomycin,random,forest,0,0.211
+streptomycin,random,logreg+tax,0,0.182
+streptomycin,random,forest+tax,0,0.227
+streptomycin,random,taxonomy,1,0.328
+streptomycin,random,logreg,1,0.417
+streptomycin,random,forest,1,0.523
+streptomycin,random,logreg+tax,1,0.417
+streptomycin,random,forest+tax,1,0.542
+streptomycin,random,taxonomy,2,0.412
+streptomycin,random,logreg,2,0.447
+streptomycin,random,forest,2,0.434
+streptomycin,random,logreg+tax,2,0.447
+streptomycin,random,forest+tax,2,0.457
+streptomycin,random,taxonomy,3,0.508
+streptomycin,random,logreg,3,0.491
+streptomycin,random,forest,3,0.536
+streptomycin,random,logreg+tax,3,0.491
+streptomycin,random,forest+tax,3,0.516
+streptomycin,random,taxonomy,4,0.407
+streptomycin,random,logreg,4,0.510
+streptomycin,random,forest,4,0.480
+streptomycin,random,logreg+tax,4,0.510
+streptomycin,random,forest+tax,4,0.527
+streptomycin,genus,taxonomy,0,0.356
+streptomycin,genus,logreg,0,0.473
+streptomycin,genus,forest,0,0.432
+streptomycin,genus,logreg+tax,0,0.473
+streptomycin,genus,forest+tax,0,0.468
+streptomycin,genus,taxonomy,1,0.432
+streptomycin,genus,logreg,1,0.407
+streptomycin,genus,forest,1,0.468
+streptomycin,genus,logreg+tax,1,0.407
+streptomycin,genus,forest+tax,1,0.468
+streptomycin,genus,taxonomy,2,0.447
+streptomycin,genus,logreg,2,0.464
+streptomycin,genus,forest,2,0.417
+streptomycin,genus,logreg+tax,2,0.464
+streptomycin,genus,forest+tax,2,0.466
+streptomycin,genus,taxonomy,3,0.348
+streptomycin,genus,logreg,3,0.348
+streptomycin,genus,forest,3,0.387
+streptomycin,genus,logreg+tax,3,0.348
+streptomycin,genus,forest+tax,3,0.363
+streptomycin,genus,taxonomy,4,0.281
+streptomycin,genus,logreg,4,0.357
+streptomycin,genus,forest,4,0.320
+streptomycin,genus,logreg+tax,4,0.357
+streptomycin,genus,forest+tax,4,0.281
+streptomycin,family,taxonomy,0,0.162
+streptomycin,family,logreg,0,-0.011
+streptomycin,family,forest,0,0.096
+streptomycin,family,logreg+tax,0,-0.011
+streptomycin,family,forest+tax,0,0.096
+streptomycin,family,taxonomy,1,-0.077
+streptomycin,family,logreg,1,0.193
+streptomycin,family,forest,1,0.118
+streptomycin,family,logreg+tax,1,0.193
+streptomycin,family,forest+tax,1,0.118
+streptomycin,family,taxonomy,2,0.098
+streptomycin,family,logreg,2,0.243
+streptomycin,family,forest,2,0.344
+streptomycin,family,logreg+tax,2,0.243
+streptomycin,family,forest+tax,2,0.365
+streptomycin,family,taxonomy,3,0.404
+streptomycin,family,logreg,3,0.360
+streptomycin,family,forest,3,0.471
+streptomycin,family,logreg+tax,3,0.360
+streptomycin,family,forest+tax,3,0.477
+streptomycin,family,taxonomy,4,0.418
+streptomycin,family,logreg,4,0.284
+streptomycin,family,forest,4,0.383
+streptomycin,family,logreg+tax,4,0.284
+streptomycin,family,forest+tax,4,0.403
+tetracycline,random,taxonomy,0,0.229
+tetracycline,random,logreg,0,0.313
+tetracycline,random,forest,0,0.267
+tetracycline,random,logreg+tax,0,0.313
+tetracycline,random,forest+tax,0,0.219
+tetracycline,random,taxonomy,1,0.199
+tetracycline,random,logreg,1,0.245
+tetracycline,random,forest,1,0.246
+tetracycline,random,logreg+tax,1,0.245
+tetracycline,random,forest+tax,1,0.199
+tetracycline,random,taxonomy,2,0.240
+tetracycline,random,logreg,2,0.368
+tetracycline,random,forest,2,0.312
+tetracycline,random,logreg+tax,2,0.368
+tetracycline,random,forest+tax,2,0.274
+tetracycline,random,taxonomy,3,0.129
+tetracycline,random,logreg,3,0.275
+tetracycline,random,forest,3,0.260
+tetracycline,random,logreg+tax,3,0.275
+tetracycline,random,forest+tax,3,0.204
+tetracycline,random,taxonomy,4,0.310
+tetracycline,random,logreg,4,0.387
+tetracycline,random,forest,4,0.302
+tetracycline,random,logreg+tax,4,0.387
+tetracycline,random,forest+tax,4,0.267
+tetracycline,genus,taxonomy,0,0.067
+tetracycline,genus,logreg,0,0.144
+tetracycline,genus,forest,0,0.204
+tetracycline,genus,logreg+tax,0,0.144
+tetracycline,genus,forest+tax,0,0.204
+tetracycline,genus,taxonomy,1,0.404
+tetracycline,genus,logreg,1,0.446
+tetracycline,genus,forest,1,0.370
+tetracycline,genus,logreg+tax,1,0.446
+tetracycline,genus,forest+tax,1,0.355
+tetracycline,genus,taxonomy,2,0.169
+tetracycline,genus,logreg,2,0.418
+tetracycline,genus,forest,2,0.253
+tetracycline,genus,logreg+tax,2,0.418
+tetracycline,genus,forest+tax,2,0.273
+tetracycline,genus,taxonomy,3,0.113
+tetracycline,genus,logreg,3,0.139
+tetracycline,genus,forest,3,0.089
+tetracycline,genus,logreg+tax,3,0.139
+tetracycline,genus,forest+tax,3,0.089
+tetracycline,genus,taxonomy,4,0.072
+tetracycline,genus,logreg,4,0.160
+tetracycline,genus,forest,4,0.102
+tetracycline,genus,logreg+tax,4,0.160
+tetracycline,genus,forest+tax,4,0.240
+tetracycline,family,taxonomy,0,0.044
+tetracycline,family,logreg,0,-0.090
+tetracycline,family,forest,0,-0.098
+tetracycline,family,logreg+tax,0,-0.090
+tetracycline,family,forest+tax,0,-0.098
+tetracycline,family,taxonomy,1,-0.066
+tetracycline,family,logreg,1,0.049
+tetracycline,family,forest,1,0.000
+tetracycline,family,logreg+tax,1,0.049
+tetracycline,family,forest+tax,1,0.000
+tetracycline,family,taxonomy,2,0.166
+tetracycline,family,logreg,2,0.180
+tetracycline,family,forest,2,0.011
+tetracycline,family,logreg+tax,2,0.180
+tetracycline,family,forest+tax,2,0.011
+tetracycline,family,taxonomy,3,0.281
+tetracycline,family,logreg,3,0.432
+tetracycline,family,forest,3,0.473
+tetracycline,family,logreg+tax,3,0.432
+tetracycline,family,forest+tax,3,0.503
+tetracycline,family,taxonomy,4,0.059
+tetracycline,family,logreg,4,0.128
+tetracycline,family,forest,4,0.072
+tetracycline,family,logreg+tax,4,0.128
+tetracycline,family,forest+tax,4,0.086

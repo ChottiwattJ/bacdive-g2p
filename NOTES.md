@@ -261,6 +261,20 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
      other six drugs tie within fold noise (fold SD ±0.1–0.2).
    - So far the AMR signal Pfam captures beyond relatedness is drug-specific;
      the known-gene baseline (step 5) is the next test.
+   - **Two follow-up checks (2026-11-23)**, per-fold MCC now saved in
+     `results/baseline_pfam_amr[_noscore0]_folds.csv`:
+     - Pfam + one-hot taxonomy (`logreg+tax`, `forest+tax`) changes MCC by
+       only ~±0.02 versus Pfam alone. Pfam presence/absence already encodes
+       lineage (which ~2,800 families a genome has is a taxonomic
+       fingerprint), so "Pfam ≈ taxonomy" means the models largely use
+       Pfam *as* taxonomy.
+     - Excluding score-0 genomes (`--exclude-score-zero`, 121 labels,
+       2.6%) moves results by ≤ ~0.05, within noise: poor assemblies are
+       not what limits the models. Keeping all genomes stays the default.
+     - Robust across both: chloramphenicol (logreg, family split +0.23,
+       5/5 folds) and ampicillin (+0.05–0.15, 4/5). Both are drugs where
+       resistance is often one specific acquired gene (CAT,
+       beta-lactamases), which points to the known-gene baseline next.
 
 ## Environment
 
