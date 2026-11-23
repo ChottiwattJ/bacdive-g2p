@@ -192,11 +192,32 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
    rest of `accessions.txt`. NCBI's download endpoint needs versioned
    accessions (`GCA_x.1`), so resolve versions via the dataset_report
    endpoint first. Log failures; fall back to the next-best assembly.
+   **AMR arm done (2026-11-23): 2,488 of 2,489.** The one failure,
+   GCA_001050015 (strain 133382, *Mycobacterium malmesburyense*, type
+   strain), is suppressed at NCBI and has no other assembly.
 3. Gene calling with Prodigal (pyrodigal) on every genome — one tool for all,
    to avoid annotation batch effects. ~1–4 s per genome.
 4. Pfam 39.0 scan (pyhmmer, GA cutoffs, all 53,275 families) → strain ×
    family presence/absence. Measured 40–105 s per genome on 12 threads
    (~34 h for the AMR arm, ~6 days for everything). Dedup identical proteins.
+   **AMR arm done (2026-11-23): all 2,488 genomes**, split between the PC
+   (1,608, forward) and a MacBook (880, `--reverse`); which machine did each
+   genome is in `data/pfam_hits/SCANNED_BY.csv`, run details in
+   `RUN_INFO.json` (PC) and `RUN_INFO_mac.json` (Apple ARM).
+   - Cross-machine check (9 genomes scanned on both): proteins identical;
+     every (protein, family) pair and domain count identical, so the
+     presence/absence table does not depend on the machine. Bit scores
+     differ in the last rounded digit, and 3 of ~86,000 rows have a domain
+     envelope shifted (1–14 residues) — floating-point differences between
+     Apple ARM and x86. Matters only if scores or envelopes are used
+     directly (e.g. cutting domains for ESM-2); then rescan on one machine.
+   - Sanity: median 87% of proteins with ≥1 Pfam domain, median 2,769
+     families per genome, 54 ribosomal-protein families in ≥95% of genomes.
+     Lowest coverage (23–58%) is in score-0, highly fragmented assemblies,
+     which bears on the minimum-score decision.
+   - Single resistance families barely separate resistant from sensitive
+     (e.g. chloramphenicol resistant 29% with CAT vs 23% without), so the
+     known-gene baseline (step 5) matters.
 5. Known-gene baseline for AMR (AMRFinderPlus or DIAMOND vs CARD).
 6. ESM-2 embeddings of selected families (GPU, alongside step 4).
 7. Splits (random / held-out genus / held-out family), written once.
