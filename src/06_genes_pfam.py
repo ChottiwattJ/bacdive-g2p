@@ -4,6 +4,12 @@
     python src/06_genes_pfam.py --limit 3       # test on a few
     caffeinate -i python src/06_genes_pfam.py   # macOS: keep the Mac awake
 
+Two machines: run one normally and the other with --reverse. They work from
+opposite ends of the same sorted list and meet wherever their speeds put
+them; stop both when their finished counts add up to the total, then copy
+one machine's data/pfam_hits and data/proteins into the other's. Results
+are deterministic, so a genome done on both is identical.
+
 Input: the genomes listed (status ok / fallback) in <genomes>/manifest.csv,
 which 05_download_genomes.py writes. Each machine processes the genomes it
 downloaded itself.
@@ -166,6 +172,9 @@ def main():
     ap.add_argument("--pfam", type=Path, default=Path("data/pfam/Pfam-A.hmm"))
     ap.add_argument("--cpus", type=int, default=os.cpu_count())
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--reverse", action="store_true",
+                    help="process from the end of the list backwards, so a "
+                         "second machine can work towards the first one")
     ap.add_argument("--no-dedup", action="store_true",
                     help="scan every protein copy (for checking dedup only)")
     args = ap.parse_args()
@@ -176,7 +185,7 @@ def main():
 
     with (args.genomes / "manifest.csv").open(newline="") as fh:
         rows = [r for r in csv.DictReader(fh) if r["status"] in ("ok", "fallback")]
-    rows.sort(key=lambda r: r["used"])
+    rows.sort(key=lambda r: r["used"], reverse=args.reverse)
     todo = [r for r in rows if not (args.hits / f"{r['used']}.tsv.gz").exists()]
     n_done = len(rows) - len(todo)
     if args.limit:
