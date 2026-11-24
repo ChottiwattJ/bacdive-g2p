@@ -465,6 +465,27 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
        protein at a boundary; fp16 GPU batching). Pfam-only output is
        unchanged. Same calls as Pfam alone on the test genome, as the
        fold tests predicted (0.310 vs 0.317).
+     - **First outside genome: *E. coli* K-12 MG1655** (GCF_000005845.2,
+       not in training). Two bugs found and fixed:
+       - "In training data" was decided from an identical Pfam profile,
+         but K-12 relatives share every family (two training genomes at
+         similarity 1.00). It now needs an exact match of the set of
+         protein sequences (fingerprint per training genome, built once
+         from data/proteins → `data/models/ref_fingerprints.npz`).
+       - Relatives were the 10 closest genomes, mostly untested on the
+         drug ("0R 0S"). They are now the 10 closest tested on each drug,
+         with their mean similarity ("Sim").
+     - Result: 4/8 drugs match textbook MG1655 (O/129 R, erythromycin R,
+       gentamicin S, streptomycin S). Ampicillin, chloramphenicol and
+       tetracycline are called R and kanamycin probably R, but MG1655 is
+       susceptible. Cause: BacDive has almost no *E. coli* results for
+       these drugs (ampicillin 2 strains, chloramphenicol / erythromycin
+       / tetracycline 1 each, all R; none for the aminoglycosides). So
+       the closest tested genomes are other Enterobacteriaceae (Sim
+       ~0.72–0.78, e.g. intrinsically ampicillin-resistant genera), and
+       the model follows them. Rule of thumb: Sim < ~0.8 means the
+       relatives are not the same species, so the call is a guess from
+       distant relatives.
 
 ## Environment
 

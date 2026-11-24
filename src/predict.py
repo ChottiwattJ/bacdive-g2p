@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import importlib
 import os
 import subprocess
@@ -124,6 +125,47 @@ def run_esm(python: Path, proteins, label: str) -> np.ndarray:
         if r.returncode != 0 or not out.exists():
             sys.exit(f"\nESM step failed (exit {r.returncode}); run without --esm")
         return np.load(out)["clusters"]
+
+
+def fingerprint(prots) -> str:
+    """Order-free hash of a genome's set of predicted protein sequences:
+    equal only for the same genome (Prodigal is deterministic)."""
+    h = hashlib.blake2b(digest_size=16)
+    for p in sorted(set(prots)):
+        h.update(p.encode() + b"\n")
+    return h.hexdigest()
+
+
+def ref_fingerprints(model) -> np.ndarray:
+    """Fingerprint of every training genome, from data/proteins (06). Built
+    once (~1-2 min, progress bar) and kept in data/models."""
+    path = ROOT / "data/models/ref_fingerprints.npz"
+    acc = model["ref_accession"]
+    if path.exists():
+        f = np.load(path)
+        if (f["accession"].shape == acc.shape and (f["accession"] == acc).all()):
+            return f["fingerprint"]
+    out = []
+    for i, a in enumerate(acc):
+        faa = next((ROOT / "data/proteins").glob(f"{a}.*.faa.gz"))
+        prots, cur = [], []
+        with gzip.open(faa, "rt") as fh:
+            for line in fh:
+                if line.startswith(">"):
+                    if cur:
+                        prots.append("".join(cur))
+                    cur = []
+                else:
+                    cur.append(line.strip())
+        if cur:
+            prots.append("".join(cur))
+        out.append(fingerprint(prots))
+        if i % 50 == 0 or i == len(acc) - 1:
+            print(f"\r[0/{STEPS}] {'Fingerprints (1st run)':24s}{bar((i + 1) / len(acc))}",
+                  end="", flush=True)
+    print(flush=True)
+    np.savez(path, accession=acc, fingerprint=np.array(out))
+    return np.array(out)
 
 
 def check_model(model, path):
@@ -226,19 +268,21 @@ def main():
             if int(c) in ecol:                     # clusters the model uses
                 x_esm[ecol[int(c)]] = 1
 
-    # 3. closest training genomes (Jaccard similarity of Pfam content);
-    #    the genome itself (if it is in the training data) is left out
+    # 3. closest training genomes (Jaccard similarity of Pfam content).
+    #    "In training data" = exactly the same proteins as a training
+    #    genome (fingerprint); that genome is left out of the relatives.
+    #    (Similar strains can share every Pfam family, so similarity
+    #    cannot tell.)
     inter = ref @ x
     union = ref.sum(1) + x.sum() - inter
     sim = inter / np.maximum(union, 1)
-    ranked = np.argsort(-sim)
-    is_self = sim[ranked[0]] > 0.999
-    if is_self:
-        ranked = ranked[1:]
-    order = ranked[:args.relatives]
-    if is_self:
-        note = f"In training data ({model['ref_accession'][np.argmax(sim)]})"
-    elif sim[order[0]] < 0.5:
+    same = np.flatnonzero(ref_fingerprints(model) ==
+                          fingerprint([prot for *_r, prot in proteins]))
+    ranked = np.array([i for i in np.argsort(-sim) if i not in set(same)])
+    order = ranked[:5]
+    if len(same):
+        note = f"In training data ({', '.join(model['ref_accession'][same])})"
+    elif sim[ranked[0]] < 0.5:
         note = "No close relative in training data"
     else:
         note = "Not in training data"
@@ -250,7 +294,7 @@ def main():
         p_esm = forward(esm_model, x_esm[None])[0][esm_model["out_index"]]
         p = (p + p_esm) / 2
         cv_family = esm_model["cv_mcc_family_avg"]          # tested MCC of the average
-    labs = model["ref_labels"][order]
+    lab_all = model["ref_labels"]
 
     esm_line = (f"\n  ESM-2       {int(x_esm.sum()):,} / {len(x_esm):,} model clusters"
                 if args.esm else "")
@@ -270,22 +314,26 @@ CLOSEST TRAINING GENOMES
 
     print(f"""
 PREDICTION
-  {'Drug':16s} {'P(R)':>5s}  {'Call':21s}  {'Relatives':9s}  Reliability""")
+  {'Drug':16s} {'P(R)':>5s}  {'Call':21s}  {'Relatives':9s} {'Sim':>4s}  Reliability""")
     for j, drug in enumerate(model["drugs"]):
-        r, s_ = int((labs[:, j] == 1).sum()), int((labs[:, j] == 0).sum())
+        # the closest training genomes that were tested on this drug
+        rel = ranked[lab_all[ranked, j] >= 0][:args.relatives]
+        r, s_ = int((lab_all[rel, j] == 1).sum()), int((lab_all[rel, j] == 0).sum())
+        msim = sim[rel].mean() if len(rel) else float("nan")
         call = ("Resistant" if p[j] >= 0.6 else "Probably Resistant" if p[j] > 0.5
                 else "Probably Susceptible" if p[j] > 0.4 else "Susceptible")
         m = cv_family[j]
-        rel = "high" if m >= 0.4 else "medium" if m >= 0.3 else "low"
+        trust = "high" if m >= 0.4 else "medium" if m >= 0.3 else "low"
         print(f"  {SHORT.get(drug, drug):16s} {p[j]:5.2f}  {call:21s}  "
-              f"{f'{r}R {s_}S':9s}  {rel} ({m:.2f})")
+              f"{f'{r}R {s_}S':9s} {msim:4.2f}  {trust} ({m:.2f})")
     print(f"""
   P(R)         probability of resistance
   Call         Resistant            P >= 0.6
                Probably Resistant   P 0.5-0.6
                Probably Susceptible P 0.4-0.5
                Susceptible          P <= 0.4
-  Relatives    lab results of the {args.relatives} closest training genomes
+  Relatives    lab results of the {args.relatives} closest training genomes tested on that drug
+  Sim          their mean similarity to this genome (share of Pfam families in common)
   Reliability  tested MCC on unseen families: high >= 0.4, medium >= 0.3, low < 0.3
 
   Time {time.time() - t0:.0f} s""")
