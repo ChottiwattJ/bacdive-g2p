@@ -1,0 +1,946 @@
+drug,split,model,fold,mcc
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,mtl_all,0,0.506
+amikacin,random,mtl_all,0,0.217
+amoxicillin,random,mtl_all,0,0.282
+ampicillin,random,mtl_all,0,0.545
+aztreonam,random,mtl_all,0,0.409
+bacitracin,random,mtl_all,0,0.597
+carbenicillin,random,mtl_all,0,0.523
+cefalotin,random,mtl_all,0,1.000
+cefazolin,random,mtl_all,0,0.481
+cefepime,random,mtl_all,0,0.000
+cefoperazone,random,mtl_all,0,0.000
+cefotaxime,random,mtl_all,0,0.606
+cefoxitin,random,mtl_all,0,0.251
+ceftazidime,random,mtl_all,0,0.471
+ceftriaxone,random,mtl_all,0,0.272
+cefuroxime,random,mtl_all,0,0.333
+cephalexin,random,mtl_all,0,-0.433
+cephalothin,random,mtl_all,0,0.713
+cephradine,random,mtl_all,0,-0.222
+chloramphenicol,random,mtl_all,0,0.674
+ciprofloxacin,random,mtl_all,0,0.131
+clarithromycin,random,mtl_all,0,-0.354
+clavulanic acid,random,mtl_all,0,0.447
+clindamycin,random,mtl_all,0,0.781
+co-trimoxazole,random,mtl_all,0,0.000
+colistin,random,mtl_all,0,0.381
+doxycycline,random,mtl_all,0,0.000
+erythromycin,random,mtl_all,0,0.552
+fusidate,random,mtl_all,0,0.000
+gentamicin,random,mtl_all,0,0.305
+imipenem,random,mtl_all,0,0.000
+kanamycin,random,mtl_all,0,0.352
+lincomycin,random,mtl_all,0,0.533
+linezolid,random,mtl_all,0,1.000
+lithium chloride,random,mtl_all,0,0.258
+mezlocillin,random,mtl_all,0,0.000
+minocycline,random,mtl_all,0,0.241
+nalidixic acid,random,mtl_all,0,0.548
+neomycin,random,mtl_all,0,0.251
+nitrofurantoin,random,mtl_all,0,0.624
+norfloxacin,random,mtl_all,0,0.420
+novobiocin,random,mtl_all,0,0.317
+nystatin,random,mtl_all,0,-0.053
+ofloxacin,random,mtl_all,0,0.319
+oleandomycin,random,mtl_all,0,0.272
+oxacillin,random,mtl_all,0,0.081
+penicillin,random,mtl_all,0,0.398
+penicillin g,random,mtl_all,0,0.362
+pipemidic acid,random,mtl_all,0,0.000
+piperacillin,random,mtl_all,0,0.350
+polymyxin b,random,mtl_all,0,0.297
+quinupristin/dalfopristin,random,mtl_all,0,0.000
+rifampicin,random,mtl_all,0,0.258
+spectinomycin,random,mtl_all,0,-0.239
+streptomycin,random,mtl_all,0,0.268
+sulfamethoxazole,random,mtl_all,0,-0.300
+teicoplanin,random,mtl_all,0,0.723
+tetracycline,random,mtl_all,0,0.399
+ticarcillin,random,mtl_all,0,0.756
+tobramycin,random,mtl_all,0,0.482
+trimethoprim,random,mtl_all,0,0.302
+troleandomycin,random,mtl_all,0,0.000
+vancomycin,random,mtl_all,0,0.490
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,mtl_all,1,0.558
+amikacin,random,mtl_all,1,0.273
+amoxicillin,random,mtl_all,1,0.167
+ampicillin,random,mtl_all,1,0.415
+aztreonam,random,mtl_all,1,0.206
+bacitracin,random,mtl_all,1,0.317
+carbenicillin,random,mtl_all,1,0.159
+cefalotin,random,mtl_all,1,0.789
+cefazolin,random,mtl_all,1,0.378
+cefepime,random,mtl_all,1,0.000
+cefoperazone,random,mtl_all,1,0.000
+cefotaxime,random,mtl_all,1,0.062
+cefoxitin,random,mtl_all,1,0.189
+ceftazidime,random,mtl_all,1,0.282
+ceftriaxone,random,mtl_all,1,0.277
+cefuroxime,random,mtl_all,1,0.185
+cephalexin,random,mtl_all,1,0.134
+cephalothin,random,mtl_all,1,0.286
+cephradine,random,mtl_all,1,-0.167
+chloramphenicol,random,mtl_all,1,0.594
+ciprofloxacin,random,mtl_all,1,0.260
+clarithromycin,random,mtl_all,1,-0.500
+clavulanic acid,random,mtl_all,1,-0.218
+clindamycin,random,mtl_all,1,0.504
+co-trimoxazole,random,mtl_all,1,0.426
+colistin,random,mtl_all,1,0.261
+doxycycline,random,mtl_all,1,-0.032
+erythromycin,random,mtl_all,1,0.274
+fusidate,random,mtl_all,1,0.300
+gentamicin,random,mtl_all,1,0.388
+imipenem,random,mtl_all,1,0.685
+kanamycin,random,mtl_all,1,0.444
+lincomycin,random,mtl_all,1,0.531
+linezolid,random,mtl_all,1,0.567
+lithium chloride,random,mtl_all,1,-0.612
+mezlocillin,random,mtl_all,1,0.612
+minocycline,random,mtl_all,1,0.365
+nalidixic acid,random,mtl_all,1,0.437
+neomycin,random,mtl_all,1,0.587
+nitrofurantoin,random,mtl_all,1,-0.017
+norfloxacin,random,mtl_all,1,0.288
+novobiocin,random,mtl_all,1,0.060
+nystatin,random,mtl_all,1,0.000
+ofloxacin,random,mtl_all,1,0.164
+oleandomycin,random,mtl_all,1,0.213
+oxacillin,random,mtl_all,1,0.358
+penicillin,random,mtl_all,1,0.219
+penicillin g,random,mtl_all,1,0.300
+pipemidic acid,random,mtl_all,1,0.000
+piperacillin,random,mtl_all,1,0.411
+polymyxin b,random,mtl_all,1,0.288
+quinupristin/dalfopristin,random,mtl_all,1,0.000
+rifampicin,random,mtl_all,1,0.213
+spectinomycin,random,mtl_all,1,0.300
+streptomycin,random,mtl_all,1,0.567
+sulfamethoxazole,random,mtl_all,1,-0.158
+teicoplanin,random,mtl_all,1,0.784
+tetracycline,random,mtl_all,1,0.137
+ticarcillin,random,mtl_all,1,0.559
+tobramycin,random,mtl_all,1,0.477
+trimethoprim,random,mtl_all,1,0.121
+troleandomycin,random,mtl_all,1,0.417
+vancomycin,random,mtl_all,1,0.330
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,mtl_all,2,0.570
+amikacin,random,mtl_all,2,0.415
+amoxicillin,random,mtl_all,2,0.144
+ampicillin,random,mtl_all,2,0.529
+aztreonam,random,mtl_all,2,0.367
+bacitracin,random,mtl_all,2,0.483
+carbenicillin,random,mtl_all,2,-0.047
+cefalotin,random,mtl_all,2,1.000
+cefazolin,random,mtl_all,2,0.566
+cefepime,random,mtl_all,2,-0.250
+cefoperazone,random,mtl_all,2,0.000
+cefotaxime,random,mtl_all,2,0.659
+cefoxitin,random,mtl_all,2,-0.189
+ceftazidime,random,mtl_all,2,0.109
+ceftriaxone,random,mtl_all,2,0.476
+cefuroxime,random,mtl_all,2,0.671
+cephalexin,random,mtl_all,2,-0.200
+cephalothin,random,mtl_all,2,0.555
+cephradine,random,mtl_all,2,0.000
+chloramphenicol,random,mtl_all,2,0.529
+ciprofloxacin,random,mtl_all,2,0.062
+clarithromycin,random,mtl_all,2,-0.174
+clavulanic acid,random,mtl_all,2,0.167
+clindamycin,random,mtl_all,2,0.488
+co-trimoxazole,random,mtl_all,2,0.467
+colistin,random,mtl_all,2,0.492
+doxycycline,random,mtl_all,2,0.472
+erythromycin,random,mtl_all,2,0.439
+fusidate,random,mtl_all,2,0.000
+gentamicin,random,mtl_all,2,0.529
+imipenem,random,mtl_all,2,1.000
+kanamycin,random,mtl_all,2,0.461
+lincomycin,random,mtl_all,2,0.490
+linezolid,random,mtl_all,2,0.679
+lithium chloride,random,mtl_all,2,0.000
+mezlocillin,random,mtl_all,2,0.000
+minocycline,random,mtl_all,2,-0.192
+nalidixic acid,random,mtl_all,2,0.289
+neomycin,random,mtl_all,2,0.579
+nitrofurantoin,random,mtl_all,2,0.382
+norfloxacin,random,mtl_all,2,0.238
+novobiocin,random,mtl_all,2,0.348
+nystatin,random,mtl_all,2,0.184
+ofloxacin,random,mtl_all,2,0.548
+oleandomycin,random,mtl_all,2,0.327
+oxacillin,random,mtl_all,2,0.081
+penicillin,random,mtl_all,2,0.292
+penicillin g,random,mtl_all,2,0.490
+pipemidic acid,random,mtl_all,2,0.000
+piperacillin,random,mtl_all,2,-0.054
+polymyxin b,random,mtl_all,2,0.355
+quinupristin/dalfopristin,random,mtl_all,2,0.000
+rifampicin,random,mtl_all,2,0.398
+spectinomycin,random,mtl_all,2,0.739
+streptomycin,random,mtl_all,2,0.431
+sulfamethoxazole,random,mtl_all,2,-0.081
+teicoplanin,random,mtl_all,2,1.000
+tetracycline,random,mtl_all,2,0.385
+ticarcillin,random,mtl_all,2,0.775
+tobramycin,random,mtl_all,2,0.861
+trimethoprim,random,mtl_all,2,0.292
+troleandomycin,random,mtl_all,2,0.577
+vancomycin,random,mtl_all,2,0.397
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,mtl_all,3,0.507
+amikacin,random,mtl_all,3,0.333
+amoxicillin,random,mtl_all,3,-0.099
+ampicillin,random,mtl_all,3,0.474
+aztreonam,random,mtl_all,3,0.603
+bacitracin,random,mtl_all,3,0.605
+carbenicillin,random,mtl_all,3,0.283
+cefalotin,random,mtl_all,3,0.874
+cefazolin,random,mtl_all,3,0.634
+cefepime,random,mtl_all,3,0.000
+cefoperazone,random,mtl_all,3,-0.100
+cefotaxime,random,mtl_all,3,0.864
+cefoxitin,random,mtl_all,3,1.000
+ceftazidime,random,mtl_all,3,0.472
+ceftriaxone,random,mtl_all,3,0.876
+cefuroxime,random,mtl_all,3,0.241
+cephalexin,random,mtl_all,3,0.000
+cephalothin,random,mtl_all,3,0.205
+cephradine,random,mtl_all,3,0.000
+chloramphenicol,random,mtl_all,3,0.589
+ciprofloxacin,random,mtl_all,3,0.098
+clarithromycin,random,mtl_all,3,-0.167
+clavulanic acid,random,mtl_all,3,0.645
+clindamycin,random,mtl_all,3,0.607
+co-trimoxazole,random,mtl_all,3,0.000
+colistin,random,mtl_all,3,0.816
+doxycycline,random,mtl_all,3,0.567
+erythromycin,random,mtl_all,3,0.236
+fusidate,random,mtl_all,3,-0.189
+gentamicin,random,mtl_all,3,0.509
+imipenem,random,mtl_all,3,0.775
+kanamycin,random,mtl_all,3,0.411
+lincomycin,random,mtl_all,3,0.668
+linezolid,random,mtl_all,3,0.782
+lithium chloride,random,mtl_all,3,0.293
+mezlocillin,random,mtl_all,3,1.000
+minocycline,random,mtl_all,3,0.354
+nalidixic acid,random,mtl_all,3,0.426
+neomycin,random,mtl_all,3,0.369
+nitrofurantoin,random,mtl_all,3,0.587
+norfloxacin,random,mtl_all,3,0.491
+novobiocin,random,mtl_all,3,0.305
+nystatin,random,mtl_all,3,0.000
+ofloxacin,random,mtl_all,3,0.519
+oleandomycin,random,mtl_all,3,0.433
+oxacillin,random,mtl_all,3,0.283
+penicillin,random,mtl_all,3,0.028
+penicillin g,random,mtl_all,3,0.609
+pipemidic acid,random,mtl_all,3,0.000
+piperacillin,random,mtl_all,3,0.153
+polymyxin b,random,mtl_all,3,0.242
+quinupristin/dalfopristin,random,mtl_all,3,0.000
+rifampicin,random,mtl_all,3,0.275
+spectinomycin,random,mtl_all,3,-0.218
+streptomycin,random,mtl_all,3,0.423
+sulfamethoxazole,random,mtl_all,3,0.300
+teicoplanin,random,mtl_all,3,1.000
+tetracycline,random,mtl_all,3,0.351
+ticarcillin,random,mtl_all,3,0.810
+tobramycin,random,mtl_all,3,1.000
+trimethoprim,random,mtl_all,3,0.159
+troleandomycin,random,mtl_all,3,0.000
+vancomycin,random,mtl_all,3,0.435
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,mtl_all,4,0.532
+amikacin,random,mtl_all,4,0.606
+amoxicillin,random,mtl_all,4,0.335
+ampicillin,random,mtl_all,4,0.449
+aztreonam,random,mtl_all,4,0.579
+bacitracin,random,mtl_all,4,0.583
+carbenicillin,random,mtl_all,4,0.283
+cefalotin,random,mtl_all,4,0.809
+cefazolin,random,mtl_all,4,0.489
+cefepime,random,mtl_all,4,0.000
+cefoperazone,random,mtl_all,4,0.000
+cefotaxime,random,mtl_all,4,0.395
+cefoxitin,random,mtl_all,4,0.354
+ceftazidime,random,mtl_all,4,0.854
+ceftriaxone,random,mtl_all,4,0.849
+cefuroxime,random,mtl_all,4,1.000
+cephalexin,random,mtl_all,4,0.447
+cephalothin,random,mtl_all,4,0.165
+cephradine,random,mtl_all,4,-1.000
+chloramphenicol,random,mtl_all,4,0.507
+ciprofloxacin,random,mtl_all,4,0.241
+clarithromycin,random,mtl_all,4,0.000
+clavulanic acid,random,mtl_all,4,1.000
+clindamycin,random,mtl_all,4,0.744
+co-trimoxazole,random,mtl_all,4,1.000
+colistin,random,mtl_all,4,0.633
+doxycycline,random,mtl_all,4,0.778
+erythromycin,random,mtl_all,4,0.402
+fusidate,random,mtl_all,4,0.060
+gentamicin,random,mtl_all,4,0.477
+imipenem,random,mtl_all,4,0.000
+kanamycin,random,mtl_all,4,0.296
+lincomycin,random,mtl_all,4,0.532
+linezolid,random,mtl_all,4,0.000
+lithium chloride,random,mtl_all,4,0.577
+mezlocillin,random,mtl_all,4,0.000
+minocycline,random,mtl_all,4,0.218
+nalidixic acid,random,mtl_all,4,0.379
+neomycin,random,mtl_all,4,0.556
+nitrofurantoin,random,mtl_all,4,0.592
+norfloxacin,random,mtl_all,4,0.699
+novobiocin,random,mtl_all,4,0.117
+nystatin,random,mtl_all,4,0.000
+ofloxacin,random,mtl_all,4,0.553
+oleandomycin,random,mtl_all,4,0.101
+oxacillin,random,mtl_all,4,1.000
+penicillin,random,mtl_all,4,0.212
+penicillin g,random,mtl_all,4,0.657
+pipemidic acid,random,mtl_all,4,0.000
+piperacillin,random,mtl_all,4,0.111
+polymyxin b,random,mtl_all,4,0.391
+quinupristin/dalfopristin,random,mtl_all,4,0.000
+rifampicin,random,mtl_all,4,0.210
+spectinomycin,random,mtl_all,4,0.612
+streptomycin,random,mtl_all,4,0.458
+sulfamethoxazole,random,mtl_all,4,-0.221
+teicoplanin,random,mtl_all,4,0.000
+tetracycline,random,mtl_all,4,0.433
+ticarcillin,random,mtl_all,4,0.661
+tobramycin,random,mtl_all,4,0.386
+trimethoprim,random,mtl_all,4,-0.447
+troleandomycin,random,mtl_all,4,-0.167
+vancomycin,random,mtl_all,4,0.580
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,mtl_all,0,0.577
+amikacin,genus,mtl_all,0,0.245
+amoxicillin,genus,mtl_all,0,-0.170
+ampicillin,genus,mtl_all,0,0.289
+aztreonam,genus,mtl_all,0,0.500
+bacitracin,genus,mtl_all,0,0.329
+carbenicillin,genus,mtl_all,0,0.314
+cefalotin,genus,mtl_all,0,0.704
+cefazolin,genus,mtl_all,0,0.636
+cefepime,genus,mtl_all,0,0.000
+cefoperazone,genus,mtl_all,0,-0.228
+cefotaxime,genus,mtl_all,0,0.472
+cefoxitin,genus,mtl_all,0,0.316
+ceftazidime,genus,mtl_all,0,0.263
+ceftriaxone,genus,mtl_all,0,0.256
+cefuroxime,genus,mtl_all,0,0.218
+cephalexin,genus,mtl_all,0,-0.091
+cephalothin,genus,mtl_all,0,0.523
+cephradine,genus,mtl_all,0,0.250
+chloramphenicol,genus,mtl_all,0,0.339
+ciprofloxacin,genus,mtl_all,0,0.291
+clarithromycin,genus,mtl_all,0,0.218
+clavulanic acid,genus,mtl_all,0,0.471
+clindamycin,genus,mtl_all,0,0.769
+co-trimoxazole,genus,mtl_all,0,-0.258
+colistin,genus,mtl_all,0,0.000
+doxycycline,genus,mtl_all,0,0.318
+erythromycin,genus,mtl_all,0,0.332
+fusidate,genus,mtl_all,0,0.316
+gentamicin,genus,mtl_all,0,0.450
+imipenem,genus,mtl_all,0,0.000
+kanamycin,genus,mtl_all,0,0.270
+lincomycin,genus,mtl_all,0,0.512
+linezolid,genus,mtl_all,0,0.000
+lithium chloride,genus,mtl_all,0,-0.612
+mezlocillin,genus,mtl_all,0,0.000
+minocycline,genus,mtl_all,0,0.447
+nalidixic acid,genus,mtl_all,0,0.720
+neomycin,genus,mtl_all,0,0.350
+nitrofurantoin,genus,mtl_all,0,0.686
+norfloxacin,genus,mtl_all,0,0.038
+novobiocin,genus,mtl_all,0,0.252
+nystatin,genus,mtl_all,0,0.000
+ofloxacin,genus,mtl_all,0,0.108
+oleandomycin,genus,mtl_all,0,-0.043
+oxacillin,genus,mtl_all,0,0.475
+penicillin,genus,mtl_all,0,0.058
+penicillin g,genus,mtl_all,0,0.331
+pipemidic acid,genus,mtl_all,0,0.000
+piperacillin,genus,mtl_all,0,0.263
+polymyxin b,genus,mtl_all,0,0.272
+quinupristin/dalfopristin,genus,mtl_all,0,0.000
+rifampicin,genus,mtl_all,0,0.382
+spectinomycin,genus,mtl_all,0,-0.408
+streptomycin,genus,mtl_all,0,0.376
+sulfamethoxazole,genus,mtl_all,0,-0.030
+teicoplanin,genus,mtl_all,0,0.000
+tetracycline,genus,mtl_all,0,0.258
+ticarcillin,genus,mtl_all,0,0.707
+tobramycin,genus,mtl_all,0,0.517
+trimethoprim,genus,mtl_all,0,-0.257
+troleandomycin,genus,mtl_all,0,-0.417
+vancomycin,genus,mtl_all,0,0.524
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,mtl_all,1,0.419
+amikacin,genus,mtl_all,1,0.569
+amoxicillin,genus,mtl_all,1,-0.367
+ampicillin,genus,mtl_all,1,0.253
+aztreonam,genus,mtl_all,1,0.458
+bacitracin,genus,mtl_all,1,0.501
+carbenicillin,genus,mtl_all,1,-0.004
+cefalotin,genus,mtl_all,1,0.750
+cefazolin,genus,mtl_all,1,0.196
+cefepime,genus,mtl_all,1,0.000
+cefoperazone,genus,mtl_all,1,0.000
+cefotaxime,genus,mtl_all,1,0.149
+cefoxitin,genus,mtl_all,1,0.149
+ceftazidime,genus,mtl_all,1,0.770
+ceftriaxone,genus,mtl_all,1,0.072
+cefuroxime,genus,mtl_all,1,-0.250
+cephalexin,genus,mtl_all,1,0.174
+cephalothin,genus,mtl_all,1,0.545
+cephradine,genus,mtl_all,1,-0.089
+chloramphenicol,genus,mtl_all,1,0.374
+ciprofloxacin,genus,mtl_all,1,0.395
+clarithromycin,genus,mtl_all,1,0.000
+clavulanic acid,genus,mtl_all,1,-0.478
+clindamycin,genus,mtl_all,1,0.662
+co-trimoxazole,genus,mtl_all,1,0.000
+colistin,genus,mtl_all,1,0.405
+doxycycline,genus,mtl_all,1,0.400
+erythromycin,genus,mtl_all,1,0.228
+fusidate,genus,mtl_all,1,-0.200
+gentamicin,genus,mtl_all,1,0.461
+imipenem,genus,mtl_all,1,0.000
+kanamycin,genus,mtl_all,1,0.393
+lincomycin,genus,mtl_all,1,0.481
+linezolid,genus,mtl_all,1,0.681
+lithium chloride,genus,mtl_all,1,0.250
+mezlocillin,genus,mtl_all,1,0.000
+minocycline,genus,mtl_all,1,-0.182
+nalidixic acid,genus,mtl_all,1,0.374
+neomycin,genus,mtl_all,1,0.450
+nitrofurantoin,genus,mtl_all,1,0.302
+norfloxacin,genus,mtl_all,1,0.688
+novobiocin,genus,mtl_all,1,0.041
+nystatin,genus,mtl_all,1,0.452
+ofloxacin,genus,mtl_all,1,0.636
+oleandomycin,genus,mtl_all,1,0.577
+oxacillin,genus,mtl_all,1,0.535
+penicillin,genus,mtl_all,1,0.281
+penicillin g,genus,mtl_all,1,0.342
+pipemidic acid,genus,mtl_all,1,0.000
+piperacillin,genus,mtl_all,1,0.400
+polymyxin b,genus,mtl_all,1,0.355
+quinupristin/dalfopristin,genus,mtl_all,1,0.000
+rifampicin,genus,mtl_all,1,0.445
+spectinomycin,genus,mtl_all,1,-0.250
+streptomycin,genus,mtl_all,1,0.423
+sulfamethoxazole,genus,mtl_all,1,0.067
+teicoplanin,genus,mtl_all,1,0.793
+tetracycline,genus,mtl_all,1,0.458
+ticarcillin,genus,mtl_all,1,0.375
+tobramycin,genus,mtl_all,1,0.389
+trimethoprim,genus,mtl_all,1,0.170
+troleandomycin,genus,mtl_all,1,0.000
+vancomycin,genus,mtl_all,1,0.394
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,mtl_all,2,0.319
+amikacin,genus,mtl_all,2,0.566
+amoxicillin,genus,mtl_all,2,0.133
+ampicillin,genus,mtl_all,2,0.503
+aztreonam,genus,mtl_all,2,0.068
+bacitracin,genus,mtl_all,2,0.636
+carbenicillin,genus,mtl_all,2,-0.054
+cefalotin,genus,mtl_all,2,0.782
+cefazolin,genus,mtl_all,2,0.458
+cefepime,genus,mtl_all,2,0.000
+cefoperazone,genus,mtl_all,2,-0.316
+cefotaxime,genus,mtl_all,2,0.159
+cefoxitin,genus,mtl_all,2,0.272
+ceftazidime,genus,mtl_all,2,-0.027
+ceftriaxone,genus,mtl_all,2,-0.054
+cefuroxime,genus,mtl_all,2,0.306
+cephalexin,genus,mtl_all,2,0.189
+cephalothin,genus,mtl_all,2,0.561
+cephradine,genus,mtl_all,2,0.134
+chloramphenicol,genus,mtl_all,2,0.485
+ciprofloxacin,genus,mtl_all,2,-0.089
+clarithromycin,genus,mtl_all,2,0.000
+clavulanic acid,genus,mtl_all,2,-0.167
+clindamycin,genus,mtl_all,2,0.499
+co-trimoxazole,genus,mtl_all,2,0.294
+colistin,genus,mtl_all,2,0.452
+doxycycline,genus,mtl_all,2,-0.061
+erythromycin,genus,mtl_all,2,0.307
+fusidate,genus,mtl_all,2,0.030
+gentamicin,genus,mtl_all,2,0.529
+imipenem,genus,mtl_all,2,1.000
+kanamycin,genus,mtl_all,2,0.433
+lincomycin,genus,mtl_all,2,0.535
+linezolid,genus,mtl_all,2,0.000
+lithium chloride,genus,mtl_all,2,-0.417
+mezlocillin,genus,mtl_all,2,0.000
+minocycline,genus,mtl_all,2,0.200
+nalidixic acid,genus,mtl_all,2,0.348
+neomycin,genus,mtl_all,2,0.277
+nitrofurantoin,genus,mtl_all,2,0.314
+norfloxacin,genus,mtl_all,2,0.076
+novobiocin,genus,mtl_all,2,0.148
+nystatin,genus,mtl_all,2,-0.044
+ofloxacin,genus,mtl_all,2,0.345
+oleandomycin,genus,mtl_all,2,0.491
+oxacillin,genus,mtl_all,2,0.122
+penicillin,genus,mtl_all,2,-0.029
+penicillin g,genus,mtl_all,2,0.267
+pipemidic acid,genus,mtl_all,2,0.000
+piperacillin,genus,mtl_all,2,0.542
+polymyxin b,genus,mtl_all,2,0.337
+quinupristin/dalfopristin,genus,mtl_all,2,0.000
+rifampicin,genus,mtl_all,2,0.153
+spectinomycin,genus,mtl_all,2,0.069
+streptomycin,genus,mtl_all,2,0.401
+sulfamethoxazole,genus,mtl_all,2,-0.159
+teicoplanin,genus,mtl_all,2,0.527
+tetracycline,genus,mtl_all,2,0.313
+ticarcillin,genus,mtl_all,2,0.500
+tobramycin,genus,mtl_all,2,0.635
+trimethoprim,genus,mtl_all,2,0.239
+troleandomycin,genus,mtl_all,2,0.000
+vancomycin,genus,mtl_all,2,0.403
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,mtl_all,3,0.458
+amikacin,genus,mtl_all,3,-0.101
+amoxicillin,genus,mtl_all,3,-0.160
+ampicillin,genus,mtl_all,3,0.363
+aztreonam,genus,mtl_all,3,0.140
+bacitracin,genus,mtl_all,3,0.244
+carbenicillin,genus,mtl_all,3,0.190
+cefalotin,genus,mtl_all,3,0.661
+cefazolin,genus,mtl_all,3,0.189
+cefepime,genus,mtl_all,3,0.000
+cefoperazone,genus,mtl_all,3,0.000
+cefotaxime,genus,mtl_all,3,-0.189
+cefoxitin,genus,mtl_all,3,1.000
+ceftazidime,genus,mtl_all,3,-0.149
+ceftriaxone,genus,mtl_all,3,0.140
+cefuroxime,genus,mtl_all,3,-0.258
+cephalexin,genus,mtl_all,3,0.000
+cephalothin,genus,mtl_all,3,0.139
+cephradine,genus,mtl_all,3,0.408
+chloramphenicol,genus,mtl_all,3,0.524
+ciprofloxacin,genus,mtl_all,3,0.140
+clarithromycin,genus,mtl_all,3,-0.537
+clavulanic acid,genus,mtl_all,3,0.000
+clindamycin,genus,mtl_all,3,0.609
+co-trimoxazole,genus,mtl_all,3,0.408
+colistin,genus,mtl_all,3,0.650
+doxycycline,genus,mtl_all,3,0.000
+erythromycin,genus,mtl_all,3,0.414
+fusidate,genus,mtl_all,3,0.000
+gentamicin,genus,mtl_all,3,0.326
+imipenem,genus,mtl_all,3,0.000
+kanamycin,genus,mtl_all,3,0.390
+lincomycin,genus,mtl_all,3,0.435
+linezolid,genus,mtl_all,3,0.471
+lithium chloride,genus,mtl_all,3,-0.354
+mezlocillin,genus,mtl_all,3,0.000
+minocycline,genus,mtl_all,3,0.099
+nalidixic acid,genus,mtl_all,3,0.289
+neomycin,genus,mtl_all,3,0.598
+nitrofurantoin,genus,mtl_all,3,-0.189
+norfloxacin,genus,mtl_all,3,0.426
+novobiocin,genus,mtl_all,3,-0.105
+nystatin,genus,mtl_all,3,-0.113
+ofloxacin,genus,mtl_all,3,0.000
+oleandomycin,genus,mtl_all,3,-0.194
+oxacillin,genus,mtl_all,3,-0.143
+penicillin,genus,mtl_all,3,0.600
+penicillin g,genus,mtl_all,3,0.574
+pipemidic acid,genus,mtl_all,3,0.000
+piperacillin,genus,mtl_all,3,-0.449
+polymyxin b,genus,mtl_all,3,0.241
+quinupristin/dalfopristin,genus,mtl_all,3,0.000
+rifampicin,genus,mtl_all,3,0.245
+spectinomycin,genus,mtl_all,3,-0.120
+streptomycin,genus,mtl_all,3,0.361
+sulfamethoxazole,genus,mtl_all,3,-0.169
+teicoplanin,genus,mtl_all,3,1.000
+tetracycline,genus,mtl_all,3,0.065
+ticarcillin,genus,mtl_all,3,0.000
+tobramycin,genus,mtl_all,3,0.467
+trimethoprim,genus,mtl_all,3,0.455
+troleandomycin,genus,mtl_all,3,-0.218
+vancomycin,genus,mtl_all,3,0.230
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,mtl_all,4,0.554
+amikacin,genus,mtl_all,4,-0.149
+amoxicillin,genus,mtl_all,4,0.240
+ampicillin,genus,mtl_all,4,0.476
+aztreonam,genus,mtl_all,4,-0.061
+bacitracin,genus,mtl_all,4,0.611
+carbenicillin,genus,mtl_all,4,0.167
+cefalotin,genus,mtl_all,4,0.851
+cefazolin,genus,mtl_all,4,0.812
+cefepime,genus,mtl_all,4,0.000
+cefoperazone,genus,mtl_all,4,0.000
+cefotaxime,genus,mtl_all,4,0.450
+cefoxitin,genus,mtl_all,4,0.632
+ceftazidime,genus,mtl_all,4,-0.086
+ceftriaxone,genus,mtl_all,4,0.739
+cefuroxime,genus,mtl_all,4,0.167
+cephalexin,genus,mtl_all,4,-0.667
+cephalothin,genus,mtl_all,4,0.522
+cephradine,genus,mtl_all,4,0.000
+chloramphenicol,genus,mtl_all,4,0.543
+ciprofloxacin,genus,mtl_all,4,0.026
+clarithromycin,genus,mtl_all,4,0.000
+clavulanic acid,genus,mtl_all,4,0.000
+clindamycin,genus,mtl_all,4,0.497
+co-trimoxazole,genus,mtl_all,4,0.000
+colistin,genus,mtl_all,4,-0.350
+doxycycline,genus,mtl_all,4,-0.316
+erythromycin,genus,mtl_all,4,0.488
+fusidate,genus,mtl_all,4,0.000
+gentamicin,genus,mtl_all,4,0.356
+imipenem,genus,mtl_all,4,0.389
+kanamycin,genus,mtl_all,4,0.297
+lincomycin,genus,mtl_all,4,0.657
+linezolid,genus,mtl_all,4,0.000
+lithium chloride,genus,mtl_all,4,0.548
+mezlocillin,genus,mtl_all,4,0.000
+minocycline,genus,mtl_all,4,-0.143
+nalidixic acid,genus,mtl_all,4,0.399
+neomycin,genus,mtl_all,4,0.578
+nitrofurantoin,genus,mtl_all,4,0.224
+norfloxacin,genus,mtl_all,4,0.573
+novobiocin,genus,mtl_all,4,0.106
+nystatin,genus,mtl_all,4,0.000
+ofloxacin,genus,mtl_all,4,0.365
+oleandomycin,genus,mtl_all,4,0.661
+oxacillin,genus,mtl_all,4,0.471
+penicillin,genus,mtl_all,4,0.484
+penicillin g,genus,mtl_all,4,0.630
+pipemidic acid,genus,mtl_all,4,0.000
+piperacillin,genus,mtl_all,4,0.080
+polymyxin b,genus,mtl_all,4,0.251
+quinupristin/dalfopristin,genus,mtl_all,4,0.000
+rifampicin,genus,mtl_all,4,0.085
+spectinomycin,genus,mtl_all,4,0.000
+streptomycin,genus,mtl_all,4,0.199
+sulfamethoxazole,genus,mtl_all,4,0.244
+teicoplanin,genus,mtl_all,4,0.000
+tetracycline,genus,mtl_all,4,0.505
+ticarcillin,genus,mtl_all,4,0.000
+tobramycin,genus,mtl_all,4,0.797
+trimethoprim,genus,mtl_all,4,-0.123
+troleandomycin,genus,mtl_all,4,0.577
+vancomycin,genus,mtl_all,4,0.636
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,mtl_all,0,0.250
+amikacin,family,mtl_all,0,-0.255
+amoxicillin,family,mtl_all,0,0.290
+ampicillin,family,mtl_all,0,0.466
+aztreonam,family,mtl_all,0,0.134
+bacitracin,family,mtl_all,0,0.615
+carbenicillin,family,mtl_all,0,0.218
+cefalotin,family,mtl_all,0,0.847
+cefazolin,family,mtl_all,0,0.820
+cefepime,family,mtl_all,0,0.000
+cefoperazone,family,mtl_all,0,-0.316
+cefotaxime,family,mtl_all,0,0.459
+cefoxitin,family,mtl_all,0,0.000
+ceftazidime,family,mtl_all,0,-0.123
+ceftriaxone,family,mtl_all,0,0.000
+cefuroxime,family,mtl_all,0,-0.150
+cephalexin,family,mtl_all,0,-1.000
+cephalothin,family,mtl_all,0,0.181
+cephradine,family,mtl_all,0,1.000
+chloramphenicol,family,mtl_all,0,0.612
+ciprofloxacin,family,mtl_all,0,-0.096
+clarithromycin,family,mtl_all,0,0.000
+clavulanic acid,family,mtl_all,0,0.250
+clindamycin,family,mtl_all,0,0.564
+co-trimoxazole,family,mtl_all,0,0.000
+colistin,family,mtl_all,0,0.378
+doxycycline,family,mtl_all,0,-0.333
+erythromycin,family,mtl_all,0,0.499
+fusidate,family,mtl_all,0,-0.258
+gentamicin,family,mtl_all,0,-0.056
+imipenem,family,mtl_all,0,0.000
+kanamycin,family,mtl_all,0,0.323
+lincomycin,family,mtl_all,0,0.191
+linezolid,family,mtl_all,0,-0.029
+lithium chloride,family,mtl_all,0,0.408
+mezlocillin,family,mtl_all,0,0.000
+minocycline,family,mtl_all,0,0.467
+nalidixic acid,family,mtl_all,0,0.489
+neomycin,family,mtl_all,0,0.000
+nitrofurantoin,family,mtl_all,0,0.153
+norfloxacin,family,mtl_all,0,0.354
+novobiocin,family,mtl_all,0,-0.292
+nystatin,family,mtl_all,0,0.000
+ofloxacin,family,mtl_all,0,0.592
+oleandomycin,family,mtl_all,0,0.000
+oxacillin,family,mtl_all,0,0.000
+penicillin,family,mtl_all,0,0.000
+penicillin g,family,mtl_all,0,0.701
+pipemidic acid,family,mtl_all,0,0.000
+piperacillin,family,mtl_all,0,0.327
+polymyxin b,family,mtl_all,0,-0.149
+quinupristin/dalfopristin,family,mtl_all,0,0.000
+rifampicin,family,mtl_all,0,0.151
+spectinomycin,family,mtl_all,0,0.000
+streptomycin,family,mtl_all,0,-0.020
+sulfamethoxazole,family,mtl_all,0,0.389
+teicoplanin,family,mtl_all,0,0.000
+tetracycline,family,mtl_all,0,-0.075
+ticarcillin,family,mtl_all,0,0.677
+tobramycin,family,mtl_all,0,0.000
+trimethoprim,family,mtl_all,0,-0.607
+troleandomycin,family,mtl_all,0,-0.408
+vancomycin,family,mtl_all,0,0.274
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,mtl_all,1,0.537
+amikacin,family,mtl_all,1,0.199
+amoxicillin,family,mtl_all,1,-0.124
+ampicillin,family,mtl_all,1,0.314
+aztreonam,family,mtl_all,1,-0.023
+bacitracin,family,mtl_all,1,0.459
+carbenicillin,family,mtl_all,1,-0.163
+cefalotin,family,mtl_all,1,0.236
+cefazolin,family,mtl_all,1,0.341
+cefepime,family,mtl_all,1,-0.143
+cefoperazone,family,mtl_all,1,-0.182
+cefotaxime,family,mtl_all,1,0.228
+cefoxitin,family,mtl_all,1,0.000
+ceftazidime,family,mtl_all,1,0.418
+ceftriaxone,family,mtl_all,1,0.160
+cefuroxime,family,mtl_all,1,-0.167
+cephalexin,family,mtl_all,1,-0.189
+cephalothin,family,mtl_all,1,0.488
+cephradine,family,mtl_all,1,-0.189
+chloramphenicol,family,mtl_all,1,0.294
+ciprofloxacin,family,mtl_all,1,0.295
+clarithromycin,family,mtl_all,1,0.632
+clavulanic acid,family,mtl_all,1,0.000
+clindamycin,family,mtl_all,1,0.691
+co-trimoxazole,family,mtl_all,1,0.000
+colistin,family,mtl_all,1,0.000
+doxycycline,family,mtl_all,1,0.583
+erythromycin,family,mtl_all,1,0.394
+fusidate,family,mtl_all,1,0.488
+gentamicin,family,mtl_all,1,0.334
+imipenem,family,mtl_all,1,0.000
+kanamycin,family,mtl_all,1,0.294
+lincomycin,family,mtl_all,1,0.387
+linezolid,family,mtl_all,1,0.000
+lithium chloride,family,mtl_all,1,-0.091
+mezlocillin,family,mtl_all,1,0.000
+minocycline,family,mtl_all,1,0.417
+nalidixic acid,family,mtl_all,1,0.135
+neomycin,family,mtl_all,1,-0.041
+nitrofurantoin,family,mtl_all,1,-0.071
+norfloxacin,family,mtl_all,1,0.179
+novobiocin,family,mtl_all,1,-0.091
+nystatin,family,mtl_all,1,0.000
+ofloxacin,family,mtl_all,1,-0.025
+oleandomycin,family,mtl_all,1,0.316
+oxacillin,family,mtl_all,1,-0.041
+penicillin,family,mtl_all,1,0.201
+penicillin g,family,mtl_all,1,0.397
+pipemidic acid,family,mtl_all,1,0.000
+piperacillin,family,mtl_all,1,0.573
+polymyxin b,family,mtl_all,1,0.584
+quinupristin/dalfopristin,family,mtl_all,1,0.000
+rifampicin,family,mtl_all,1,0.598
+spectinomycin,family,mtl_all,1,-0.356
+streptomycin,family,mtl_all,1,0.091
+sulfamethoxazole,family,mtl_all,1,-0.204
+teicoplanin,family,mtl_all,1,0.000
+tetracycline,family,mtl_all,1,0.252
+ticarcillin,family,mtl_all,1,-0.300
+tobramycin,family,mtl_all,1,0.624
+trimethoprim,family,mtl_all,1,0.329
+troleandomycin,family,mtl_all,1,-0.167
+vancomycin,family,mtl_all,1,0.267
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,mtl_all,2,0.054
+amikacin,family,mtl_all,2,0.219
+amoxicillin,family,mtl_all,2,-0.267
+ampicillin,family,mtl_all,2,0.135
+aztreonam,family,mtl_all,2,0.000
+bacitracin,family,mtl_all,2,0.072
+carbenicillin,family,mtl_all,2,-0.117
+cefalotin,family,mtl_all,2,-0.200
+cefazolin,family,mtl_all,2,0.083
+cefepime,family,mtl_all,2,0.316
+cefoperazone,family,mtl_all,2,0.689
+cefotaxime,family,mtl_all,2,0.055
+cefoxitin,family,mtl_all,2,-0.207
+ceftazidime,family,mtl_all,2,0.318
+ceftriaxone,family,mtl_all,2,-0.213
+cefuroxime,family,mtl_all,2,-0.040
+cephalexin,family,mtl_all,2,0.089
+cephalothin,family,mtl_all,2,0.327
+cephradine,family,mtl_all,2,0.133
+chloramphenicol,family,mtl_all,2,0.213
+ciprofloxacin,family,mtl_all,2,-0.115
+clarithromycin,family,mtl_all,2,0.000
+clavulanic acid,family,mtl_all,2,-0.143
+clindamycin,family,mtl_all,2,0.603
+co-trimoxazole,family,mtl_all,2,0.531
+colistin,family,mtl_all,2,-0.218
+doxycycline,family,mtl_all,2,0.078
+erythromycin,family,mtl_all,2,-0.026
+fusidate,family,mtl_all,2,-0.289
+gentamicin,family,mtl_all,2,0.243
+imipenem,family,mtl_all,2,0.000
+kanamycin,family,mtl_all,2,0.268
+lincomycin,family,mtl_all,2,0.541
+linezolid,family,mtl_all,2,0.000
+lithium chloride,family,mtl_all,2,0.091
+mezlocillin,family,mtl_all,2,0.000
+minocycline,family,mtl_all,2,-0.378
+nalidixic acid,family,mtl_all,2,0.176
+neomycin,family,mtl_all,2,0.346
+nitrofurantoin,family,mtl_all,2,0.135
+norfloxacin,family,mtl_all,2,-0.087
+novobiocin,family,mtl_all,2,0.185
+nystatin,family,mtl_all,2,0.000
+ofloxacin,family,mtl_all,2,0.063
+oleandomycin,family,mtl_all,2,0.153
+oxacillin,family,mtl_all,2,-0.123
+penicillin,family,mtl_all,2,-0.103
+penicillin g,family,mtl_all,2,-0.096
+pipemidic acid,family,mtl_all,2,0.000
+piperacillin,family,mtl_all,2,0.302
+polymyxin b,family,mtl_all,2,0.213
+quinupristin/dalfopristin,family,mtl_all,2,0.000
+rifampicin,family,mtl_all,2,-0.086
+spectinomycin,family,mtl_all,2,0.447
+streptomycin,family,mtl_all,2,0.087
+sulfamethoxazole,family,mtl_all,2,-0.099
+teicoplanin,family,mtl_all,2,0.000
+tetracycline,family,mtl_all,2,0.314
+ticarcillin,family,mtl_all,2,0.000
+tobramycin,family,mtl_all,2,0.122
+trimethoprim,family,mtl_all,2,-0.168
+troleandomycin,family,mtl_all,2,0.612
+vancomycin,family,mtl_all,2,0.139
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,mtl_all,3,0.431
+amikacin,family,mtl_all,3,-0.158
+amoxicillin,family,mtl_all,3,0.228
+ampicillin,family,mtl_all,3,0.387
+aztreonam,family,mtl_all,3,0.802
+bacitracin,family,mtl_all,3,0.616
+carbenicillin,family,mtl_all,3,0.133
+cefalotin,family,mtl_all,3,0.516
+cefazolin,family,mtl_all,3,0.180
+cefepime,family,mtl_all,3,0.000
+cefoperazone,family,mtl_all,3,-0.300
+cefotaxime,family,mtl_all,3,-0.124
+cefoxitin,family,mtl_all,3,0.000
+ceftazidime,family,mtl_all,3,0.550
+ceftriaxone,family,mtl_all,3,0.000
+cefuroxime,family,mtl_all,3,0.000
+cephalexin,family,mtl_all,3,0.408
+cephalothin,family,mtl_all,3,0.333
+cephradine,family,mtl_all,3,0.000
+chloramphenicol,family,mtl_all,3,0.596
+ciprofloxacin,family,mtl_all,3,0.440
+clarithromycin,family,mtl_all,3,0.250
+clavulanic acid,family,mtl_all,3,0.000
+clindamycin,family,mtl_all,3,0.112
+co-trimoxazole,family,mtl_all,3,0.000
+colistin,family,mtl_all,3,0.000
+doxycycline,family,mtl_all,3,-0.030
+erythromycin,family,mtl_all,3,0.411
+fusidate,family,mtl_all,3,0.300
+gentamicin,family,mtl_all,3,0.470
+imipenem,family,mtl_all,3,0.000
+kanamycin,family,mtl_all,3,0.343
+lincomycin,family,mtl_all,3,0.337
+linezolid,family,mtl_all,3,-0.200
+lithium chloride,family,mtl_all,3,-0.612
+mezlocillin,family,mtl_all,3,0.000
+minocycline,family,mtl_all,3,0.036
+nalidixic acid,family,mtl_all,3,0.448
+neomycin,family,mtl_all,3,0.327
+nitrofurantoin,family,mtl_all,3,-0.598
+norfloxacin,family,mtl_all,3,0.426
+novobiocin,family,mtl_all,3,0.029
+nystatin,family,mtl_all,3,0.000
+ofloxacin,family,mtl_all,3,0.000
+oleandomycin,family,mtl_all,3,-0.400
+oxacillin,family,mtl_all,3,0.140
+penicillin,family,mtl_all,3,0.327
+penicillin g,family,mtl_all,3,0.579
+pipemidic acid,family,mtl_all,3,0.000
+piperacillin,family,mtl_all,3,0.000
+polymyxin b,family,mtl_all,3,0.054
+quinupristin/dalfopristin,family,mtl_all,3,0.000
+rifampicin,family,mtl_all,3,0.343
+spectinomycin,family,mtl_all,3,0.000
+streptomycin,family,mtl_all,3,0.463
+sulfamethoxazole,family,mtl_all,3,0.127
+teicoplanin,family,mtl_all,3,0.378
+tetracycline,family,mtl_all,3,0.346
+ticarcillin,family,mtl_all,3,0.000
+tobramycin,family,mtl_all,3,-0.180
+trimethoprim,family,mtl_all,3,0.472
+troleandomycin,family,mtl_all,3,0.612
+vancomycin,family,mtl_all,3,0.406
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,mtl_all,4,0.472
+amikacin,family,mtl_all,4,0.079
+amoxicillin,family,mtl_all,4,0.375
+ampicillin,family,mtl_all,4,0.508
+aztreonam,family,mtl_all,4,0.600
+bacitracin,family,mtl_all,4,0.519
+carbenicillin,family,mtl_all,4,0.386
+cefalotin,family,mtl_all,4,1.000
+cefazolin,family,mtl_all,4,0.213
+cefepime,family,mtl_all,4,0.000
+cefoperazone,family,mtl_all,4,0.000
+cefotaxime,family,mtl_all,4,0.433
+cefoxitin,family,mtl_all,4,0.217
+ceftazidime,family,mtl_all,4,-0.030
+ceftriaxone,family,mtl_all,4,0.105
+cefuroxime,family,mtl_all,4,-0.286
+cephalexin,family,mtl_all,4,0.000
+cephalothin,family,mtl_all,4,0.467
+cephradine,family,mtl_all,4,0.316
+chloramphenicol,family,mtl_all,4,0.177
+ciprofloxacin,family,mtl_all,4,0.155
+clarithromycin,family,mtl_all,4,0.632
+clavulanic acid,family,mtl_all,4,0.607
+clindamycin,family,mtl_all,4,0.316
+co-trimoxazole,family,mtl_all,4,0.000
+colistin,family,mtl_all,4,-0.040
+doxycycline,family,mtl_all,4,-0.378
+erythromycin,family,mtl_all,4,0.250
+fusidate,family,mtl_all,4,-0.218
+gentamicin,family,mtl_all,4,0.385
+imipenem,family,mtl_all,4,-0.149
+kanamycin,family,mtl_all,4,0.392
+lincomycin,family,mtl_all,4,0.688
+linezolid,family,mtl_all,4,0.000
+lithium chloride,family,mtl_all,4,0.354
+mezlocillin,family,mtl_all,4,0.000
+minocycline,family,mtl_all,4,0.529
+nalidixic acid,family,mtl_all,4,0.490
+neomycin,family,mtl_all,4,0.542
+nitrofurantoin,family,mtl_all,4,0.189
+norfloxacin,family,mtl_all,4,-0.127
+novobiocin,family,mtl_all,4,0.339
+nystatin,family,mtl_all,4,0.000
+ofloxacin,family,mtl_all,4,0.681
+oleandomycin,family,mtl_all,4,0.158
+oxacillin,family,mtl_all,4,-0.059
+penicillin,family,mtl_all,4,0.158
+penicillin g,family,mtl_all,4,0.372
+pipemidic acid,family,mtl_all,4,0.000
+piperacillin,family,mtl_all,4,-0.371
+polymyxin b,family,mtl_all,4,-0.032
+quinupristin/dalfopristin,family,mtl_all,4,0.000
+rifampicin,family,mtl_all,4,0.202
+spectinomycin,family,mtl_all,4,0.509
+streptomycin,family,mtl_all,4,0.351
+sulfamethoxazole,family,mtl_all,4,0.255
+teicoplanin,family,mtl_all,4,1.000
+tetracycline,family,mtl_all,4,0.081
+ticarcillin,family,mtl_all,4,0.488
+tobramycin,family,mtl_all,4,0.229
+trimethoprim,family,mtl_all,4,0.292
+troleandomycin,family,mtl_all,4,-0.350
+vancomycin,family,mtl_all,4,0.501

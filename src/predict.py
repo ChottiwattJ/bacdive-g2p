@@ -24,6 +24,10 @@ With --esm, the esm environment also embeds the proteins with ESM-2 on the
 GPU (src/esm_features.py, ~30 s), and the result is the average of the Pfam
 and ESM-2 cluster networks (its tested MCC is shown instead).
 
+With --all, every antibiotic the network predicts (63) is listed, most
+reliable first, with its tested MCC (16 --all-drugs 30 --score-all) and
+number of training labels; "none" = no better than chance in testing.
+
 Not a diagnostic: trained on ~2,200 mostly environmental BacDive type
 strains, 8 drugs, lab methods that vary between labs.
 """
@@ -198,6 +202,9 @@ def main():
     ap.add_argument("--esm", action="store_true",
                     help="also use ESM-2 (GPU, ~30 s more): average of the Pfam "
                          "and ESM-2 cluster networks")
+    ap.add_argument("--all", action="store_true",
+                    help="show all 63 antibiotics the network predicts, sorted by "
+                         "tested reliability (default: the 8 main drugs)")
     ap.add_argument("--esm-model", type=Path,
                     default=ROOT / "data/models/amr_esm_k20000.npz")
     ap.add_argument("--esm-python", type=Path, default=None,
@@ -288,13 +295,24 @@ def main():
         note = "Not in training data"
 
     # 4. prediction
-    p = forward(model, x[None])[0][model["out_index"]]     # the 8 tested drugs
-    cv_family = model["cv_mcc_family"]
+    p = forward(model, x[None])[0]                        # every output antibiotic
     if args.esm:
-        p_esm = forward(esm_model, x_esm[None])[0][esm_model["out_index"]]
-        p = (p + p_esm) / 2
-        cv_family = esm_model["cv_mcc_family_avg"]          # tested MCC of the average
-    lab_all = model["ref_labels"]
+        p = (p + forward(esm_model, x_esm[None])[0]) / 2
+    if args.all:
+        # all outputs, most reliable first; MCC of the average with --esm
+        src = esm_model if args.esm else model
+        cv_family = src["all_cv_mcc_family_avg" if args.esm else "all_cv_mcc_family"]
+        rows = sorted(range(len(p)), key=lambda j: -cv_family[j])
+        names, n_lab = model["all_outputs"], model["all_n_labels"]
+        lab_all = model["all_ref_labels"]
+    else:
+        # the 8 main drugs
+        cv_family = (esm_model["cv_mcc_family_avg"] if args.esm
+                     else model["cv_mcc_family"])
+        p = p[model["out_index"]]
+        rows = range(len(p))
+        names, n_lab = model["drugs"], None
+        lab_all = model["ref_labels"]
 
     esm_line = (f"\n  ESM-2       {int(x_esm.sum()):,} / {len(x_esm):,} model clusters"
                 if args.esm else "")
@@ -312,20 +330,27 @@ CLOSEST TRAINING GENOMES
         print(f"  {sim[i]:4.2f}  {model['ref_species'][i][:32]:32s} "
               f"{model['ref_family'][i][:22]:22s} {model['ref_accession'][i]}")
 
+    w = 26 if args.all else 16
+    labels_col = f"  {'Labels':>6s}" if args.all else ""
     print(f"""
-PREDICTION
-  {'Drug':16s} {'P(R)':>5s}  {'Call':21s}  {'Relatives':9s} {'Sim':>4s}  Reliability""")
-    for j, drug in enumerate(model["drugs"]):
+PREDICTION{' (all antibiotics, most reliable first)' if args.all else ''}
+  {'Drug':{w}s} {'P(R)':>5s}  {'Call':21s}  {'Relatives':9s} {'Sim':>4s}  Reliability{labels_col}""")
+    for j in rows:
+        drug = names[j]
         # the closest training genomes that were tested on this drug
         rel = ranked[lab_all[ranked, j] >= 0][:args.relatives]
         r, s_ = int((lab_all[rel, j] == 1).sum()), int((lab_all[rel, j] == 0).sum())
         msim = sim[rel].mean() if len(rel) else float("nan")
         call = ("Resistant" if p[j] >= 0.6 else "Probably Resistant" if p[j] > 0.5
                 else "Probably Susceptible" if p[j] > 0.4 else "Susceptible")
-        m = cv_family[j]
-        trust = "high" if m >= 0.4 else "medium" if m >= 0.3 else "low"
-        print(f"  {SHORT.get(drug, drug):16s} {p[j]:5.2f}  {call:21s}  "
-              f"{f'{r}R {s_}S':9s} {msim:4.2f}  {trust} ({m:.2f})")
+        m = round(float(cv_family[j]), 2)     # label and shown value agree
+        trust = ("high" if m >= 0.4 else "medium" if m >= 0.3 else "low" if m >= 0.1
+                 else "none")
+        extra = f"  {n_lab[j]:6,}" if args.all else ""
+        print(f"  {SHORT.get(drug, drug)[:w]:{w}s} {p[j]:5.2f}  {call:21s}  "
+              f"{f'{r}R {s_}S':9s} {msim:4.2f}  {f'{trust} ({m:.2f})':13s}{extra}".rstrip())
+    labels_note = ("\n  Labels       lab results the network was trained on for that drug"
+                   if args.all else "")
     print(f"""
   P(R)         probability of resistance
   Call         Resistant            P >= 0.6
@@ -334,7 +359,8 @@ PREDICTION
                Susceptible          P <= 0.4
   Relatives    lab results of the {args.relatives} closest training genomes tested on that drug
   Sim          their mean similarity to this genome (share of Pfam families in common)
-  Reliability  tested MCC on unseen families: high >= 0.4, medium >= 0.3, low < 0.3
+  Reliability  tested MCC on unseen families: high >= 0.4, medium >= 0.3, low >= 0.1,
+               none < 0.1 (no better than chance){labels_note}
 
   Time {time.time() - t0:.0f} s""")
 

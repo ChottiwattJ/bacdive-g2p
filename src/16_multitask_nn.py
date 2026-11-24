@@ -52,6 +52,7 @@ with the logreg on the same features and with the best taxonomy reference.
 from __future__ import annotations
 
 import argparse
+import sys
 import time
 from pathlib import Path
 
@@ -155,6 +156,9 @@ def main():
                     help="also train on every other antibiotic with >= MIN labels "
                          "(data/dataset_antibiotic_pooled.parquet) as extra outputs; "
                          "still scored on the 8 drugs only; model name 'mtl_all'")
+    ap.add_argument("--score-all", action="store_true",
+                    help="with --all-drugs: score every antibiotic, not just the 8 "
+                         "(training is unchanged; _scoreall in output names)")
     ap.add_argument("--tag", default="", help="suffix for output files (tests)")
     args = ap.parse_args()
     LR = args.lr
@@ -190,6 +194,11 @@ def main():
         args.tag = f"_all{args.all_drugs}{args.tag}"
     drugs = sorted(data.analyte_norm.unique())
     score = [drugs.index(d) for d in targets]
+    if args.score_all:
+        if not args.all_drugs:
+            sys.exit("--score-all needs --all-drugs")
+        score = list(range(len(drugs)))
+        args.tag = f"{args.tag}_scoreall"
     strains = (data.drop_duplicates("bacdive_id").set_index("bacdive_id")
                [["accession", "genus", "family", *SPLITS]].sort_index())
     Y = (data.pivot(index="bacdive_id", columns="analyte_norm", values="label")

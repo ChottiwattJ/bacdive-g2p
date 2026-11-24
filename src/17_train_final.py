@@ -114,10 +114,20 @@ def main():
                      f"results/baseline_mtl_{args.features}_amr_folds.csv")
     cvm = cv.groupby(["split", "drug"]).mcc.mean()
     extra = {}
+    if args.all_drugs:
+        # every output antibiotic (predict.py --all): tested MCC from
+        # 16 --all-drugs --score-all, number of training labels, and the
+        # reference genomes' lab labels
+        tag = f"amr_all{args.all_drugs}_scoreall"
+        cva = pd.read_csv(f"results/baseline_mtl_all_{args.features}_{tag}_folds.csv"
+                          ).groupby(["split", "drug"]).mcc.mean()
+        n_lab = data.analyte_norm.value_counts()
+        extra = {"all_cv_mcc_genus": np.array([cva["genus", d] for d in drugs]),
+                 "all_cv_mcc_family": np.array([cva["family", d] for d in drugs]),
+                 "all_n_labels": np.array([n_lab[d] for d in drugs])}
     if args.features != "pfam" and args.all_drugs:
         # predict.py --esm averages this network with the Pfam one: store the
         # tested MCC of that average (out-of-fold probabilities from 16)
-        tag = f"amr_all{args.all_drugs}"
         o = pd.read_parquet(f"data/oof_mtl_all_pfam_{tag}.parquet").merge(
             pd.read_parquet(f"data/oof_mtl_all_{args.features}_{tag}.parquet"),
             on=["bacdive_id", "drug", "split", "label"])
@@ -127,8 +137,10 @@ def main():
         ens = o.groupby(["split", "drug", "fold"]).apply(
             lambda g: mtl.mcc(g.label.to_numpy(), g.pred.to_numpy()),
             include_groups=False).groupby(["split", "drug"]).mean()
-        extra = {"cv_mcc_genus_avg": np.array([ens["genus", d] for d in targets]),
-                 "cv_mcc_family_avg": np.array([ens["family", d] for d in targets])}
+        extra |= {"cv_mcc_genus_avg": np.array([ens["genus", d] for d in targets]),
+                  "cv_mcc_family_avg": np.array([ens["family", d] for d in targets]),
+                  "all_cv_mcc_genus_avg": np.array([ens["genus", d] for d in drugs]),
+                  "all_cv_mcc_family_avg": np.array([ens["family", d] for d in drugs])}
 
     # reference genomes for nearest relatives (all 2,488, labels where known)
     pooled = pd.read_parquet("data/dataset_antibiotic_pooled.parquet")
@@ -139,6 +151,10 @@ def main():
     lab = (target_data.pivot(index="accession", columns="analyte_norm", values="label")
            .reindex(index=acc, columns=targets))
     ref_lab = lab.astype(float).fillna(-1).to_numpy(np.int8)
+    if args.all_drugs:
+        extra["all_ref_labels"] = (
+            data.pivot(index="accession", columns="analyte_norm", values="label")
+            .reindex(index=acc, columns=drugs).astype(float).fillna(-1).to_numpy(np.int8))
 
     path = Path("data/models") / f"amr_{args.features}.npz"
     path.parent.mkdir(parents=True, exist_ok=True)

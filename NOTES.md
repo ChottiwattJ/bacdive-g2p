@@ -486,6 +486,14 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
        the model follows them. Rule of thumb: Sim < ~0.8 means the
        relatives are not the same species, so the call is a guess from
        distant relatives.
+     - `--all`: every antibiotic the network predicts (63), most reliable
+       first, with training-label count. Tested MCC for all 63 comes from
+       `16 --all-drugs 30 --score-all` (same training, scoring extended;
+       the 8 drugs' scores identical). Family-split MCC across the 63
+       ranges from −0.20 to 0.60; 15 are below 0.1, shown as reliability
+       "none". 17 retrained reproduces the old weights exactly (new arrays
+       only added). With few labels (< 100) the tested MCC itself is
+       uncertain.
 
 ## Environment
 
