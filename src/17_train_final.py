@@ -51,8 +51,6 @@ def main():
                          "16 --all-drugs (default 30, the chosen model); 0 = the 8 "
                          "drugs only")
     args = ap.parse_args()
-    if args.features != "pfam":
-        sys.exit("predict.py only builds Pfam features so far")
 
     m = np.load(f"data/{args.features}_matrix.npz")
     present = m["X"] > 0
@@ -115,6 +113,22 @@ def main():
                      if args.all_drugs else
                      f"results/baseline_mtl_{args.features}_amr_folds.csv")
     cvm = cv.groupby(["split", "drug"]).mcc.mean()
+    extra = {}
+    if args.features != "pfam" and args.all_drugs:
+        # predict.py --esm averages this network with the Pfam one: store the
+        # tested MCC of that average (out-of-fold probabilities from 16)
+        tag = f"amr_all{args.all_drugs}"
+        o = pd.read_parquet(f"data/oof_mtl_all_pfam_{tag}.parquet").merge(
+            pd.read_parquet(f"data/oof_mtl_all_{args.features}_{tag}.parquet"),
+            on=["bacdive_id", "drug", "split", "label"])
+        sp = splits.set_index("bacdive_id")
+        o["fold"] = [sp.at[b, f"fold_{s_}"] for b, s_ in zip(o.bacdive_id, o.split)]
+        o["pred"] = ((o.prob_x + o.prob_y) / 2 > 0.5).astype(int)
+        ens = o.groupby(["split", "drug", "fold"]).apply(
+            lambda g: mtl.mcc(g.label.to_numpy(), g.pred.to_numpy()),
+            include_groups=False).groupby(["split", "drug"]).mean()
+        extra = {"cv_mcc_genus_avg": np.array([ens["genus", d] for d in targets]),
+                 "cv_mcc_family_avg": np.array([ens["family", d] for d in targets])}
 
     # reference genomes for nearest relatives (all 2,488, labels where known)
     pooled = pd.read_parquet("data/dataset_antibiotic_pooled.parquet")
@@ -130,7 +144,7 @@ def main():
     path.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
         path, **out, n_seeds=args.seeds,
-        features=m["pfam"][keep], drugs=np.array(targets), out_index=out_index,
+        features=m["pfam" if "pfam" in m.files else "cluster"][keep], drugs=np.array(targets), out_index=out_index,
         all_outputs=np.array(drugs),
         cv_mcc_genus=np.array([cvm["genus", d] for d in targets]),
         cv_mcc_family=np.array([cvm["family", d] for d in targets]),
@@ -141,7 +155,7 @@ def main():
         ref_family=tax.reindex(acc).family.fillna("?").to_numpy(str),
         ref_labels=ref_lab,
         check_accession=strains.accession.to_numpy(str)[:50],
-        check_prob=np.mean(probs, axis=0))
+        check_prob=np.mean(probs, axis=0), **extra)
     print(f"wrote {path} ({path.stat().st_size / 1e6:.0f} MB)")
 
 

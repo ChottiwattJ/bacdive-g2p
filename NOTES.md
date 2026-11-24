@@ -447,6 +447,24 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
      - Windows: run 17 via `conda run -n esm` (numpy maths needs the env
        activated). The 17 self-check is done in torch, because numpy
        matmul next to torch hits the duplicate-OpenMP crash.
+     - Output (CJ's request): three short tables (genome, closest
+       training genomes, prediction), with calls Resistant ≥ 0.6 /
+       Probably Resistant 0.5–0.6 / Probably Susceptible 0.4–0.5 /
+       Susceptible ≤ 0.4, and reliability high / medium / low from the
+       tested family-split MCC. The genome itself is left out of
+       "relatives". Step lines with progress bars (loading Pfam ~32 s,
+       scan ~13 s). Caching the Pfam subset was tried and dropped
+       (pyhmmer's HMM.write hung on Windows).
+     - `--esm`: `src/esm_features.py` runs in the esm env (started by
+       predict.py with that env's DLL folders on PATH), embeds the
+       proteins with ESM-2 650M (~30 s) and assigns 14's k = 20,000
+       clusters. The ESM 63-drug network (`17 --features esm_k20000` →
+       `data/models/amr_esm_k20000.npz`) is averaged with the Pfam one,
+       and the tested MCC of that average is shown. Check: a training
+       genome's clusters match the training table in 3,038 / 3,039 (one
+       protein at a boundary; fp16 GPU batching). Pfam-only output is
+       unchanged. Same calls as Pfam alone on the test genome, as the
+       fold tests predicted (0.310 vs 0.317).
 
 ## Environment
 

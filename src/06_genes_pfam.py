@@ -117,10 +117,12 @@ def seq_key(prot: str) -> str:
     return hashlib.blake2b(prot.encode(), digest_size=16).hexdigest()
 
 
-def scan_unique(hmms, sequences: dict[str, str], cpus: int) -> dict[str, list]:
+def scan_unique(hmms, sequences: dict[str, str], cpus: int,
+                callback=None) -> dict[str, list]:
     """hmmsearch every HMM against the unique sequences.
 
     sequences: key -> protein. Returns key -> [(pfam, score, n_dom, from, to)].
+    callback(hmm, n_hmms), if given, is called after each HMM (progress).
     """
     if not sequences:
         return {}
@@ -128,7 +130,7 @@ def scan_unique(hmms, sequences: dict[str, str], cpus: int) -> dict[str, list]:
         pyhmmer.easel.TextSequence(name=k.encode(), sequence=s).digitize(AMINO)
         for k, s in sequences.items()])
     hits: dict[str, list] = {}
-    for top_hits in pyhmmer.hmmsearch(hmms, block, cpus=cpus,
+    for top_hits in pyhmmer.hmmsearch(hmms, block, cpus=cpus, callback=callback,
                                       bit_cutoffs="gathering"):
         acc = top_hits.query.accession
         acc = (acc.decode() if isinstance(acc, bytes) else acc).split(".")[0]
