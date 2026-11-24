@@ -395,6 +395,58 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
      - Conclusion so far: with ~2,500 genomes, better features (ESM) and
        better models (multi-task) change little; the limit is data and
        how closely resistance follows lineage.
+   - **More antibiotics as extra outputs (2026-11-24,
+     `16 --all-drugs 30`)**: every antibiotic with ≥ 30 labels in
+     `dataset_antibiotic_pooled.parquet` is its own output. That gives 63
+     drugs, 12,574 labels and 2,461 strains (244 of them have none of the
+     8 drugs), still scored on the 8 drugs and the same folds. All labels
+     of a test strain stay out of training. The 8 drugs' labels were
+     checked to be identical in both tables. Drug classes were not used
+     to group drugs: `drug_class` is filled only for the 8 drugs, and 35%
+     of strains tested on ≥ 2 aminoglycosides (187 of 538) disagree
+     between them.
+   - Six candidates for one final model, picked by a rule fixed in
+     advance: best mean MCC over the 8 drugs on the family split.
+     Pfam+ESM averages the two networks' out-of-fold probabilities
+     (`data/oof_*.parquet`; the 8-drug reruns reproduced the committed
+     scores exactly).
+
+     | | family | genus | random |
+     |---|---|---|---|
+     | Pfam 8-drug | 0.303 | 0.395 | 0.433 |
+     | **Pfam 63-drug** | **0.317** | 0.378 | 0.433 |
+     | ESM 8-drug | 0.301 | 0.382 | 0.438 |
+     | ESM 63-drug | 0.297 | 0.388 | 0.448 |
+     | Pfam+ESM 8-drug | 0.312 | 0.403 | 0.431 |
+     | Pfam+ESM 63-drug | 0.310 | 0.394 | 0.447 |
+     | best taxonomy | 0.324 | 0.392 | 0.453 |
+
+     Pfam 63-drug wins by the rule, but all six are within ~0.02 (it
+     beats Pfam 8-drug in only 22 of 40 drug-folds and is slightly worse
+     on the genus split). So the extra drugs and the ESM average make no
+     real difference. Pfam alone also keeps prediction simple (no GPU).
+   - **Final model + predictor (2026-11-24).** `src/17_train_final.py`
+     (esm env) trains Pfam 63-drug on all strains (5 seeds; stopping
+     hold-out by genus) and saves `data/models/amr_pfam.npz`: weights,
+     feature list, the per-drug test MCC, and the 2,488 reference genomes
+     for nearest relatives. `src/predict.py <genome.fna[.gz]>` (g2p env,
+     ~50 s) runs Prodigal plus a Pfam scan restricted to the model's
+     15,252 families (GA cutoffs are bit scores, so the calls match the
+     full scan). It runs the network in numpy and prints, for the 8
+     drugs only: P(resistant), the lab results of the 10 closest training
+     genomes (Jaccard on Pfam), and the tested MCC on unseen genus /
+     family.
+     - Checks: on 3 genomes the predictor's features equal the training
+       table (0 differences); every run first checks its numpy maths
+       against the network's saved outputs (to 1e-4).
+     - *Aeromonas media* GCA_045014805, which is in the training data:
+       7/8 drugs match the lab (erythromycin wrong). No fair test on an
+       outside genome yet; the honest accuracy is the fold MCC (family
+       split: chloramphenicol 0.43 down to tetracycline/streptomycin
+       0.21).
+     - Windows: run 17 via `conda run -n esm` (numpy maths needs the env
+       activated). The 17 self-check is done in torch, because numpy
+       matmul next to torch hits the duplicate-OpenMP crash.
 
 ## Environment
 

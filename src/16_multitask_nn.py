@@ -40,6 +40,9 @@ per drug, trained only on that drug's strains (model "stl"). If "mtl"
 beats "stl", the gain comes from sharing across drugs, not from using a
 neural network or from averaging 5 seeds.
 
+--all-drugs MIN adds every other antibiotic with >= MIN labels as extra
+outputs (more labels, 244 more strains), still scored on the 8 drugs.
+
 Writes results/baseline_mtl_<features>_amr.csv (out-of-fold MCC and
 balanced accuracy) and results/baseline_mtl_<features>_amr_folds.csv
 (MCC per fold, same layout as 09), and prints a fold-by-fold comparison
@@ -130,6 +133,8 @@ def fit_predict(Xtr, Ytr, gtr, Xte, seed: int) -> np.ndarray:
     model.load_state_dict(best_state)
     BEST_EPOCHS.append(best_epoch)
     model.eval()
+    if Xte is None:                       # 17_train_final: keep the network
+        return model
     with torch.no_grad():
         return torch.sigmoid(model(Xte)).cpu().numpy()
 
@@ -146,10 +151,14 @@ def main():
     ap.add_argument("--single", action="store_true",
                     help="control: the same network trained on one drug at a time "
                          "(only that drug's strains, 1 output); model name 'stl'")
+    ap.add_argument("--all-drugs", type=int, default=None, metavar="MIN",
+                    help="also train on every other antibiotic with >= MIN labels "
+                         "(data/dataset_antibiotic_pooled.parquet) as extra outputs; "
+                         "still scored on the 8 drugs only; model name 'mtl_all'")
     ap.add_argument("--tag", default="", help="suffix for output files (tests)")
     args = ap.parse_args()
     LR = args.lr
-    name = "stl" if args.single else "mtl"
+    name = "stl" if args.single else "mtl_all" if args.all_drugs else "mtl"
     if args.lr != 1e-3:
         args.tag = f"_lr{args.lr:g}{args.tag}"
 
@@ -165,7 +174,22 @@ def main():
     data = labels.drop(columns=["genus", "family"]).merge(
         splits[["bacdive_id", "genus", "family", *SPLITS]], on="bacdive_id")
     data = data[data.accession.isin(row_of)]
+    targets = sorted(data.analyte_norm.unique())          # the 8 scored drugs
+    if args.all_drugs:
+        pooled = pd.read_parquet("data/dataset_antibiotic_pooled.parquet")
+        pooled = pooled[pooled.accession.isin(row_of)]
+        # the 8 drugs must carry the same labels in both tables
+        chk = data.merge(pooled, on=["bacdive_id", "analyte_norm"], suffixes=("", "_p"))
+        assert len(chk) == len(data) and (chk.label == chk.label_p).all()
+        n_lab = pooled.analyte_norm.value_counts()
+        extra = sorted(set(n_lab[n_lab >= args.all_drugs].index) - set(targets))
+        pooled = pooled[pooled.analyte_norm.isin(extra)].drop(columns=["genus", "family"])
+        pooled = pooled.merge(splits[["bacdive_id", "genus", "family", *SPLITS]],
+                              on="bacdive_id")
+        data = pd.concat([data, pooled[data.columns]], ignore_index=True)
+        args.tag = f"_all{args.all_drugs}{args.tag}"
     drugs = sorted(data.analyte_norm.unique())
+    score = [drugs.index(d) for d in targets]
     strains = (data.drop_duplicates("bacdive_id").set_index("bacdive_id")
                [["accession", "genus", "family", *SPLITS]].sort_index())
     Y = (data.pivot(index="bacdive_id", columns="analyte_norm", values="label")
@@ -176,7 +200,7 @@ def main():
           f"{len(drugs)} drugs | {(~np.isnan(Y)).sum():,} labels | device {DEV}",
           flush=True)
 
-    fold_rows, results = [], []
+    fold_rows, results, oof = [], [], []
     t0 = time.time()
     for split in args.splits:
         grp = strains.reset_index()[GROUP_OF[split]].astype(str).to_numpy()
@@ -194,7 +218,8 @@ def main():
             else:
                 prob[te] = np.mean([fit_predict(X[tr], Yt[tr], grp[tr], X[te], s)
                                     for s in range(args.seeds)], axis=0)
-            for j, drug in enumerate(drugs):
+            for j in score:
+                drug = drugs[j]
                 lab = te & ~np.isnan(Y[:, j])
                 fold_rows.append({"drug": drug, "split": split.removeprefix("fold_"),
                                   "model": name, "fold": int(k),
@@ -202,8 +227,13 @@ def main():
                                              (prob[lab, j] > 0.5).astype(int))})
             print(f"  {split} fold {k} done ({time.time() - t0:.0f} s) | best epoch of "
                   f"the last networks: {BEST_EPOCHS[-args.seeds:]}", flush=True)
-        for j, drug in enumerate(drugs):
+        for j in score:
+            drug = drugs[j]
             lab = ~np.isnan(Y[:, j])
+            oof.append(pd.DataFrame({"bacdive_id": strains.index[lab], "drug": drug,
+                                     "split": split.removeprefix("fold_"),
+                                     "label": Y[lab, j].astype(int),
+                                     "prob": prob[lab, j]}))
             y, p = Y[lab, j].astype(int), (prob[lab, j] > 0.5).astype(int)
             results.append({"drug": drug, "split": split.removeprefix("fold_"),
                             "model": name, "n": len(y), "n_resistant": int(y.sum()),
@@ -214,6 +244,7 @@ def main():
           f"{np.median(BEST_EPOCHS):.0f}, range {min(BEST_EPOCHS)}-{max(BEST_EPOCHS)}")
     pd.DataFrame(results).to_csv(f"results/baseline_{tag}.csv", index=False,
                                  float_format="%.3f", lineterminator="\n")
+    pd.concat(oof).to_parquet(f"data/oof_{tag}.parquet", index=False)
     folds = pd.DataFrame(fold_rows)
     folds.to_csv(f"results/baseline_{tag}_folds.csv", index=False,
                  float_format="%.3f", lineterminator="\n")
