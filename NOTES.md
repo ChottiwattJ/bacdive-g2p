@@ -219,7 +219,63 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
      (e.g. chloramphenicol resistant 29% with CAT vs 23% without), so the
      known-gene baseline (step 5) matters.
 5. Known-gene baseline for AMR (AMRFinderPlus or DIAMOND vs CARD).
+   **Done (2026-11-23): `src/10_amr_hmm.py` → `data/amr_hits/`,
+   `src/11_baseline_amrgenes.py` → `results/baseline_amrgenes[_folds].csv`.**
+   - AMRFinderPlus itself needs Linux/macOS (no WSL or Docker here), so
+     this is its HMM step only, run with pyhmmer: database 2026-10-29.1,
+     798 NCBIfams HMMs, rules from the AMRFinderPlus methods page (full
+     score ≥ tc1 and best domain ≥ tc2 from fam.tsv; best family per
+     protein; reportable = 0 "decoy" families dropped). No BLASTP step, so
+     gene families rather than named alleles, and BLAST-only genes and
+     point mutations are missed. ~2.3 s/genome on 12 threads.
+   - 7,648 hits in 2,488 genomes (5,274 AMR type); 242 AMR families in
+     ≥ 2 genomes. Sanity: mecA/mecR1/mecI + blaZ in *S. epidermidis*,
+     blaOXA in *C. jejuni*, blaCVI in *C. violaceum*.
+   - **Known resistance genes explain little of BacDive's resistance.** A
+     gene of the drug's class is present in 6–15% of genomes for most
+     drugs (beta-lactam 52%), while 24–46% are resistant. Rule "carries a
+     matching gene → resistant": MCC 0.24–0.27 for ampicillin,
+     chloramphenicol, tetracycline; ≈ 0 for the aminoglycosides; 0 for
+     O/129 (the trimethoprim/dfr mapping was a hypothesis and failed:
+     3 genomes). Gene-only models lose to taxonomy in grouped splits.
+   - Interpretation: mostly type strains from the environment, whose
+     resistance is largely intrinsic and lineage-wide (membranes, pumps,
+     targets), plus label noise across labs and methods. Known-gene
+     catalogues are built mainly from acquired genes in clinical pathogens.
+   - **Trained taxonomy reference** (`src/12_taxonomy_reference.py` →
+     `results/baseline_taxonomy_trained_folds.csv`): logreg/forest on
+     one-hot taxonomy alone match "genes + taxonomy", so those apparent
+     gains were taxonomy, not genes. Against the best of the three
+     taxonomy references per fold (deliberately strict), only **Pfam
+     logreg on chloramphenicol** still wins consistently (5/5 family
+     folds, 4/5 genus folds); ampicillin drops to 3/5.
 6. ESM-2 embeddings of selected families (GPU, alongside step 4).
+   **Decided 2026-11-23: embed all proteins ("option 1"), then cluster
+   embeddings → genome × cluster presence → same models.** Embedding only
+   the known-gene proteins was dropped after step 5. Mean-pooling a whole
+   proteome is a lineage fingerprint and would dilute single genes, so
+   clusters are the main design.
+   - Separate env `esm` (`environment-esm.yml`: torch 2.14.1+cu130,
+     fair-esm 2.0.0), so PyTorch can't break `g2p`.
+   - `src/13_esm_embed.py`: 10.31M proteins → 9.36M unique (identical
+     sequences embedded once; `data/esm/genome_map.parquet`), 3.02 billion
+     residues. Per protein: mean of the last layer over residues; proteins
+     > 1,022 aa cut into chunks, length-weighted. Stored float16 memmap.
+     Resumable (checkpoint every 5 min; tested with a forced kill: the
+     resume point was exact and saved embeddings matched fresh ones,
+     cosine 1.00000).
+   - Speed work, each step verified: a lean forward pass with the same
+     weights and maths (no layout copies, cuDNN / memory-efficient fused
+     attention; this Windows build has no FlashAttention), and a lookup-
+     table tokeniser (tokens identical on 20,000/20,000 proteins). Against
+     fair-esm in fp32 on 620 proteins: lean fp32 cosine 1.00000 / 100%
+     same nearest neighbour; lean fp16 min 0.99968 / 99.5% (fair-esm's
+     own fp16: 0.99903 / 99.2%); bf16 min 0.99477 / 97.9% → **fp16**.
+   - RTX 3090 time for all proteins, 650M fp16: fair-esm code ~41.5 h →
+     lean ~23.6 h → ~16.2 h with CJ's "gpu-unlock" tensor-core mod
+     (matmul 71.5 → 119.7 TFLOPS; ESM's GEMMs are FP32-accumulate
+     `s16816gemm`, the capped path). Results unchanged with the unlock.
+     35M: ~2.3–2.8 h.
 7. Splits (random / held-out genus / held-out family), written once.
    **Done (2026-11-23): `src/08_splits.py` → `results/splits_amr.csv`.**
    5 folds per scheme, assigned per strain (shared by every drug and the

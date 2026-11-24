@@ -1,0 +1,17 @@
+name: esm
+# Separate env for ESM-2 protein embeddings (GPU), so PyTorch can't break g2p.
+#   mamba env create -f environment-esm.yml
+# Windows/Linux with an NVIDIA GPU (CUDA 13 wheels; driver >= 580).
+# On a Mac, drop the extra-index line and the "+cu130" suffix (runs on MPS/CPU).
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - pyarrow
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu130
+      - torch==2.14.1+cu130   # pinned: embeddings must be reproducible
+      - fair-esm==2.0.0       # Meta's ESM-2 code; weights download on first use
