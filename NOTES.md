@@ -276,6 +276,37 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
      (matmul 71.5 → 119.7 TFLOPS; ESM's GEMMs are FP32-accumulate
      `s16816gemm`, the capped path). Results unchanged with the unlock.
      35M: ~2.3–2.8 h.
+   - **650M run done (2026-11-24)**, ~16 h at 162 proteins/s. The GDDR6X
+     memory hit 110 °C and throttled (SW thermal slowdown) until a fan on
+     the backplate held it at 92–100 °C. Checks: all 9,363,100 done; no
+     non-finite or all-zero rows; vector lengths 4.3–10.3; 420 random
+     proteins re-embedded from scratch (20 of them > 1,022 aa) match the
+     stored ones at cosine 1.00000.
+   - **Clusters (`src/14_esm_cluster.py`)**: spherical k-means on the GPU
+     (embeddings centred, scaled to length 1, i.e. cosine), fitted on a
+     random 4M proteins, 30 rounds, then every protein put in its nearest
+     cluster. k = 5,000 / 20,000 / 50,000, with **20,000 the main one**
+     (close to Pfam's 28k families), fixed before any results. 4.5 min in
+     total; in the last round 0.84 / 0.43 / 0.17% of proteins still
+     changed cluster. Median 1,639 / 415 / 166 unique proteins per
+     cluster. Output: `data/esm/<model>/clusters_k*.npz`,
+     `data/esm_k*_matrix.npz` (same layout as `pfam_matrix.npz`).
+     The clustering sees no labels; it does see test-fold proteins, like
+     a protein-family database built from all genomes.
+   - Sanity vs Pfam (300 random genomes, 1.22M proteins, 86% with a Pfam
+     hit): cluster purity 57 / 77 / 85% (share of proteins whose best Pfam
+     family is their cluster's most common one; shuffled Pfam 2.3 / 3.6 /
+     6.0%). A Pfam family spreads over a median of 3 clusters. So ESM
+     clusters are roughly Pfam families split finer, plus clusters for
+     the 14% of proteins with no Pfam hit.
+   - **Results: ESM clusters ≈ Pfam** (09 `--features esm_k*`, then
+     `src/15_compare_esm.py` → `results/compare_esm_amr.csv`). Logreg,
+     mean MCC over the 8 drugs: genus split 0.36 / 0.37 / 0.40 (k = 5k /
+     20k / 50k) vs Pfam 0.36 and best taxonomy 0.39; family split 0.26 /
+     0.26 / 0.27 vs Pfam 0.25 and taxonomy 0.32. The same two drugs beat
+     taxonomy as with Pfam: ampicillin, genus split (k = 20k 0.46 vs
+     0.35, 5/5 folds) and chloramphenicol, family split (0.39 vs 0.23,
+     4/5). No new drug.
 7. Splits (random / held-out genus / held-out family), written once.
    **Done (2026-11-23): `src/08_splits.py` → `results/splits_amr.csv`.**
    5 folds per scheme, assigned per strain (shared by every drug and the
@@ -331,6 +362,39 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
        5/5 folds) and ampicillin (+0.05–0.15, 4/5). Both are drugs where
        resistance is often one specific acquired gene (CAT,
        beta-lactamases), which points to the known-gene baseline next.
+   - **Pooled: multi-task neural network (2026-11-24),
+     `src/16_multitask_nn.py`** (esm env, GPU, ~1 min per run). One network
+     for all 8 drugs: features as in 09 → 256 hidden units → 8 outputs;
+     loss only on drugs a strain was tested on, classes balanced per
+     drug; AdamW; stops on a held-out 15% of training groups that copies
+     the outer split (genera for genus, families for family); 5 seeds
+     averaged. Settings fixed before running. 2,244 strains, 5,370
+     labels; 782 strains have ≥ 2 drugs.
+     - It overfits fast: the best epoch is a median of 3 (range 1–8),
+       with 5M weights against ~1,500 training strains. A 10× lower
+       learning rate (`--lr 1e-4`, chosen from the epoch count, not from
+       scores) gives the same results.
+     - Control (`--single`): the same network trained one drug at a time.
+     - Mean MCC over the 8 drugs, genus / family split:
+
+       | | Pfam | ESM k=20k |
+       |---|---|---|
+       | best taxonomy | 0.39 / 0.32 | 0.39 / 0.32 |
+       | logreg | 0.36 / 0.25 | 0.37 / 0.26 |
+       | network, one drug | 0.38 / 0.26 | 0.39 / 0.25 |
+       | network, all drugs | 0.40 / 0.30 | 0.38 / 0.30 |
+
+     - Sharing across drugs helps on the family split only (+0.04 Pfam,
+       +0.05 ESM over single-drug; wins 24–25 of 40 drug-folds, so
+       moderate evidence). On the genus split, the network's small edge
+       over logreg comes from being a network averaged over seeds, not
+       from sharing.
+     - **Still nothing beats taxonomy on average.** Chloramphenicol stays
+       the one robust win (family split, multi-task Pfam 0.41 vs 0.23).
+       Ampicillin's genus-split win is logreg only (multi-task 0.35).
+     - Conclusion so far: with ~2,500 genomes, better features (ESM) and
+       better models (multi-task) change little; the limit is data and
+       how closely resistance follows lineage.
 
 ## Environment
 

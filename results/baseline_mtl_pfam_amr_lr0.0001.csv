@@ -1,0 +1,25 @@
+drug,split,model,n,n_resistant,mcc,balanced_acc
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,mtl,1384,877,0.542,0.779
+ampicillin,random,mtl,621,257,0.448,0.718
+chloramphenicol,random,mtl,626,148,0.538,0.779
+erythromycin,random,mtl,523,139,0.365,0.692
+gentamicin,random,mtl,540,198,0.432,0.711
+kanamycin,random,mtl,562,254,0.382,0.689
+streptomycin,random,mtl,518,222,0.395,0.697
+tetracycline,random,mtl,596,188,0.358,0.684
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,mtl,1384,877,0.487,0.752
+ampicillin,genus,mtl,621,257,0.356,0.670
+chloramphenicol,genus,mtl,626,148,0.520,0.764
+erythromycin,genus,mtl,523,139,0.329,0.677
+gentamicin,genus,mtl,540,198,0.452,0.718
+kanamycin,genus,mtl,562,254,0.352,0.668
+streptomycin,genus,mtl,518,222,0.404,0.702
+tetracycline,genus,mtl,596,188,0.314,0.665
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,mtl,1384,877,0.390,0.701
+ampicillin,family,mtl,621,257,0.405,0.695
+chloramphenicol,family,mtl,626,148,0.448,0.718
+erythromycin,family,mtl,523,139,0.311,0.669
+gentamicin,family,mtl,540,198,0.418,0.696
+kanamycin,family,mtl,562,254,0.319,0.650
+streptomycin,family,mtl,518,222,0.277,0.633
+tetracycline,family,mtl,596,188,0.225,0.607

@@ -1,0 +1,121 @@
+drug,split,model,fold,mcc
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,mtl,0,0.526
+ampicillin,random,mtl,0,0.415
+chloramphenicol,random,mtl,0,0.575
+erythromycin,random,mtl,0,0.552
+gentamicin,random,mtl,0,0.332
+kanamycin,random,mtl,0,0.304
+streptomycin,random,mtl,0,0.136
+tetracycline,random,mtl,0,0.363
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,mtl,1,0.601
+ampicillin,random,mtl,1,0.325
+chloramphenicol,random,mtl,1,0.558
+erythromycin,random,mtl,1,0.331
+gentamicin,random,mtl,1,0.385
+kanamycin,random,mtl,1,0.324
+streptomycin,random,mtl,1,0.428
+tetracycline,random,mtl,1,0.198
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,mtl,2,0.532
+ampicillin,random,mtl,2,0.499
+chloramphenicol,random,mtl,2,0.601
+erythromycin,random,mtl,2,0.465
+gentamicin,random,mtl,2,0.549
+kanamycin,random,mtl,2,0.424
+streptomycin,random,mtl,2,0.354
+tetracycline,random,mtl,2,0.306
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,mtl,3,0.522
+ampicillin,random,mtl,3,0.460
+chloramphenicol,random,mtl,3,0.540
+erythromycin,random,mtl,3,0.198
+gentamicin,random,mtl,3,0.508
+kanamycin,random,mtl,3,0.464
+streptomycin,random,mtl,3,0.584
+tetracycline,random,mtl,3,0.408
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",random,mtl,4,0.514
+ampicillin,random,mtl,4,0.349
+chloramphenicol,random,mtl,4,0.543
+erythromycin,random,mtl,4,0.416
+gentamicin,random,mtl,4,0.427
+kanamycin,random,mtl,4,0.336
+streptomycin,random,mtl,4,0.490
+tetracycline,random,mtl,4,0.489
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,mtl,0,0.577
+ampicillin,genus,mtl,0,0.322
+chloramphenicol,genus,mtl,0,0.404
+erythromycin,genus,mtl,0,0.440
+gentamicin,genus,mtl,0,0.430
+kanamycin,genus,mtl,0,0.227
+streptomycin,genus,mtl,0,0.485
+tetracycline,genus,mtl,0,0.308
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,mtl,1,0.358
+ampicillin,genus,mtl,1,0.164
+chloramphenicol,genus,mtl,1,0.459
+erythromycin,genus,mtl,1,0.358
+gentamicin,genus,mtl,1,0.462
+kanamycin,genus,mtl,1,0.393
+streptomycin,genus,mtl,1,0.402
+tetracycline,genus,mtl,1,0.434
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,mtl,2,0.318
+ampicillin,genus,mtl,2,0.461
+chloramphenicol,genus,mtl,2,0.529
+erythromycin,genus,mtl,2,0.228
+gentamicin,genus,mtl,2,0.513
+kanamycin,genus,mtl,2,0.433
+streptomycin,genus,mtl,2,0.369
+tetracycline,genus,mtl,2,0.356
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,mtl,3,0.425
+ampicillin,genus,mtl,3,0.291
+chloramphenicol,genus,mtl,3,0.412
+erythromycin,genus,mtl,3,0.389
+gentamicin,genus,mtl,3,0.420
+kanamycin,genus,mtl,3,0.375
+streptomycin,genus,mtl,3,0.477
+tetracycline,genus,mtl,3,0.090
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",genus,mtl,4,0.583
+ampicillin,genus,mtl,4,0.525
+chloramphenicol,genus,mtl,4,0.684
+erythromycin,genus,mtl,4,0.488
+gentamicin,genus,mtl,4,0.392
+kanamycin,genus,mtl,4,0.256
+streptomycin,genus,mtl,4,0.168
+tetracycline,genus,mtl,4,0.411
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,mtl,0,0.291
+ampicillin,family,mtl,0,0.436
+chloramphenicol,family,mtl,0,0.589
+erythromycin,family,mtl,0,0.414
+gentamicin,family,mtl,0,-0.056
+kanamycin,family,mtl,0,0.224
+streptomycin,family,mtl,0,-0.020
+tetracycline,family,mtl,0,-0.040
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,mtl,1,0.537
+ampicillin,family,mtl,1,0.397
+chloramphenicol,family,mtl,1,0.318
+erythromycin,family,mtl,1,0.452
+gentamicin,family,mtl,1,0.329
+kanamycin,family,mtl,1,0.251
+streptomycin,family,mtl,1,0.159
+tetracycline,family,mtl,1,0.278
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,mtl,2,-0.009
+ampicillin,family,mtl,2,0.240
+chloramphenicol,family,mtl,2,0.342
+erythromycin,family,mtl,2,0.158
+gentamicin,family,mtl,2,0.488
+kanamycin,family,mtl,2,0.299
+streptomycin,family,mtl,2,0.161
+tetracycline,family,mtl,2,0.279
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,mtl,3,0.379
+ampicillin,family,mtl,3,0.386
+chloramphenicol,family,mtl,3,0.527
+erythromycin,family,mtl,3,0.364
+gentamicin,family,mtl,3,0.387
+kanamycin,family,mtl,3,0.289
+streptomycin,family,mtl,3,0.440
+tetracycline,family,mtl,3,0.415
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",family,mtl,4,0.472
+ampicillin,family,mtl,4,0.410
+chloramphenicol,family,mtl,4,0.273
+erythromycin,family,mtl,4,0.064
+gentamicin,family,mtl,4,0.365
+kanamycin,family,mtl,4,0.350
+streptomycin,family,mtl,4,0.388
+tetracycline,family,mtl,4,0.096

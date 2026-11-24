@@ -1,0 +1,73 @@
+features: 19,950 of 20,000 families (in >= 1% of genomes, not in all)
+  0129 (2,4-diamino-6,7-di-iso-p n= 1384  done (48 s)
+  ampicillin                     n=  621  done (75 s)
+  chloramphenicol                n=  626  done (104 s)
+  erythromycin                   n=  523  done (129 s)
+  gentamicin                     n=  540  done (152 s)
+  kanamycin                      n=  562  done (176 s)
+  streptomycin                   n=  518  done (199 s)
+  tetracycline                   n=  596  done (225 s)
+
+MCC, random split (out-of-fold, all 5 folds):
+model            taxonomy  logreg  forest  logreg+tax  forest+tax
+drug                                                             
+0129 (2,4-diami      0.54    0.55    0.55        0.55        0.56
+ampicillin           0.43    0.46    0.50        0.46        0.52
+chloramphenicol      0.54    0.59    0.48        0.59        0.48
+erythromycin         0.36    0.42    0.40        0.42        0.39
+gentamicin           0.38    0.41    0.46        0.41        0.46
+kanamycin            0.31    0.41    0.41        0.41        0.41
+streptomycin         0.34    0.40    0.40        0.40        0.40
+tetracycline         0.24    0.23    0.25        0.23        0.22
+
+MCC, genus split (out-of-fold, all 5 folds):
+model            taxonomy  logreg  forest  logreg+tax  forest+tax
+drug                                                             
+0129 (2,4-diami      0.44    0.41    0.39        0.41        0.40
+ampicillin           0.30    0.46    0.39        0.46        0.38
+chloramphenicol      0.38    0.51    0.28        0.51        0.29
+erythromycin         0.23    0.32    0.21        0.32        0.18
+gentamicin           0.42    0.43    0.45        0.43        0.46
+kanamycin            0.30    0.33    0.35        0.34        0.36
+streptomycin         0.39    0.37    0.40        0.37        0.41
+tetracycline         0.21    0.22    0.19        0.22        0.21
+
+MCC, family split (out-of-fold, all 5 folds):
+model            taxonomy  logreg  forest  logreg+tax  forest+tax
+drug                                                             
+0129 (2,4-diami      0.33    0.29    0.31        0.29        0.32
+ampicillin           0.29    0.38    0.35        0.38        0.38
+chloramphenicol      0.14    0.41    0.21        0.41        0.22
+erythromycin         0.27    0.26    0.17        0.26        0.17
+gentamicin           0.38    0.33    0.42        0.34        0.43
+kanamycin            0.30    0.24    0.37        0.25        0.38
+streptomycin         0.19    0.28    0.31        0.27        0.32
+tetracycline         0.12    0.18    0.14        0.18        0.16
+
+genus split, model minus taxonomy per fold (mean difference, folds won):
+                logreg      forest      logreg+tax      forest+tax     
+                  diff  won   diff  won       diff  won       diff  won
+drug                                                                   
+0129 (2,4-diami  -0.03  3/5  -0.04  2/5      -0.03  3/5      -0.02  2/5
+ampicillin        0.16  5/5   0.10  5/5       0.16  5/5       0.08  4/5
+chloramphenicol   0.12  4/5  -0.11  0/5       0.12  4/5      -0.11  0/5
+erythromycin      0.09  5/5  -0.00  3/5       0.09  5/5      -0.04  2/5
+gentamicin        0.00  2/5   0.02  2/5       0.00  2/5       0.03  2/5
+kanamycin         0.03  5/5   0.06  4/5       0.03  5/5       0.06  4/5
+streptomycin     -0.02  1/5   0.02  4/5      -0.02  1/5       0.02  2/5
+tetracycline      0.02  2/5  -0.01  3/5       0.02  2/5       0.01  2/5
+
+family split, model minus taxonomy per fold (mean difference, folds won):
+                logreg      forest      logreg+tax      forest+tax     
+                  diff  won   diff  won       diff  won       diff  won
+drug                                                                   
+0129 (2,4-diami  -0.03  2/5  -0.02  3/5      -0.04  1/5      -0.01  3/5
+ampicillin        0.06  4/5   0.04  4/5       0.06  4/5       0.06  4/5
+chloramphenicol   0.26  5/5   0.04  3/5       0.26  5/5       0.06  4/5
+erythromycin     -0.02  2/5  -0.13  0/5      -0.02  2/5      -0.12  0/5
+gentamicin       -0.03  1/5   0.03  2/5      -0.02  1/5       0.04  4/5
+kanamycin        -0.05  2/5   0.11  3/5      -0.04  2/5       0.11  4/5
+streptomycin      0.05  3/5   0.05  3/5       0.05  3/5       0.06  3/5
+tetracycline     -0.01  2/5   0.02  3/5      -0.01  2/5       0.01  3/5
+
+wrote results/baseline_esm_k20000_amr.csv and ..._folds.csv

@@ -2,9 +2,13 @@
 
     python src/09_baseline_pfam.py
     python src/09_baseline_pfam.py --exclude-score-zero   # sensitivity check
+    python src/09_baseline_pfam.py --features esm_k20000  # ESM clusters (14)
 
 Inputs: data/pfam_matrix.npz (07), results/splits_amr.csv (08),
-data/dataset_antibiotic.parquet (04).
+data/dataset_antibiotic.parquet (04). With --features NAME the feature
+table is data/NAME_matrix.npz instead (same layout; e.g. ESM-2 protein
+clusters from 14), run through exactly the same filter, models and folds,
+and outputs are named with NAME instead of "pfam".
 
 Features: presence (copy number > 0) of Pfam families found in at least
 MIN_FAMILY_FRAC of the AMR genomes and not in all of them. The filter uses
@@ -87,10 +91,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--exclude-score-zero", action="store_true",
                     help="drop strains whose chosen genome has BacDive score 0")
+    ap.add_argument("--features", default="pfam",
+                    help="feature table data/<name>_matrix.npz (default pfam)")
     args = ap.parse_args()
     tag = "_noscore0" if args.exclude_score_zero else ""
+    tag = f"{args.features}_amr{tag}"
 
-    m = np.load("data/pfam_matrix.npz")
+    m = np.load(f"data/{args.features}_matrix.npz")
     present = m["X"] > 0
     freq = present.mean(axis=0)
     keep = (freq >= MIN_FAMILY_FRAC) & (freq < 1)
@@ -154,12 +161,12 @@ def main():
               flush=True)
 
     res = pd.DataFrame(results)
-    res.to_csv(f"results/baseline_pfam_amr{tag}.csv", index=False,
+    res.to_csv(f"results/baseline_{tag}.csv", index=False,
                float_format="%.3f", lineterminator="\n")
     folds = pd.DataFrame(fold_rows)
-    folds.to_csv(f"results/baseline_pfam_amr{tag}_folds.csv", index=False,
+    folds.to_csv(f"results/baseline_{tag}_folds.csv", index=False,
                  float_format="%.3f", lineterminator="\n")
-    pd.concat(oof_rows).to_parquet(f"data/oof_pfam_amr{tag}.parquet", index=False)
+    pd.concat(oof_rows).to_parquet(f"data/oof_{tag}.parquet", index=False)
 
     short = res.assign(drug=res.drug.str.slice(0, 15))
     for split in ["random", "genus", "family"]:
@@ -181,7 +188,7 @@ def main():
         print(f"\n{split} split, model minus taxonomy per fold "
               f"(mean difference, folds won):\n"
               + pd.DataFrame(out).rename(index=lambda i: i[:15]).to_string())
-    print(f"\nwrote results/baseline_pfam_amr{tag}.csv and ..._folds.csv")
+    print(f"\nwrote results/baseline_{tag}.csv and ..._folds.csv")
 
 
 if __name__ == "__main__":
