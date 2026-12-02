@@ -770,6 +770,88 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
      filters, so a very poor assembly of one of these strains would be
      invisible here.
 
+14. **Does the number of ESM-2 clusters matter? (2026-12-02)** Step 10
+   left a guess on the table: ESM-2 fades faster than Pfam at distance
+   because k-means clusters at k=20,000 are fine enough to be
+   lineage-specific, so *fewer, coarser* clusters should hold up better.
+   CJ asked for the test. Same network, same GTDB splits, k = 5,000 /
+   20,000 / 50,000 (mean MCC over the 8 drugs):
+
+   | | t > 0.05 | t > 0.15 | t > 0.25 | t > 0.40 | lost |
+   |---|---|---|---|---|---|
+   | ESM-2 k=5,000 | 0.407 | 0.363 | 0.305 | 0.260 | 0.146 |
+   | ESM-2 k=20,000 | 0.401 | 0.363 | 0.294 | 0.237 | 0.165 |
+   | ESM-2 k=50,000 | 0.388 | 0.338 | 0.297 | 0.250 | 0.137 |
+   | Pfam network | 0.397 | 0.360 | 0.346 | 0.299 | 0.098 |
+
+   **The guess is not supported.** k=5,000 does edge k=20,000 at the
+   furthest split (0.260 vs 0.237), which is the predicted direction, but
+   k=50,000 beats k=20,000 too, which the hypothesis cannot explain, and
+   every gap is ~0.02 against bootstrap intervals of ~±0.10 at t > 0.40
+   (step 10). So: **k does not matter in the range we can test.** What is
+   consistent is the fade itself - every ESM-2 clustering loses 0.14-0.17
+   from the closest split to the furthest, against 0.10 for Pfam. ESM-2
+   cluster occupancy is more lineage-bound than Pfam domain content at
+   any granularity we tried, and changing k does not fix it.
+   - Caveat: one run per k (5 seeds averaged per fold inside 16, but no
+     bootstrap here), so only the ~0.1 fade differences are meaningful,
+     not the ~0.02 ones between k values.
+
+15. **Point mutations (2026-12-02): the mechanism we were blind to.**
+   Everything so far reads gene *presence*. A large part of intrinsic
+   resistance is one amino acid changed in a gene every organism has, so
+   Pfam counts and ESM-2 clusters cannot see it by construction. This was
+   the one feature class step 12 said was worth trying.
+   - `29_point_mutations.py` takes the best-scoring protein per genome in
+     a target Pfam family, aligns all 2,488 of them plus the E. coli K-12
+     reference to that family's HMM with `hmmalign`, and reads the residue
+     in the column holding the reference position. HMM match states give a
+     coordinate system that is comparable across every genus.
+   - **Positions must be verified, not assumed.** Literature numbering is
+     sometimes on the mature chain and sometimes from Met1, so the script
+     picks one offset per protein by checking which reproduces the
+     expected wild-type residue, and skips any position it cannot confirm.
+     That caught real errors in the positions I had written down: all
+     three folA positions and two of three rplV positions were simply
+     wrong and were dropped. Confirmed: rpsL K43/K88, rpsJ V57, rplD
+     K63/G66, rplV A88. (rpsL K43/K88 sit next to other lysines, so the
+     +/-1 mature-chain ambiguity cannot be resolved by residue identity
+     alone - worth a check against a known resistant isolate.)
+   - **The classic substitution is there, and it is lineage.** For
+     streptomycin, 16% of resistant strains carry R at rpsL 88 against 3%
+     of susceptible - that is the textbook K88R. But shuffling labels
+     among the strains of each genus reproduces the excess exactly
+     (22.6% real vs 22.6% shuffled, p = 1.00). Within a genus, resistant
+     and susceptible strains do not differ at that residue. The same holds
+     for every other confirmed position; rpsJ V57 even runs backwards
+     (27% variant in resistant vs 40% in susceptible).
+   - **As features they do not help** (`30_mutation_eval.py` writes
+     data/pfammut_matrix.npz, the Pfam matrix with 22 one-hot mutation
+     columns; same network, same GTDB splits):
+
+     | | t > 0.05 | t > 0.15 | t > 0.25 | t > 0.40 |
+     |---|---|---|---|---|
+     | Pfam | 0.397 | 0.360 | 0.346 | 0.299 |
+     | Pfam + mutations | 0.402 | 0.359 | 0.317 | 0.293 |
+
+     Nothing outside noise, on the three drugs the positions act on as
+     well as overall.
+   - **Why this matters more than another null result.** It closes the
+     last "we just aren't looking at the right thing" explanation. The
+     models are not missing resistance because they cannot see point
+     mutations; the mutations are here, they are visible, and they carry
+     no information about resistance beyond the genus the strain belongs
+     to. That is the same answer as steps 9, 11, 12 and 14 from a fifth
+     direction.
+   - Caveats: six positions in five proteins is a small set, chosen for
+     drugs we score - fluoroquinolone QRDR and rifampicin rpoB, where
+     point mutations dominate, are not among our 8 drugs; rRNA targets
+     (16S/23S, which matter for aminoglycosides and macrolides) are not
+     reachable from Prodigal protein calls at all and would need rRNA
+     prediction from the genome DNA; and 22 one-hot columns beside 28,027
+     Pfam columns is a weak way to give a network a feature, so the null
+     is about the information, not the architecture.
+
 ## Environment
 
 - miniforge + mamba, env `g2p`, Python 3.11; recreate with

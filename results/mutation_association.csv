@@ -1,0 +1,7 @@
+feature,drug,n_resistant,n_susceptible,alt_in_resistant,alt_in_susceptible,alt_in_resistant_shuffled,p_within_genus
+rpsL_K43,streptomycin,216,287,0.0185,0.0070,0.0150,0.2300
+rpsL_K88,streptomycin,217,287,0.2258,0.0383,0.2258,1.0000
+rpsJ_V57,tetracycline,186,404,0.2688,0.3960,0.2530,0.0200
+rplD_K63,erythromycin,124,376,0.0000,0.0000,0.0000,1.0000
+rplD_G66,erythromycin,137,381,0.0000,0.0026,0.0000,1.0000
+rplV_A88,erythromycin,138,381,0.3333,0.2782,0.3350,1.0000

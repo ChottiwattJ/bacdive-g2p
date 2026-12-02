@@ -1,0 +1,7 @@
+feature,gene,pfam,wild_type,position,numbering,wt_fraction,drugs
+rpsL_K43,rpsL,PF00164,K,43,UniProt numbering (Met1 = 1),0.982,streptomycin
+rpsL_K88,rpsL,PF00164,K,88,UniProt numbering (Met1 = 1),0.935,streptomycin
+rpsJ_V57,rpsJ,PF00338,V,57,UniProt numbering (Met1 = 1),0.553,tetracycline
+rplD_K63,rplD,PF00573,K,63,UniProt numbering (Met1 = 1),0.981,erythromycin
+rplD_G66,rplD,PF00573,G,66,UniProt numbering (Met1 = 1),0.995,erythromycin
+rplV_A88,rplV,PF00237,A,88,mature chain (Met removed),0.804,erythromycin
