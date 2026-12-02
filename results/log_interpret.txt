@@ -1,0 +1,158 @@
+
+====================================================================================================
+0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)  n=1,384  resistant 63%  |  expected gene class: TRIMETHOPRIM
+====================================================================================================
+Pfam       weight   in R   in S  family                       on AMR proteins named
+PF17937     0.174    30%    26%  TetR_C_28                    
+PF00067     0.165    48%    43%  p450                         
+PF13428     0.164    43%    21%  TPR_14                       
+PF13189     0.161    42%    45%  Cytidylate_kin2              
+PF05523     0.160    15%    10%  FdtA                         
+PF03959     0.154    36%    26%  FSH1                         
+PF20473     0.154    25%    22%  MmeI_Mtase                   
+PF11700     0.153    38%    51%  ATG22                        
+  -> 0/8 of the top families sit on a known resistance protein somewhere in the data
+  families carrying a TRIMETHOPRIM gene somewhere in the data, by rank of 15,252:
+     #15,218  PF00186   w=-0.130  in R  87% vs S  93%  DHFR_1                     dfrG, dfrA12, dfrA
+
+====================================================================================================
+ampicillin  n=621  resistant 41%  |  expected gene class: BETA-LACTAM
+====================================================================================================
+Pfam       weight   in R   in S  family                       on AMR proteins named
+PF05544     0.183    48%    32%  Pro_racemase                 
+PF11158     0.140    16%     6%  DUF2938                      
+PF11066     0.125    40%    25%  DUF2867                      
+PF20155     0.119    27%     9%  TMP_3                        
+PF04909     0.116    81%    72%  Amidohydro_2                 
+PF03180     0.113    54%    34%  Lipoprotein_9                
+PF09383     0.111    52%    30%  NIL                          
+PF00360     0.107    31%    21%  PHY                          
+  -> 0/8 of the top families sit on a known resistance protein somewhere in the data
+  families carrying a BETA-LACTAM gene somewhere in the data, by rank of 15,252:
+     # 1,008  PF23023   w=+0.032  in R  92% vs S  90%  Anti-Pycsar_Apyc1          varG, bla
+     # 1,462  PF01047   w=+0.026  in R 100% vs S  98%  MarR                       blaI
+     # 1,484  PF00768   w=+0.025  in R  67% vs S  71%  Peptidase_S11              bla
+     # 2,257  PF03965   w=+0.018  in R  56% vs S  60%  Penicillinase_R            blaI, mecI
+     # 2,597  PF13354   w=+0.016  in R  87% vs S  87%  Beta-lactamase2            bla, blaCARB, blaPEN-bcc
+
+====================================================================================================
+chloramphenicol  n=626  resistant 24%  |  expected gene class: PHENICOL
+====================================================================================================
+Pfam       weight   in R   in S  family                       on AMR proteins named
+PF23500     0.115    36%    26%  DUF7133                      
+PF19315     0.110    39%    26%  MC_hydratase                 
+PF01978     0.106    59%    41%  TrmB                         
+PF07660     0.104    42%    32%  STN                          
+PF04820     0.101    51%    39%  Trp_halogenase               
+PF04324     0.101    81%    65%  Fer2_BFD                     
+PF10412     0.099    68%    49%  TrwB_AAD_bind                
+PF12740     0.096    37%    19%  PETase                       
+  -> 0/8 of the top families sit on a known resistance protein somewhere in the data
+  families carrying a PHENICOL gene somewhere in the data, by rank of 15,252:
+     # 1,270  PF25973   w=+0.025  in R  72% vs S  67%  BSH_CzcB                   mexE, oqxA
+     # 1,364  PF25878   w=+0.024  in R  20% vs S   4%  HH_AAEA_pHBA               oqxA
+     # 1,399  PF00135   w=+0.023  in R  80% vs S  58%  COesterase                 estDL136
+     # 1,732  PF25989   w=+0.020  in R  69% vs S  68%  YknX_C                     oqxA
+     # 1,879  PF07931   w=+0.019  in R  14% vs S  10%  CPT                        cpt
+
+====================================================================================================
+erythromycin  n=523  resistant 27%  |  expected gene class: MACROLIDE
+====================================================================================================
+Pfam       weight   in R   in S  family                       on AMR proteins named
+PF13555     0.124    65%    51%  AAA_29                       
+PF02308     0.118    81%    47%  MgtC                         
+PF13646     0.112    61%    38%  HEAT_2                       
+PF07411     0.107    38%    17%  DUF1508                      
+PF03928     0.098    59%    36%  HbpS-like                    
+PF03237     0.096    42%    28%  Terminase_6N                 
+PF03841     0.095    48%    35%  SelA                         
+PF03412     0.094    53%    42%  Peptidase_C39                
+  -> 0/8 of the top families sit on a known resistance protein somewhere in the data
+  families carrying a MACROLIDE gene somewhere in the data, by rank of 15,252:
+     #   117  PF00756   w=+0.060  in R  91% vs S  82%  Esterase                   mle
+     #   251  PF00201   w=+0.050  in R  35% vs S  18%  UDPGT                      mgt
+     #   311  PF08386   w=+0.047  in R  55% vs S  41%  Abhydrolase_4              mle, estX, mleBCA
+     # 1,765  PF01636   w=+0.020  in R  97% vs S  82%  APH                        mph(C), mph(A), aph(2'')-Ia
+     # 2,643  PF06722   w=+0.014  in R  32% vs S  18%  EryCIII-like_C             mgt
+
+====================================================================================================
+gentamicin  n=540  resistant 37%  |  expected gene class: AMINOGLYCOSIDE
+====================================================================================================
+Pfam       weight   in R   in S  family                       on AMR proteins named
+PF04244     0.151    52%    30%  DPRP                         
+PF05621     0.134    39%    50%  TniB                         
+PF06342     0.133    23%    14%  DUF1057                      
+PF18899     0.115    43%    21%  DUF5655                      
+PF13517     0.110    66%    39%  FG-GAP_3                     
+PF04087     0.107    53%    22%  DUF389                       
+PF01326     0.106    68%    70%  PPDK_N                       
+PF09844     0.106    40%    14%  DUF2071                      
+  -> 0/8 of the top families sit on a known resistance protein somewhere in the data
+  families carrying a AMINOGLYCOSIDE gene somewhere in the data, by rank of 15,252:
+     #   422  PF01636   w=+0.040  in R  90% vs S  95%  APH                        mph(C), mph(A), aph(2'')-Ia
+     #   875  PF02522   w=+0.030  in R   8% vs S  11%  Antibiotic_NAT             aac(3)-IV, aac(3), aac(3)-II
+     # 1,644  PF03881   w=+0.021  in R  41% vs S  32%  Fructosamin_kin            aph(3')
+     # 1,924  PF04655   w=+0.018  in R   8% vs S  16%  APH_6_hur                  aph(6)-I, aph(6), aph(3')-II
+     # 2,174  PF13671   w=+0.017  in R  90% vs S  89%  AAA_33                     cpt, gar
+
+====================================================================================================
+kanamycin  n=562  resistant 45%  |  expected gene class: AMINOGLYCOSIDE
+====================================================================================================
+Pfam       weight   in R   in S  family                       on AMR proteins named
+PF06342     0.143    22%    14%  DUF1057                      
+PF05552     0.127    63%    38%  MS_channel_1st_1             
+PF03364     0.120    68%    75%  Polyketide_cyc               
+PF06609     0.120    61%    71%  TRI12                        
+PF04087     0.118    48%    21%  DUF389                       
+PF22022     0.116    36%    51%  Phage_int_M                  
+PF12872     0.114    41%    33%  OST-HTH                      
+PF13529     0.113    32%    25%  Peptidase_C39_2              
+  -> 0/8 of the top families sit on a known resistance protein somewhere in the data
+  families carrying a AMINOGLYCOSIDE gene somewhere in the data, by rank of 15,252:
+     #   139  PF01636   w=+0.064  in R  91% vs S  94%  APH                        mph(C), mph(A), aph(2'')-Ia
+     #   304  PF13523   w=+0.052  in R  42% vs S  33%  Acetyltransf_8             aph(2'')-Ia, aac(6'), aac(6')-Ie
+     #   381  PF02522   w=+0.047  in R  12% vs S   9%  Antibiotic_NAT             aac(3)-IV, aac(3), aac(3)-II
+     #   899  PF04655   w=+0.033  in R  14% vs S  14%  APH_6_hur                  aph(6)-I, aph(6), aph(3')-II
+     #   927  PF12568   w=+0.032  in R  12% vs S   9%  PanZ                       aac(6')-I
+
+====================================================================================================
+streptomycin  n=518  resistant 43%  |  expected gene class: AMINOGLYCOSIDE
+====================================================================================================
+Pfam       weight   in R   in S  family                       on AMR proteins named
+PF08713     0.124    37%    36%  DNA_alkylation               
+PF01326     0.113    75%    69%  PPDK_N                       
+PF12969     0.113    49%    21%  DUF3857                      
+PF04087     0.110    52%    21%  DUF389                       
+PF01946     0.107    64%    67%  Thi4                         
+PF13240     0.101    29%    18%  Zn_Ribbon_1                  
+PF20501     0.097    48%    51%  MbhE                         
+PF07947     0.097    39%    27%  YhhN                         
+  -> 0/8 of the top families sit on a known resistance protein somewhere in the data
+  families carrying a AMINOGLYCOSIDE gene somewhere in the data, by rank of 15,252:
+     #    51  PF04655   w=+0.074  in R  12% vs S  13%  APH_6_hur                  aph(6)-I, aph(6), aph(3')-II
+     #    77  PF04439   w=+0.068  in R  12% vs S   6%  Adenyl_transf              lnu(H), ant(6), aadS
+     #   445  PF13523   w=+0.042  in R  38% vs S  37%  Acetyltransf_8             aph(2'')-Ia, aac(6'), aac(6')-Ie
+     #   749  PF02522   w=+0.033  in R  10% vs S   9%  Antibiotic_NAT             aac(3)-IV, aac(3), aac(3)-II
+     # 1,498  PF12568   w=+0.023  in R   8% vs S   9%  PanZ                       aac(6')-I
+
+====================================================================================================
+tetracycline  n=596  resistant 32%  |  expected gene class: TETRACYCLINE
+====================================================================================================
+Pfam       weight   in R   in S  family                       on AMR proteins named
+PF02535     0.127    61%    44%  Zip                          
+PF09994     0.118    28%    21%  T6SS_Tle1-like_cat           
+PF27456     0.115    54%    36%  NudK_N                       
+PF24517     0.112    16%     9%  CBM96                        
+PF07853     0.111    24%    17%  DUF1648                      
+PF17918     0.109    16%    14%  TetR_C_15                    
+PF14525     0.108    31%    23%  AraC_binding_2               
+PF02475     0.108    52%    38%  TRM5-TYW2_MTfase             
+  -> 0/8 of the top families sit on a known resistance protein somewhere in the data
+  families carrying a TETRACYCLINE gene somewhere in the data, by rank of 15,252:
+     #   111  PF25878   w=+0.070  in R  17% vs S   6%  HH_AAEA_pHBA               oqxA
+     #   422  PF00873   w=+0.047  in R  90% vs S  93%  ACR_tran                   oqxB
+     #   994  PF05977   w=+0.032  in R  81% vs S  86%  MFS_3                      tet(V), mef(A), mef(C)
+     # 1,150  PF25989   w=+0.029  in R  65% vs S  69%  YknX_C                     oqxA
+     # 3,675  PF03176   w=+0.011  in R  99% vs S  99%  MMPL                       oqxB
+
+wrote results/interpret_pfam_amr.csv (64 rows)

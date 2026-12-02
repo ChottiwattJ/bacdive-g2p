@@ -494,6 +494,41 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
        "none". 17 retrained reproduces the old weights exactly (new arrays
        only added). With few labels (< 100) the tested MCC itself is
        uncertain.
+9. **Interpretation (2026-11-24): what the Pfam model actually uses.**
+   `src/18_interpret.py` → `results/interpret_pfam_amr.csv`,
+   `results/log_interpret.txt`. This is the stage-9 step planned on
+   2026-11-22 (name the gene behind a prediction). **Prokka/Bakta turned
+   out not to be needed:** AMRFinderPlus (10) already stores a
+   `gene_symbol` per protein, so Pfam families are joined to gene names
+   through `protein_id` (`data/pfam_on_amr.tsv`: 163 families sit on an
+   AMR protein, across the 1,760 genomes carrying one). Family names come
+   from the Pfam HMM headers (`data/pfam_names.tsv`).
+   - Logreg (09 settings) fitted on all strains of a drug, in-sample on
+     purpose: this asks what the model weights, not how well it does.
+   - **For every one of the 8 drugs, 0 of the top 8 families sit on any
+     known resistance protein.** The top features are metabolic or
+     unknown-function families (chloramphenicol: DUF7133, MC_hydratase,
+     TrmB, Trp_halogenase; ampicillin: Pro_racemase, DUF2938, DUF2867).
+   - The mechanism families rank low and barely separate R from S:
+     Beta-lactamase2 (bla, blaTEM, blaZ) is #2,597 of 15,252 and sits in
+     87% of resistant **and** 87% of sensitive strains; CPT
+     (chloramphenicol phosphotransferase) #1,879, 14% vs 10%; DHFR_1 for
+     O/129 #15,218 with a *negative* weight (87% R vs 93% S). Erythromycin
+     is the one partial exception: Esterase #117 (91% vs 82%) and
+     UDPGT/mgt #251 (35% vs 18%).
+   - **So the chloramphenicol and ampicillin wins over taxonomy are real
+     (the fold MCCs stand) but do not come from the classic enzymes.** The
+     earlier mechanistic reading ("the genome wins where one enzyme causes
+     resistance") is not supported by our own data; the slide saying so was
+     corrected.
+   - Why: a Pfam family is broad. PF13354 "Beta-lactamase2" covers
+     housekeeping relatives as well as resistance alleles, so presence of
+     the family cannot separate them. Same ceiling as the known-gene
+     baseline (step 5), and the reason finer ESM clusters were worth
+     trying — at k = 20,000 they did not break it either.
+   - Caveat: L2 at C=0.1 spreads weight over correlated families, so a rank
+     on its own is weak evidence. The prevalence columns (in R vs in S) are
+     model-free and carry the conclusion.
 
 ## Environment
 
