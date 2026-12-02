@@ -588,6 +588,22 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
    - **Pfam logreg = taxonomy logreg at every threshold** (0.37/0.31/0.26/
      0.22 both): the linear Pfam model learns nothing beyond taxonomy even
      at distance. The gain is the multi-task network's.
+   - **ESM-2 and Pfam + ESM-2 (2026-12-02).** Same network on ESM-2
+     k=20,000 clusters (`16 --features esm_k20000 --splits-file ...`), and
+     the average of the two networks' probabilities (what `predict.py --esm`
+     does):
+
+     | | t > 0.05 | t > 0.15 | t > 0.25 | t > 0.40 |
+     |---|---|---|---|---|
+     | ESM-2 network | 0.40 | 0.36 | 0.29 | 0.24 |
+     | Pfam + ESM-2 | 0.41 | 0.37 | 0.32 | 0.28 |
+     | Pfam + ESM-2 − best taxonomy | +0.03 [+0.00, +0.05] | +0.05 [+0.01, +0.09] | +0.03 [−0.03, +0.08] | +0.03 [−0.01, +0.07] |
+
+     ESM-2 matches Pfam up to family-level distance, then falls back to the
+     taxonomy line (−0.02 at t > 0.40). Averaging helps by 0.01 when test
+     genomes are close and costs 0.02–0.03 when they are far, so for distant
+     genomes **Pfam alone is the better choice**; `--esm` in the predictor
+     is not worth it there.
    - Caveats: the network was chosen earlier as the final model on these
      same strains (mild selection effect); the bootstrap resamples clusters
      within fixed folds, so it misses fold-assignment and training noise;

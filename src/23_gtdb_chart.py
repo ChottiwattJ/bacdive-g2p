@@ -6,7 +6,8 @@ Standalone HTML with an inline SVG (no plotting library needed): one line
 per model, 95% cluster-bootstrap bands for the network and the best
 taxonomy reference, direct labels, hover tooltips on every point, light
 and dark themes, and the numbers in a table underneath. Palette: the
-validated default categorical slots 1-4 (blue, orange, aqua, yellow).
+validated default categorical slots 1-5 (blue, orange, aqua, yellow,
+magenta).
 """
 
 from __future__ import annotations
@@ -20,6 +21,12 @@ SERIES = [  # model, label, light, dark, band?
     ("best_tax", "Best taxonomy reference", "#f47230", "#e76624", True),
     ("tree_knn", "Nearest relatives on GTDB tree", "#00b894", "#00a888", False),
     ("pfam_logreg", "Pfam logistic regression", "#f2a600", "#d28e05", False),
+    ("pfam_esm", "Pfam + ESM-2 networks", "#ee7fac", "#e24d8b", False),
+]
+TABLE_ONLY = [  # rows in the table, no line (keeps the chart readable)
+    ("esm_network", "ESM-2 network alone"),
+    ("network_minus_best_tax", "Pfam network − best taxonomy"),
+    ("pfam_esm_minus_best_tax", "Pfam + ESM-2 − best taxonomy"),
 ]
 XLAB = {"d005": ["t > 0.05", "≈ genus"], "d015": ["t > 0.15", "≈ family"],
         "d025": ["t > 0.25", ""], "d040": ["t > 0.40", "≈ beyond order"]}
@@ -76,10 +83,10 @@ def main():
     legend = "".join(f'<span class="key"><i class="sw s{i}"></i>{html.escape(lab)}</span>'
                      for i, (_, lab, _, _, _) in enumerate(SERIES))
     rows = []
-    for m, label, *_ in SERIES + [("network_minus_best_tax", "Network − best taxonomy", "", "", False)]:
+    for m, label in [(m, lab) for m, lab, *_ in SERIES] + TABLE_ONLY:
         cells = "".join(
             f"<td>{val(m, sp):+.2f} [{val(m, sp, 'lo'):+.2f}, {val(m, sp, 'hi'):+.2f}]</td>"
-            if m == "network_minus_best_tax" else
+            if m.endswith("_minus_best_tax") else
             f"<td>{val(m, sp):.2f} [{val(m, sp, 'lo'):.2f}, {val(m, sp, 'hi'):.2f}]</td>"
             for sp in splits)
         rows.append(f"<tr><th scope='row'>{html.escape(label)}</th>{cells}</tr>")
@@ -121,7 +128,7 @@ th, td {{ text-align:left; padding:6px 8px; border-bottom:1px solid var(--grid);
 <h1>Genome model vs relatedness, as test genomes get further from training</h1>
 <p>Every test genome is more than t from every training genome on the GTDB tree. Shaded: 95% cluster-bootstrap interval. Hover a point for its value.</p>
 <div class="legend">{legend}</div>
-<svg viewBox="0 0 {W} {H}" role="img" aria-label="Line chart of mean MCC at four distance thresholds for four models; values in the table below">
+<svg viewBox="0 0 {W} {H}" role="img" aria-label="Line chart of mean MCC at four distance thresholds for five models; values in the table below">
 {''.join(parts)}
 </svg>
 <div class="scroll"><table><caption style="text-align:left;color:var(--ink2);padding-bottom:4px">Mean MCC over the 8 drugs [95% interval]</caption>

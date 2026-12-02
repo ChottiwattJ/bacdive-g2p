@@ -17,6 +17,9 @@ Models, all on the same strains and folds (settings as in 09/12/16):
 - pfam_logreg  logistic regression on Pfam presence (09)
 - network      Pfam multi-task network, 63 drugs (16 --all-drugs 30 on these
                splits), P > 0.5
+- esm_network  the same network on ESM-2 k=20,000 cluster presence
+- pfam_esm     average of the two networks' probabilities, P > 0.5 (what
+               predict.py --esm does)
 
 Scores: per drug, MCC of the out-of-fold predictions (all 5 folds
 together), then the plain mean over the 8 drugs. "best_tax" takes, per
@@ -49,7 +52,7 @@ base = importlib.import_module("09_baseline_pfam")
 SPLITS = ["d005", "d015", "d025", "d040"]
 T = {"d005": 0.05, "d015": 0.15, "d025": 0.25, "d040": 0.40}
 TAX = ["taxonomy", "tax_logreg", "tax_forest"]
-MODELS = [*TAX, "tree_knn", "pfam_logreg", "network"]
+MODELS = [*TAX, "tree_knn", "pfam_logreg", "network", "esm_network", "pfam_esm"]
 K, B = 10, 1000
 
 
@@ -79,8 +82,13 @@ def main():
     data = labels[["bacdive_id", "accession", "analyte_norm", "label"]].merge(
         splits.drop(columns=["accession"]), on="bacdive_id")
     data = data[data.accession.isin(row_of)]
-    net = pd.read_parquet("data/oof_mtl_all_pfam_amr_all30_gtdb.parquet")
+    key = ["bacdive_id", "drug", "split"]
+    net = pd.read_parquet("data/oof_mtl_all_pfam_amr_all30_gtdb.parquet")[[*key, "prob"]].merge(
+        pd.read_parquet("data/oof_mtl_all_esm_k20000_amr_all30_gtdb.parquet")[[*key, "prob"]],
+        on=key, suffixes=("", "_esm"), validate="one_to_one")
     net["network"] = (net.prob > 0.5).astype(int)
+    net["esm_network"] = (net.prob_esm > 0.5).astype(int)
+    net["pfam_esm"] = ((net.prob + net.prob_esm) / 2 > 0.5).astype(int)
     net["split"] = net.split.str.replace("fold_", "", regex=False)
 
     rows = []
@@ -115,10 +123,10 @@ def main():
                     "nearest": near, **pred}))
         print(f"  {drug[:30]:30s} done", flush=True)
     d = pd.concat(rows, ignore_index=True).merge(
-        net[["bacdive_id", "drug", "split", "network"]], on=["bacdive_id", "drug", "split"])
+        net[[*key, "network", "esm_network", "pfam_esm"]], on=key)
     d.to_parquet("data/oof_gtdb_eval.parquet", index=False)
     drugs = sorted(d.drug.unique())
-    print(f"{len(d):,} out-of-fold predictions, all six models", flush=True)
+    print(f"{len(d):,} out-of-fold predictions, all {len(MODELS)} models", flush=True)
 
     # per drug and threshold
     per = []
@@ -161,28 +169,31 @@ def main():
                             "lo": np.quantile(v, .025), "hi": np.quantile(v, .975)})
         summary.append({"split": s, "t": T[s], "model": "best_tax", "mcc": best_full,
                         "lo": np.quantile(best_b, .025), "hi": np.quantile(best_b, .975)})
-        diff = M[:, :, cols.index("network")].mean(1) - best_b
-        summary.append({"split": s, "t": T[s], "model": "network_minus_best_tax",
-                        "mcc": full[:, cols.index("network")].mean() - best_full,
-                        "lo": np.quantile(diff, .025), "hi": np.quantile(diff, .975)})
+        for mdl in ["network", "esm_network", "pfam_esm"]:
+            diff = M[:, :, cols.index(mdl)].mean(1) - best_b
+            summary.append({"split": s, "t": T[s], "model": f"{mdl}_minus_best_tax",
+                            "mcc": full[:, cols.index(mdl)].mean() - best_full,
+                            "lo": np.quantile(diff, .025), "hi": np.quantile(diff, .975)})
     summ = pd.DataFrame(summary)
-    summ.to_csv("results/gtdb_eval.csv", index=False, float_format="%.3f",
+    summ.to_csv("results/gtdb_eval.csv", index=False, float_format="%.4f",
                 lineterminator="\n")
 
     show = summ.assign(cell=summ.apply(
         lambda r: f"{r.mcc:+.2f} [{r.lo:+.2f},{r.hi:+.2f}]"
-        if r.model == "network_minus_best_tax" else f"{r.mcc:.2f} [{r.lo:.2f},{r.hi:.2f}]",
+        if r.model.endswith("_minus_best_tax") else f"{r.mcc:.2f} [{r.lo:.2f},{r.hi:.2f}]",
         axis=1))
-    order = [*MODELS, "best_tax", "network_minus_best_tax"]
+    order = [*MODELS, "best_tax", "network_minus_best_tax", "esm_network_minus_best_tax",
+             "pfam_esm_minus_best_tax"]
     tab = show.pivot(index="model", columns="split", values="cell").reindex(order)[SPLITS]
     tab.columns = [f"t>{T[s]:.2f}" for s in SPLITS]
     print("\nmean MCC over the 8 drugs [95% cluster-bootstrap interval]; every test "
           "genome is more than t from all training genomes on the GTDB tree:\n")
     print(tab.to_string())
 
-    print("\nper drug: network vs best taxonomy reference")
-    pd_ = piv[["best_tax", "network"]].round(2)
+    print("\nper drug: networks vs best taxonomy reference (diff = Pfam network, diff_pe = Pfam + ESM-2)")
+    pd_ = piv[["best_tax", "network", "pfam_esm"]].round(2)
     pd_["diff"] = (piv.network - piv.best_tax).round(2)
+    pd_["diff_pe"] = (piv.pfam_esm - piv.best_tax).round(2)
     w = pd_.unstack("split").swaplevel(axis=1)[SPLITS]
     w.index = [i[:15] for i in w.index]
     print(w.to_string())
