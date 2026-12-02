@@ -125,6 +125,12 @@ def pairwise(parent, blen, label, wanted: list[str]) -> np.ndarray:
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--matrix", default="data/pfam_matrix.npz",
+                    help="row order and accessions come from here")
+    ap.add_argument("--out", default="data/gtdb_distance.npz")
+    args = ap.parse_args()
     tax = pd.concat([pd.read_csv(GT / f, sep="\t", header=None, names=["gtdb", "taxonomy"],
                                  dtype=str).assign(domain=dom)
                      for f, dom in [("bac120_taxonomy.tsv.gz", "bac"),
@@ -149,7 +155,7 @@ def main():
                 if num in by_number.index:
                     rep_of[by_number.loc[num, "species"]] = (dom, lab)
 
-    m = np.load("data/pfam_matrix.npz")
+    m = np.load(args.matrix, allow_pickle=True)
     acc = m["accession"]
     rows = []
     for a in acc:
@@ -182,11 +188,11 @@ def main():
     D[np.ix_(arc, bac)] = np.inf
     np.fill_diagonal(D, 0)
 
-    np.savez_compressed("data/gtdb_distance.npz", D=D, accession=acc,
+    np.savez_compressed(args.out, D=D, accession=acc,
                         gtdb_taxonomy=g.taxonomy.to_numpy(str),
                         gtdb_species=g.species.to_numpy(str),
                         gtdb_leaf=g.leaf.to_numpy(str))
-    print("wrote data/gtdb_distance.npz", flush=True)
+    print(f"wrote {args.out}", flush=True)
 
     # how do distances line up with GTDB ranks? (bacteria, mapped pairs)
     ranks = ["phylum", "class", "order", "family", "genus", "species"]

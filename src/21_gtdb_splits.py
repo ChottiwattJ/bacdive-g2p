@@ -51,7 +51,15 @@ def deal(cluster: np.ndarray) -> np.ndarray:
 
 
 def main():
-    z = np.load("data/gtdb_distance.npz")
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--distance", default="data/gtdb_distance.npz")
+    ap.add_argument("--taxonomy", default="results/splits_amr.csv",
+                    help="table with bacdive_id, accession and the ranks")
+    ap.add_argument("--labels", default="data/dataset_antibiotic.parquet")
+    ap.add_argument("--out", default="results/splits_gtdb.csv")
+    args = ap.parse_args()
+    z = np.load(args.distance, allow_pickle=True)
     placed = z["gtdb_leaf"] != ""
     acc = z["accession"][placed]
     D = z["D"][np.ix_(placed, placed)].astype(np.float64)
@@ -74,13 +82,13 @@ def main():
         out[f"cluster_{name}"] = cl
         out[f"fold_{name}"] = fold
 
-    splits = pd.read_csv("results/splits_amr.csv")
+    splits = pd.read_csv(args.taxonomy)
     ranks = ["phylum", "class", "order", "family", "genus"]
     res = splits[["bacdive_id", "accession", *ranks]].merge(out, on="accession")
-    res.to_csv("results/splits_gtdb.csv", index=False, lineterminator="\n")
-    print(f"\nwrote results/splits_gtdb.csv ({len(res):,} strains)")
+    res.to_csv(args.out, index=False, lineterminator="\n")
+    print(f"\nwrote {args.out} ({len(res):,} strains)")
 
-    labels = pd.read_parquet("data/dataset_antibiotic.parquet")
+    labels = pd.read_parquet(args.labels)
     d = labels.merge(res[["bacdive_id", *[f"fold_{n}" for n in THRESHOLDS]]],
                      on="bacdive_id")
     print("\nfolds with no resistant or no sensitive strain for a drug "

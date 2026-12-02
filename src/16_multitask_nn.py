@@ -146,6 +146,9 @@ def main():
     ap.add_argument("--features", default="esm_k20000")
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--splits", nargs="+", default=SPLITS)
+    ap.add_argument("--labels", default="data/dataset_antibiotic.parquet",
+                    help="label table; _pooled.parquet beside it is used "
+                         "for --all-drugs")
     ap.add_argument("--splits-file", default="results/splits_amr.csv",
                     help="fold table; e.g. results/splits_gtdb.csv (21) with "
                          "--splits fold_d005 ...; the inner hold-out then groups by "
@@ -182,13 +185,16 @@ def main():
                 for s in args.splits}
     cols = list(dict.fromkeys(["genus", "family", *args.splits,
                                *[g for g in group_of.values() if g != "bacdive_id"]]))
-    labels = pd.read_parquet("data/dataset_antibiotic.parquet")
+    labels = pd.read_parquet(args.labels)
     data = labels.drop(columns=["genus", "family"]).merge(
         splits[["bacdive_id", *cols]], on="bacdive_id")
     data = data[data.accession.isin(row_of)]
     targets = sorted(data.analyte_norm.unique())          # the 8 scored drugs
     if args.all_drugs:
-        pooled = pd.read_parquet("data/dataset_antibiotic_pooled.parquet")
+        pooled = pd.read_parquet(
+            "data/dataset_antibiotic_pooled.parquet"
+            if args.labels == "data/dataset_antibiotic.parquet"
+            else args.labels.replace(".parquet", "_pooled.parquet"))
         pooled = pooled[pooled.accession.isin(row_of)]
         # the 8 drugs must carry the same labels in both tables
         chk = data.merge(pooled, on=["bacdive_id", "analyte_norm"], suffixes=("", "_p"))
