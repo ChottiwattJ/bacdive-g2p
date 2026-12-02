@@ -529,6 +529,71 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
    - Caveat: L2 at C=0.1 spreads weight over correlated families, so a rank
      on its own is weak evidence. The prevalence columns (in R vs in S) are
      model-free and carry the conclusion.
+10. **Distance-based splits (2026-12-01), the PI's suggestion.** He argued
+   the family split is still too close: both the genome model and the
+   taxonomy baseline may exploit relatedness, and a test set far from all
+   training genomes (but coherent in itself) might show the genome model
+   ahead.
+   - Quick check first (`src/19_distance_check.py`, no retraining): each
+     existing out-of-fold prediction tagged with the Pfam-content
+     similarity of its nearest training genome. The splits overlap heavily
+     in distance (family split median nearest similarity 0.64, 10% of its
+     test strains ≥ 0.71; genus 0.69; random 0.75), so per-split averages
+     mix near and far strains. The network's lead over the best taxonomy
+     reference grew with distance (−0.03 to +0.11 MCC by bin). Not driven
+     by assembly quality (r = 0.0 with genome score); mildly by genome size
+     (r = 0.36).
+   - Full version. **Distance** (`src/20_gtdb_distance.py`): GTDB release
+     232 (Apr 2026) bac120/ar53 trees + taxonomy (12 MB, MD5s checked, in
+     `data/gtdb/`). Our genomes matched by assembly number (GCA/GCF and
+     version ignored) → GTDB species → its representative leaf; patristic
+     distance between leaves (same species = 0; bacteria vs archaea = ∞).
+     2,410 of 2,488 placed (78 left out). Distances follow the ranks:
+     median same genus 0.06, family 0.16, order 0.33, class 0.64,
+     phylum 1.09, different phylum 1.52.
+   - **Splits** (`src/21_gtdb_splits.py` → `results/splits_gtdb.csv`):
+     single-linkage clusters at threshold t, whole clusters dealt into 5
+     folds, so every test genome is more than t from every training genome
+     (asserted per fold). t = 0.05 / 0.15 / 0.25 / 0.40, fixed from cluster
+     sizes alone: above 0.40 the largest cluster exceeds a third of the
+     genomes, and at 1.0 98% chain into one, so a guaranteed phylum-level
+     separation is impossible in this data. No drug-fold lacks either class.
+   - Network on these folds: `16 --splits-file results/splits_gtdb.csv`
+     (inner hold-out groups by the matching cluster). The default path was
+     re-run first and reproduced the committed scores exactly.
+   - **Evaluation** (`src/22_gtdb_eval.py`, chart `src/23_gtdb_chart.py` →
+     `results/gtdb_eval_chart.html`). Mean MCC over 8 drugs, 95% cluster
+     bootstrap (1,000 resamples):
+
+     | | t > 0.05 | t > 0.15 | t > 0.25 | t > 0.40 |
+     |---|---|---|---|---|
+     | Pfam network | 0.40 | 0.36 | 0.35 | 0.30 |
+     | best taxonomy (of 3, picked after scoring) | 0.38 | 0.32 | 0.29 | 0.26 |
+     | GTDB-tree nearest-relatives (k=10) | 0.31 | 0.21 | 0.22 | 0.16 |
+     | Pfam logreg | 0.37 | 0.31 | 0.26 | 0.22 |
+     | **network − best taxonomy** | +0.02 [−0.01, +0.05] | **+0.04 [+0.00, +0.08]** | **+0.05 [+0.01, +0.09]** | +0.04 [−0.00, +0.09] |
+
+   - **The PI was partly right.** With guaranteed distance, the network
+     beats the strict taxonomy bar by +0.04–0.05 from family-level distance
+     outward, intervals at or above zero — which the BacDive family split
+     (0.317 vs 0.324) did not show. Same drugs as before plus erythromycin:
+     chloramphenicol +0.12 to +0.29, ampicillin +0.05 to +0.13,
+     erythromycin +0.04 to +0.15; streptomycin loses (−0.02 to −0.12).
+     Erythromycin is also the one drug whose top features included
+     resistance families (step 9).
+   - **But taxonomy does not collapse** (still 0.26 at t > 0.40), the gap
+     does not keep widening past ~0.25, and by distance to the nearest
+     training genome the advantage vanishes beyond ~0.6 (≈ class level):
+     there every model scores ~0.16–0.24.
+   - **Pfam logreg = taxonomy logreg at every threshold** (0.37/0.31/0.26/
+     0.22 both): the linear Pfam model learns nothing beyond taxonomy even
+     at distance. The gain is the multi-task network's.
+   - Caveats: the network was chosen earlier as the final model on these
+     same strains (mild selection effect); the bootstrap resamples clusters
+     within fixed folds, so it misses fold-assignment and training noise;
+     with 80 clusters at t > 0.40 the intervals are wide; 78 unplaced
+     genomes are excluded, so numbers are not directly comparable with the
+     rank-based splits.
 
 ## Environment
 

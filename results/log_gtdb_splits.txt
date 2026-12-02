@@ -1,0 +1,15 @@
+2,410 genomes placed in GTDB (78 left out)
+
+split      t  clusters  largest  fold sizes      min test-train distance
+d005    0.05     1,054       8%  [482 482 482 482 482]  0.050
+d015    0.15       380      12%  [482 482 482 482 482]  0.150
+d025    0.25       197      15%  [482 482 482 482 482]  0.256
+d040    0.40        80      22%  [524 472 472 471 471]  0.402
+
+wrote results/splits_gtdb.csv (2,410 strains)
+
+folds with no resistant or no sensitive strain for a drug (MCC is undefined there):
+  d005: 0 of 40 drug-folds
+  d015: 0 of 40 drug-folds
+  d025: 0 of 40 drug-folds
+  d040: 0 of 40 drug-folds

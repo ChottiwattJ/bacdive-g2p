@@ -1,0 +1,24 @@
+pfam: 15,252 features | 2,383 strains | 63 drugs | 12,430 labels | device cuda
+  fold_d005 fold 0 done (4 s) | best epoch of the last networks: [5, 7, 6, 11, 13]
+  fold_d005 fold 1 done (7 s) | best epoch of the last networks: [5, 5, 5, 7, 4]
+  fold_d005 fold 2 done (10 s) | best epoch of the last networks: [10, 5, 7, 6, 5]
+  fold_d005 fold 3 done (13 s) | best epoch of the last networks: [4, 12, 5, 5, 10]
+  fold_d005 fold 4 done (16 s) | best epoch of the last networks: [13, 10, 11, 9, 8]
+  fold_d015 fold 0 done (19 s) | best epoch of the last networks: [6, 8, 5, 10, 8]
+  fold_d015 fold 1 done (22 s) | best epoch of the last networks: [7, 4, 5, 8, 7]
+  fold_d015 fold 2 done (24 s) | best epoch of the last networks: [5, 10, 4, 2, 8]
+  fold_d015 fold 3 done (27 s) | best epoch of the last networks: [10, 11, 9, 12, 6]
+  fold_d015 fold 4 done (30 s) | best epoch of the last networks: [5, 7, 5, 6, 10]
+  fold_d025 fold 0 done (33 s) | best epoch of the last networks: [9, 8, 4, 13, 5]
+  fold_d025 fold 1 done (35 s) | best epoch of the last networks: [9, 9, 1, 3, 12]
+  fold_d025 fold 2 done (37 s) | best epoch of the last networks: [12, 3, 2, 6, 4]
+  fold_d025 fold 3 done (40 s) | best epoch of the last networks: [11, 6, 8, 6, 3]
+  fold_d025 fold 4 done (42 s) | best epoch of the last networks: [2, 5, 2, 6, 6]
+  fold_d040 fold 0 done (44 s) | best epoch of the last networks: [8, 8, 4, 4, 8]
+  fold_d040 fold 1 done (46 s) | best epoch of the last networks: [19, 5, 3, 5, 8]
+  fold_d040 fold 2 done (49 s) | best epoch of the last networks: [21, 12, 6, 3, 11]
+  fold_d040 fold 3 done (51 s) | best epoch of the last networks: [4, 2, 7, 6, 2]
+  fold_d040 fold 4 done (53 s) | best epoch of the last networks: [12, 9, 17, 7, 9]
+best epoch over all 100 networks: median 6, range 1-21
+
+wrote results/baseline_mtl_all_pfam_amr_all30_gtdb.csv, ..._folds.csv and data/oof_mtl_all_pfam_amr_all30_gtdb.parquet (53 s); comparison is in 22 for these splits

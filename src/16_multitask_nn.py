@@ -146,6 +146,10 @@ def main():
     ap.add_argument("--features", default="esm_k20000")
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--splits", nargs="+", default=SPLITS)
+    ap.add_argument("--splits-file", default="results/splits_amr.csv",
+                    help="fold table; e.g. results/splits_gtdb.csv (21) with "
+                         "--splits fold_d005 ...; the inner hold-out then groups by "
+                         "the matching cluster_<t> column")
     ap.add_argument("--lr", type=float, default=LR,
                     help="learning rate; anything but the default is a sensitivity "
                          "check and gets _lr<value> in the output names")
@@ -173,10 +177,14 @@ def main():
     X_all = present[:, keep].astype(np.float32)
     row_of = {a: i for i, a in enumerate(m["accession"])}
 
-    splits = pd.read_csv("results/splits_amr.csv")
+    splits = pd.read_csv(args.splits_file)
+    group_of = {s: GROUP_OF.get(s, f"cluster_{s.removeprefix('fold_')}")
+                for s in args.splits}
+    cols = list(dict.fromkeys(["genus", "family", *args.splits,
+                               *[g for g in group_of.values() if g != "bacdive_id"]]))
     labels = pd.read_parquet("data/dataset_antibiotic.parquet")
     data = labels.drop(columns=["genus", "family"]).merge(
-        splits[["bacdive_id", "genus", "family", *SPLITS]], on="bacdive_id")
+        splits[["bacdive_id", *cols]], on="bacdive_id")
     data = data[data.accession.isin(row_of)]
     targets = sorted(data.analyte_norm.unique())          # the 8 scored drugs
     if args.all_drugs:
@@ -188,8 +196,7 @@ def main():
         n_lab = pooled.analyte_norm.value_counts()
         extra = sorted(set(n_lab[n_lab >= args.all_drugs].index) - set(targets))
         pooled = pooled[pooled.analyte_norm.isin(extra)].drop(columns=["genus", "family"])
-        pooled = pooled.merge(splits[["bacdive_id", "genus", "family", *SPLITS]],
-                              on="bacdive_id")
+        pooled = pooled.merge(splits[["bacdive_id", *cols]], on="bacdive_id")
         data = pd.concat([data, pooled[data.columns]], ignore_index=True)
         args.tag = f"_all{args.all_drugs}{args.tag}"
     drugs = sorted(data.analyte_norm.unique())
@@ -200,7 +207,7 @@ def main():
         score = list(range(len(drugs)))
         args.tag = f"{args.tag}_scoreall"
     strains = (data.drop_duplicates("bacdive_id").set_index("bacdive_id")
-               [["accession", "genus", "family", *SPLITS]].sort_index())
+               [["accession", *cols]].sort_index())
     Y = (data.pivot(index="bacdive_id", columns="analyte_norm", values="label")
          .reindex(index=strains.index, columns=drugs).astype(float).to_numpy(np.float32))
     X = torch.from_numpy(X_all[strains.accession.map(row_of).to_numpy()]).to(DEV)
@@ -212,7 +219,7 @@ def main():
     fold_rows, results, oof = [], [], []
     t0 = time.time()
     for split in args.splits:
-        grp = strains.reset_index()[GROUP_OF[split]].astype(str).to_numpy()
+        grp = strains.reset_index()[group_of[split]].astype(str).to_numpy()
         fold = strains[split].to_numpy()
         prob = np.full(Y.shape, np.nan, np.float32)
         for k in sorted(np.unique(fold)):
@@ -258,6 +265,10 @@ def main():
     folds.to_csv(f"results/baseline_{tag}_folds.csv", index=False,
                  float_format="%.3f", lineterminator="\n")
 
+    if args.splits_file != "results/splits_amr.csv":
+        print(f"\nwrote results/baseline_{tag}.csv, ..._folds.csv and data/oof_{tag}.parquet"
+              f" ({time.time() - t0:.0f} s); comparison is in 22 for these splits")
+        return
     # fold by fold: vs logreg on the same features, vs best taxonomy reference
     key = ["split", "drug", "fold"]
     lr = pd.read_csv(f"results/baseline_{args.features}_amr_folds.csv")

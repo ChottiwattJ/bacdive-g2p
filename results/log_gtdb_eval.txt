@@ -1,0 +1,37 @@
+21,076 out-of-fold predictions, all six models
+
+mean MCC over the 8 drugs [95% cluster-bootstrap interval]; every test genome is more than t from all training genomes on the GTDB tree:
+
+                                     t>0.05               t>0.15               t>0.25               t>0.40
+model                                                                                                     
+taxonomy                   0.33 [0.28,0.39]     0.24 [0.19,0.31]     0.23 [0.17,0.29]     0.20 [0.13,0.25]
+tax_logreg                 0.37 [0.33,0.41]     0.31 [0.25,0.36]     0.26 [0.19,0.32]     0.22 [0.12,0.32]
+tax_forest                 0.33 [0.27,0.38]     0.24 [0.19,0.30]     0.21 [0.14,0.29]     0.16 [0.07,0.23]
+tree_knn                   0.31 [0.26,0.35]     0.21 [0.16,0.28]     0.22 [0.14,0.30]     0.16 [0.10,0.20]
+pfam_logreg                0.37 [0.33,0.41]     0.31 [0.25,0.35]     0.26 [0.19,0.32]     0.22 [0.14,0.30]
+network                    0.40 [0.36,0.43]     0.36 [0.30,0.41]     0.35 [0.29,0.39]     0.30 [0.19,0.40]
+best_tax                   0.38 [0.34,0.42]     0.32 [0.26,0.37]     0.29 [0.23,0.34]     0.26 [0.18,0.33]
+network_minus_best_tax  +0.02 [-0.01,+0.05]  +0.04 [+0.00,+0.08]  +0.05 [+0.01,+0.09]  +0.04 [-0.00,+0.09]
+
+per drug: network vs best taxonomy reference
+split               d005                   d015                   d025                   d040              
+model           best_tax network  diff best_tax network  diff best_tax network  diff best_tax network  diff
+0129 (2,4-diami     0.46    0.47  0.01     0.42    0.36 -0.05     0.42    0.41 -0.01     0.42    0.37 -0.05
+ampicillin          0.31    0.38  0.08     0.28    0.38  0.10     0.17    0.30  0.13     0.32    0.37  0.05
+chloramphenicol     0.37    0.49  0.12     0.16    0.44  0.29     0.24    0.42  0.18     0.08    0.38  0.29
+erythromycin        0.32    0.36  0.04     0.29    0.37  0.08     0.26    0.35  0.09     0.12    0.27  0.15
+gentamicin          0.44    0.46  0.02     0.47    0.43 -0.04     0.43    0.44  0.01     0.38    0.37 -0.01
+kanamycin           0.37    0.40  0.02     0.37    0.36 -0.01     0.31    0.38  0.06     0.31    0.30 -0.02
+streptomycin        0.45    0.39 -0.06     0.37    0.26 -0.12     0.29    0.27 -0.02     0.25    0.21 -0.04
+tetracycline        0.31    0.22 -0.09     0.19    0.28  0.09     0.23    0.21 -0.02     0.18    0.13 -0.05
+
+MCC by GTDB distance to the nearest training genome (thresholds pooled):
+     nearest    n  taxonomy  tax_logreg  tax_forest  tree_knn  pfam_logreg  network  best_tax
+ [0.0, 0.15) 3695      0.38        0.41        0.38      0.31         0.41     0.43      0.41
+[0.15, 0.25) 4186      0.24        0.31        0.23      0.20         0.32     0.37      0.31
+ [0.25, 0.4) 5425      0.24        0.29        0.25      0.25         0.26     0.35      0.29
+  [0.4, 0.6) 5347      0.24        0.27        0.20      0.21         0.28     0.34      0.27
+  [0.6, 0.9) 1751      0.24        0.11        0.18      0.10         0.21     0.22      0.24
+ [0.9, 10.0)  650      0.18        0.17        0.05      0.04         0.13     0.16      0.18
+
+wrote results/gtdb_eval.csv, gtdb_eval_drugs.csv, gtdb_eval_distance.csv
