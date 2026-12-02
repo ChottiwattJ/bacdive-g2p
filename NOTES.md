@@ -725,6 +725,51 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
      so it is an upper bound on what a lookup table of that resolution
      delivers, not an achievable out-of-fold score.
 
+13. **Hunting the missing genomes (2026-12-02).** Step 12 said the
+   binding constraint is sampling density, and the obvious lever is the
+   3,626 labelled strains BacDive links no genome to (only 9% type
+   strains, against 86% of the ones we model). `28_find_missing_genomes.py`
+   went after them. The PI suggested this on 2026-11-22.
+   - **Method that works: exact identifier matching against GTDB
+     metadata.** BacDive records name a strain's culture-collection
+     deposits (DSM 21000, ATCC 49717, CIP 103668), and GTDB's
+     `bac120_metadata.tsv.gz` carries `ncbi_strain_identifiers` for all
+     901,341 genomes it has placed. Both sides are reduced to normalised
+     deposit codes, plus (species, strain designation) pairs, and
+     intersected, requiring the genus to agree.
+   - **Two methods that do NOT work**, recorded so nobody repeats them:
+     NCBI `assembly` esearch for "<organism> AND <collection number>"
+     found 2/45 on a control of strains that certainly have genomes - the
+     assembly index does not carry collection numbers. NCBI `biosample`
+     esearch finds the strain (43/45 on the same control) but a BioSample
+     is not a genome: none of the target hits had an assembly linked.
+     **Any method here needs a positive control before its rate means
+     anything** - the first two both looked like real answers.
+   - **Recall, measured** (`28 --control`, the same matching run on the
+     2,235 modelled strains that have a deposit code and certainly do
+     have a genome): **84%**, and 1,435 of those matches landed on the
+     very accession BacDive had independently chosen.
+   - **Result: 86 of 3,626** (41 by deposit code, 45 by designation), 51
+     of them in a species we already have, adding 147 labels. Correcting
+     for 84% recall, about 100 of the 3,626 have a genome anywhere.
+     **So BacDive's "no genome" is essentially accurate: these strains
+     have never been sequenced.** CIP (Institut Pasteur) alone is 1,154
+     of the 2,363 strains with a deposit code and yielded almost nothing.
+   - **This lever is nearly empty.** It adds ~4% more strains, not the
+     2-3x that would move the species-level density the ceiling check
+     pointed at. Getting that density needs either new sequencing or a
+     different phenotype source (BV-BRC / NCBI Pathogen Detection, deep
+     in ~10 clinical species, which trades our 300+ genus breadth away).
+   - Caveats: the 11 matches where BacDive's species and NCBI's disagree
+     are deposit-code matches and look like genuine reclassifications
+     (*Agrobacterium radiobacter*/*tumefaciens*), but they are worth a
+     look before use; designation matching requires the species to agree
+     and a 4+ character alphanumeric token, which spot-checked clean
+     (*Vibrio cholerae* N16961, *E. coli* HB101) but is weaker evidence
+     than a deposit code; GTDB holds only genomes that pass its quality
+     filters, so a very poor assembly of one of these strains would be
+     invisible here.
+
 ## Environment
 
 - miniforge + mamba, env `g2p`, Python 3.11; recreate with
