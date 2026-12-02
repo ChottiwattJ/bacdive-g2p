@@ -1,0 +1,33 @@
+drug,split,model,n,n_resistant,mcc,balanced_acc
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",d005,mtl_all,1313,810,0.465,0.739
+ampicillin,d005,mtl_all,617,255,0.362,0.679
+chloramphenicol,d005,mtl_all,621,146,0.506,0.765
+erythromycin,d005,mtl_all,519,138,0.401,0.708
+gentamicin,d005,mtl_all,536,195,0.464,0.725
+kanamycin,d005,mtl_all,557,249,0.374,0.678
+streptomycin,d005,mtl_all,515,219,0.394,0.696
+tetracycline,d005,mtl_all,591,186,0.225,0.613
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",d015,mtl_all,1313,810,0.415,0.711
+ampicillin,d015,mtl_all,617,255,0.396,0.687
+chloramphenicol,d015,mtl_all,621,146,0.446,0.734
+erythromycin,d015,mtl_all,519,138,0.367,0.680
+gentamicin,d015,mtl_all,536,195,0.368,0.678
+kanamycin,d015,mtl_all,557,249,0.314,0.653
+streptomycin,d015,mtl_all,515,219,0.257,0.627
+tetracycline,d015,mtl_all,591,186,0.267,0.639
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",d025,mtl_all,1313,810,0.382,0.691
+ampicillin,d025,mtl_all,617,255,0.387,0.690
+chloramphenicol,d025,mtl_all,621,146,0.330,0.677
+erythromycin,d025,mtl_all,519,138,0.348,0.689
+gentamicin,d025,mtl_all,536,195,0.407,0.695
+kanamycin,d025,mtl_all,557,249,0.362,0.681
+streptomycin,d025,mtl_all,515,219,0.258,0.620
+tetracycline,d025,mtl_all,591,186,0.162,0.585
+"0129 (2,4-diamino-6,7-di-iso-propylpteridine phosphate)",d040,mtl_all,1313,810,0.382,0.686
+ampicillin,d040,mtl_all,617,255,0.390,0.688
+chloramphenicol,d040,mtl_all,621,146,0.286,0.658
+erythromycin,d040,mtl_all,519,138,0.333,0.677
+gentamicin,d040,mtl_all,536,195,0.359,0.683
+kanamycin,d040,mtl_all,557,249,0.290,0.646
+streptomycin,d040,mtl_all,515,219,0.276,0.635
+tetracycline,d040,mtl_all,591,186,0.268,0.634

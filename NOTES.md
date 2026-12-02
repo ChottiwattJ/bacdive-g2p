@@ -902,6 +902,79 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
       collections with many strains per species) or other phenotypes
       (the metabolite arm, parked).
 
+17. **rRNA mutations (2026-12-02): the last structural blind spot, closed.**
+    Prodigal calls only protein-coding genes, so 16S and 23S rRNA never
+    entered the feature matrix - yet the rRNA *is* the binding site for
+    five of the eight scored drugs. This is not "we tested it and found
+    nothing"; until now we could not see it at all. src/33 extracts the
+    genes, src/34 tests them.
+    - Method (the RNA counterpart of step 15). Profile HMMs built with
+      pyhmmer from the Rfam bacterial seed alignments (RF00177 SSU,
+      M=1533; RF02541 LSU, M=2925), then `nhmmer` against each genome's
+      contigs. Model positions are the coordinate system shared by all
+      2,573 genomes; the literature positions, which are stated in E. coli
+      numbering, are pinned to it through MG1655.
+    - **The control that made it trustworthy.** nhmmer's hit does not begin
+      at the gene's first base, and a wrong offset would silently shift
+      every position in every genome. Standard notation encodes the
+      wild-type (A1408G means 1408 is A), so the offset was chosen as the
+      one confirming the most wild-type bases, required to be unique:
+      16S offset 3 confirmed 10/11 against a runner-up of 6; 23S offset 1
+      confirmed 8/8 against a runner-up of 4. **18 of 19 positions kept.**
+      16S 523 was dropped - my literature base was wrong (expected T, found
+      A), as 5 of 11 were in step 15.
+    - Four universally conserved bases (G530, A1492, A1493, A2451) rode
+      along as anchors. **100% conserved: 2,188/2,188 and 1,895/1,895
+      genomes, zero failures.** The extraction and the coordinate bridge
+      hold across 300+ genera, not just in E. coli.
+    - Coverage, which caps everything: full-length 16S in 2,190 (85.1%),
+      23S in 1,898 (73.8%), both in 1,803 (70.1%). Median 1 copy, range
+      1-15, mean 2.92. rRNA operons are repeats and assemblers collapse or
+      break them, so ~30% of genomes lose at least one gene and per-copy
+      heterogeneity is mostly invisible (copies disagreed in only 9
+      genomes, which is a floor, not the truth).
+    - **The textbook alleles are really there**: A2058G (erythromycin) in
+      24 genomes, A1408G (kanamycin/gentamicin) in 10, C912T
+      (streptomycin) in 33. And the raw enrichments are large - at 16S
+      1409, 47.9% of kanamycin-resistant strains carry a non-E.coli base
+      against 16.3% of susceptible; at 2058, 10.4% against 2.6%.
+    - **And all of it is genus.** The allele is constant within a genus in
+      258-263 of 264 multi-strain genera, so permuting labels inside a
+      genus cannot change the 2x2 table at all: null == observed and
+      p == 1.00 *by arithmetic*. That is not a weak test - read beside the
+      new `mixed_genera` column (0 or 1 everywhere) it is the strongest
+      available statement that these alleles are genus-level constants and
+      carry nothing a genus label does not already carry. src/34's
+      docstring now says to read that column before the p-value.
+    - 16S 1409 and 1491 vary together in ~19% of genomes. They are a
+      base pair (C1409-G1491); a compensatory pair swap is RNA structure,
+      not resistance. It is also a good sign the extraction is faithful.
+    - As features (5 columns reaching MIN_SEEN: 912T, 1409A, 1491T, 2058G,
+      2611T), on the same network and splits:
+
+      | split | Pfam | Pfam + rRNA | diff |
+      |---|---|---|---|
+      | t > 0.05 | 0.397 | 0.399 | +0.002 |
+      | t > 0.15 | 0.360 | 0.354 | -0.007 |
+      | t > 0.25 | 0.346 | 0.330 | -0.016 |
+      | t > 0.40 | 0.299 | 0.323 | +0.024 |
+
+      Mean +0.001, sign flipping. **The internal control is the giveaway:**
+      ampicillin (+0.024) and tetracycline (+0.021) gained the most, and
+      neither drug has an rRNA target, while chloramphenicol, which does,
+      lost 0.041. Movement is noise, not mechanism.
+    - Note back on step 15: the protein mutations were NOT this degenerate
+      (4-18 of 300 genera varied), so that shuffle had real if weak power.
+      rRNA is the extreme case. Both land on the same statement - these
+      are genus-level properties - but by different routes.
+    - Why the null was expected, and still worth having: rRNA resistance
+      alleles are costly and fix under sustained clinical drug pressure,
+      which type strains in a culture collection never experienced. The
+      value is that "you never looked at rRNA" is no longer an open
+      question. Five of the eight drugs have now had their actual binding
+      site read directly, and the answer is the same as steps 9, 11, 12,
+      14, 15 and 16 from a sixth direction.
+
 ## Environment
 
 - miniforge + mamba, env `g2p`, Python 3.11; recreate with
