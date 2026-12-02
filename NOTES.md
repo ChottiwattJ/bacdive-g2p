@@ -660,6 +660,71 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
      attention model may do better, though nothing here suggests a large
      gain; PCA to 256 numbers loses 7% of the variance.
 
+12. **Is 0.40 MCC the models' limit or the data's? (2026-12-02)** Five
+   unrelated models all land at 0.38-0.41, so CJ asked which one it is.
+   `27_label_ceiling.py` measures it without training anything.
+   - **The labels are not the limit.** Two genomes with nearly the same
+     gene content (Pfam Jaccard < 0.02, 111 pairs) carry different labels
+     only 2.7% of the time; two strains of the same GTDB species disagree
+     1.6% over the 7 real antibiotics (368 pairs; 12% including O/129,
+     whose 317 same-species pairs disagree 24% - it is a vibriostatic
+     agent, not a clinical antibiotic). Reading that 1.6-2.7% as pure
+     measurement error implies about 1-4% noise per label and a ceiling
+     of **MCC 0.92-1.00** for a perfect model. Nothing like 0.40.
+   - **Disagreement rises steeply with distance**, to chance by the time
+     genomes are far apart:
+
+     | Pfam Jaccard distance | pairs | labels disagree |
+     |---|---|---|
+     | < 0.02 | 111 | 2.7% |
+     | 0.05-0.1 | 311 | 14.5% |
+     | 0.1-0.2 | 2,773 | 20.4% |
+     | 0.2-0.35 | 47,357 | 30.1% |
+     | > 0.5 | 1,623,126 | 47.6% (chance is 45%) |
+
+   - **Almost all of that agreement is genus-level.** Shuffling labels
+     among the strains of each genus and recomputing moves the near bins
+     by 1-2 points at most (2.7% -> 4.1%, 12.1% -> 14.9%), and the far
+     bins not at all. So in this dataset resistance behaves like a
+     property of the genus, which is the same conclusion steps 9 and 11
+     reached from the feature side.
+   - **Our models score like a genus lookup table.** Leave-one-out
+     majority vote within a group, pooled over the 8 drugs, over the
+     strains that have a same-group neighbour [95% bootstrap over groups]:
+
+     | group | strains | groups | MCC |
+     |---|---|---|---|
+     | order | 5,116 | 57 | 0.48 [0.39, 0.55] |
+     | family | 4,778 | 133 | 0.46 [0.39, 0.52] |
+     | genus | 3,412 | 267 | 0.49 [0.41, 0.55] |
+     | **GTDB species** | **372** | **102** | **0.70 [0.56, 0.82]** |
+
+     (Pooling across drugs inflates MCC by about 0.09 against the
+     per-drug mean we report elsewhere, so genus ~ 0.40 and species
+     ~ 0.58 on the per-drug scale.) Knowing the genus is worth about what
+     our best model scores. **Knowing the species is worth much more -
+     but only 5% of strains have another labelled strain of the same
+     species.**
+   - **So the binding constraint is sampling density, not labels and not
+     architecture.** ~550 strains per drug spread over 300+ genera leaves
+     roughly two strains per genus, and almost never two of a species.
+     The signal that exists below genus is real but we have too few
+     neighbours to learn it. Consistent with 22's distance table: test
+     genomes with a training genome within 0.15 score 0.41-0.45, those
+     beyond 0.6 score 0.15-0.24.
+   - Expected payoff, in order: (a) more labelled strains in species we
+     already have, which is the only change that moves the binding
+     constraint; (b) point-mutation features (gyrA, parC, rpsL, rrs, 23S)
+     - the one mechanism class our presence/absence features cannot see
+     at all; (c) model-side tuning, worth maybe 0.01-0.02.
+   - Caveats: the near-distance bins rest on few pairs (111 and 40);
+     the species-level 0.70 rests on 372 strains in 102 species and swings
+     from -0.06 to 1.00 per drug; near-identical genomes often come from
+     one study, so their labels may agree partly for that reason; the
+     lookup ladder is leave-one-out but in-sample in every other respect,
+     so it is an upper bound on what a lookup table of that resolution
+     delivers, not an achievable out-of-fold score.
+
 ## Environment
 
 - miniforge + mamba, env `g2p`, Python 3.11; recreate with
