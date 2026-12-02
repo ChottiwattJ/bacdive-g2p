@@ -1,0 +1,56 @@
+85 new genomes with a strain (0 unmatched)
+  dropped 2 already in the dataset under another strain (GCA_007988745, GCA_011684035) and 0 sharing a genome with another new strain -> 83 kept
+  data/dataset_antibiotic_ext.parquet: 5,370 -> 5,514 rows, 2,327 strains
+  data/dataset_antibiotic_ext_pooled.parquet: 13,643 -> 13,893 rows, 2,572 strains
+  results/splits_amr_ext.csv: 2,572 strains (2 with no phylum)
+
+$ src/07_pfam_matrix.py --genomes data/genomes_all --out data/ext
+2,571 genomes in manifest | 2,571 scanned | 0 not scanned yet (left out)
+  500/2,571
+  1,000/2,571
+  1,500/2,571
+  2,000/2,571
+  2,500/2,571
+
+matrix: 2,571 genomes x 28,060 families (9.7% filled)
+families per genome: median 2,774 (min 479, max 4,158)
+families in only 1 genome: 2,128 | in >= 1% of genomes: 15,239 | in every genome: 21
+multi-copy (some genome has >= 2 proteins): 17,348 families
+wrote data\ext\pfam_counts.parquet and data\ext\pfam_matrix.npz
+
+$ src/20_gtdb_distance.py --matrix data/pfam_ext_matrix.npz --out data/gtdb_distance_ext.npz
+bac120.tree.gz: 379,601 nodes, 189,801 species leaves
+ar53.tree.gz: 20,243 nodes, 10,122 species leaves
+
+2,493 of 2,571 genomes placed in the GTDB tree (78 not: not in GTDB, or species without a tree leaf); 2,174 distinct species leaves
+wrote data/gtdb_distance_ext.npz
+
+patristic distance between two of our genomes, by the deepest GTDB rank they share (median, 10th-90th pct):
+  same species      1,767 pairs   0.000 (0.000-0.000)
+  same genus       16,794 pairs   0.059 (0.013-0.156)
+  same family      63,041 pairs   0.137 (0.030-0.332)
+  same order      124,565 pairs   0.323 (0.202-0.554)
+  same class      436,716 pairs   0.634 (0.448-0.863)
+  same phylum     339,365 pairs   1.092 (0.953-1.236)
+  different phylum 2,027,583 pairs   1.521 (1.225-1.772)
+
+not placed: GCA_000277645, GCA_001274855, GCA_001313305, GCA_001313365, GCA_001313985, GCA_001435055, GCA_003024595, GCA_003426055, GCA_003444655, GCA_003973725, GCA_004010795, GCA_012450175, GCA_012494605, GCA_012501855, GCA_012504355 ...
+
+$ src/21_gtdb_splits.py --distance data/gtdb_distance_ext.npz --taxonomy results/splits_amr_ext.csv --labels data/dataset_antibiotic_ext.parquet --out results/splits_gtdb_ext.csv
+2,493 genomes placed in GTDB (78 left out)
+
+split      t  clusters  largest  fold sizes      min test-train distance
+d005    0.05     1,060       9%  [499 499 499 498 498]  0.050
+d015    0.15       381      13%  [499 499 499 498 498]  0.150
+d025    0.25       198      16%  [499 499 499 498 498]  0.255
+d040    0.40        80      23%  [566 482 482 482 481]  0.402
+
+wrote results/splits_gtdb_ext.csv (2,493 strains)
+
+folds with no resistant or no sensitive strain for a drug (MCC is undefined there):
+  d005: 0 of 40 drug-folds
+  d015: 0 of 40 drug-folds
+  d025: 0 of 40 drug-folds
+  d040: 0 of 40 drug-folds
+
+done - now run 16 on --features pfam_ext with --labels data/dataset_antibiotic_ext.parquet and --splits-file results/splits_gtdb_ext.csv

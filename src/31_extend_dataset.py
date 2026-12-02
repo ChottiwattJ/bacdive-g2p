@@ -63,6 +63,20 @@ def main():
     print(f"{len(extra):,} new genomes with a strain ({missing} unmatched)")
 
     base = pd.read_csv("data/genomes/manifest.csv")
+    # One accession must carry exactly one strain: the Pfam matrix is keyed by
+    # accession, so two strains on one genome would be identical feature rows
+    # (and 21's merge on accession would duplicate both). A few of 28's hits are
+    # assemblies BacDive already links to a different strain, or to each other.
+    extra["acc"] = extra.used.str.split(".").str[0]
+    taken = set(base.used.str.split(".").str[0])
+    clash = extra[extra.acc.isin(taken)]
+    extra = extra[~extra.acc.isin(taken)]
+    dup = extra[extra.duplicated("acc", keep=False)]
+    extra = extra.drop_duplicates("acc").drop(columns="acc").copy()
+    print(f"  dropped {len(clash)} already in the dataset under another strain"
+          f"{' (' + ', '.join(clash.acc) + ')' if len(clash) else ''}"
+          f" and {len(dup) - dup.acc.nunique() if len(dup) else 0} sharing a genome "
+          f"with another new strain -> {len(extra):,} kept")
     allman = Path("data/genomes_all")
     allman.mkdir(exist_ok=True)
     pd.concat([base, extra[base.columns]], ignore_index=True).to_csv(

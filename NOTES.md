@@ -852,6 +852,56 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
      Pfam columns is a weak way to give a network a feature, so the null
      is about the information, not the architecture.
 
+16. **The extended dataset (2026-12-02): the density prediction, tested
+    and confirmed.** Step 13 found genomes for 86 of the 3,626 strains
+    BacDive links none to. This folds them in and asks whether more data
+    helps, which is the one lever step 12 said was real.
+    - `31_extend_dataset.py` builds an `*_ext` copy of every table the
+      models need, so nothing committed is overwritten: manifest, both
+      label tables, the taxonomy table for 21, the Pfam matrix (via 07),
+      the GTDB distances (via 20) and the splits (via 21).
+    - **2 of the 85 downloaded genomes were already in the dataset under
+      a different BacDive strain** (GCA_007988745 under 13050 as well as
+      174334; GCA_011684035 under 13581 as well as 24476). One accession
+      cannot carry two strains here: the Pfam matrix is keyed by genome,
+      so the two strains would be identical feature rows, and 21's merge
+      on accession duplicates both - which is how it surfaced, as
+      `Index contains duplicate entries` from 16's pivot. 31 now drops
+      any new genome already used, and any two new strains sharing one.
+      83 kept.
+    - Scale of the change: 2,410 -> 2,493 strains on the splits (+3.4%),
+      5,269 -> 5,413 scored test predictions (+2.7%), 144 more labels on
+      the 8 drugs.
+    - Result (`32_compare_extended.py`, same network, each dataset on its
+      own GTDB splits, so the test genomes are not identical):
+
+      | split | current | extended | diff |
+      |---|---|---|---|
+      | t > 0.05 | 0.397 | 0.389 | -0.008 |
+      | t > 0.15 | 0.360 | 0.374 | +0.014 |
+      | t > 0.25 | 0.346 | 0.356 | +0.010 |
+      | t > 0.40 | 0.299 | 0.289 | -0.010 |
+
+      Mean +0.001 with the sign flipping between splits: fold noise, no
+      gain. Per drug the same, +0.020 (chloramphenicol) to -0.013
+      (0129, erythromycin).
+    - **Why, measured rather than asserted.** Step 12's binding quantity
+      is per-drug species coverage: the share of labelled strains that
+      have a same-species neighbour *labelled for the same drug*. It went
+      from **5.3% to 5.7%**. 48 of the 83 new strains landed in a species
+      we already had; the other 35 founded new singletons. So the lever
+      moved 0.4 points and MCC moved 0.001. That is the ceiling analysis
+      making a quantitative prediction and the prediction holding, which
+      is stronger evidence for the diagnosis than another null model
+      would have been.
+    - What it would take: coverage is 1.2% (streptomycin) to 17.6%
+      (0129). Getting the low drugs to where 0129 already is needs
+      thousands of non-type strains, not eighty-three - and step 13
+      established that for these particular strains they do not exist.
+      The remaining routes are other label sources (clinical AMR
+      collections with many strains per species) or other phenotypes
+      (the metabolite arm, parked).
+
 ## Environment
 
 - miniforge + mamba, env `g2p`, Python 3.11; recreate with

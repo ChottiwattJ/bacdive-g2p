@@ -1,0 +1,26 @@
+D:\GitRepository\bacdive-g2p\src\16_multitask_nn.py:220: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  Yt = torch.from_numpy(Y).to(DEV)
+pfam_ext: 15,218 features | 2,466 strains | 63 drugs | 12,672 labels | device cuda
+  fold_d005 fold 0 done (3 s) | best epoch of the last networks: [6, 5, 4, 2, 6]
+  fold_d005 fold 1 done (6 s) | best epoch of the last networks: [9, 8, 5, 6, 5]
+  fold_d005 fold 2 done (9 s) | best epoch of the last networks: [5, 3, 6, 12, 7]
+  fold_d005 fold 3 done (11 s) | best epoch of the last networks: [5, 9, 6, 6, 6]
+  fold_d005 fold 4 done (14 s) | best epoch of the last networks: [9, 5, 6, 7, 3]
+  fold_d015 fold 0 done (17 s) | best epoch of the last networks: [7, 12, 11, 13, 6]
+  fold_d015 fold 1 done (19 s) | best epoch of the last networks: [11, 5, 6, 7, 4]
+  fold_d015 fold 2 done (22 s) | best epoch of the last networks: [7, 15, 9, 4, 5]
+  fold_d015 fold 3 done (25 s) | best epoch of the last networks: [6, 10, 4, 6, 6]
+  fold_d015 fold 4 done (27 s) | best epoch of the last networks: [5, 5, 8, 2, 8]
+  fold_d025 fold 0 done (30 s) | best epoch of the last networks: [9, 4, 10, 9, 7]
+  fold_d025 fold 1 done (33 s) | best epoch of the last networks: [10, 9, 2, 15, 5]
+  fold_d025 fold 2 done (35 s) | best epoch of the last networks: [2, 5, 2, 10, 12]
+  fold_d025 fold 3 done (38 s) | best epoch of the last networks: [4, 2, 8, 7, 6]
+  fold_d025 fold 4 done (41 s) | best epoch of the last networks: [7, 5, 7, 16, 14]
+  fold_d040 fold 0 done (44 s) | best epoch of the last networks: [15, 4, 6, 5, 13]
+  fold_d040 fold 1 done (46 s) | best epoch of the last networks: [7, 5, 13, 10, 7]
+  fold_d040 fold 2 done (49 s) | best epoch of the last networks: [7, 12, 2, 7, 9]
+  fold_d040 fold 3 done (51 s) | best epoch of the last networks: [2, 8, 6, 8, 6]
+  fold_d040 fold 4 done (54 s) | best epoch of the last networks: [13, 8, 10, 8, 9]
+best epoch over all 100 networks: median 7, range 2-16
+
+wrote results/baseline_mtl_all_pfam_ext_amr_all30_gtdbext.csv, ..._folds.csv and data/oof_mtl_all_pfam_ext_amr_all30_gtdbext.parquet (54 s); comparison is in 22 for these splits

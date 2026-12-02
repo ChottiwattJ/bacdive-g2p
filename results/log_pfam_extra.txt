@@ -1,0 +1,13 @@
+85 genomes in manifest | 2 done | 83 to process | 10 threads
+loaded 53,275 Pfam HMMs in 40 s
+       8/83 genomes | proteins 34,293, scanned 27,493 (19.8% deduplicated) | 42 s/genome | ~0.9 h left
+      16/83 genomes | proteins 71,548, scanned 46,833 (34.5% deduplicated) | 36 s/genome | ~0.7 h left
+      24/83 genomes | proteins 96,606, scanned 68,376 (29.2% deduplicated) | 35 s/genome | ~0.6 h left
+      32/83 genomes | proteins 129,533, scanned 92,746 (28.4% deduplicated) | 35 s/genome | ~0.5 h left
+      40/83 genomes | proteins 161,499, scanned 120,379 (25.5% deduplicated) | 36 s/genome | ~0.4 h left
+      48/83 genomes | proteins 191,077, scanned 145,803 (23.7% deduplicated) | 36 s/genome | ~0.4 h left
+      56/83 genomes | proteins 231,289, scanned 181,281 (21.6% deduplicated) | 39 s/genome | ~0.3 h left
+      64/83 genomes | proteins 254,575, scanned 204,436 (19.7% deduplicated) | 39 s/genome | ~0.2 h left
+      72/83 genomes | proteins 286,590, scanned 217,622 (24.1% deduplicated) | 37 s/genome | ~0.1 h left
+      80/83 genomes | proteins 319,628, scanned 228,640 (28.5% deduplicated) | 35 s/genome | ~0.0 h left
+      83/83 genomes | proteins 333,990, scanned 231,908 (30.6% deduplicated) | 34 s/genome | ~0.0 h left
