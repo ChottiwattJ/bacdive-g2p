@@ -20,6 +20,8 @@ Models, all on the same strains and folds (settings as in 09/12/16):
 - esm_network  the same network on ESM-2 k=20,000 cluster presence
 - pfam_esm     average of the two networks' probabilities, P > 0.5 (what
                predict.py --esm does)
+- attn         attention network on every protein's ESM-2 fingerprint, no
+               k-means (25), P > 0.5
 
 Scores: per drug, MCC of the out-of-fold predictions (all 5 folds
 together), then the plain mean over the 8 drugs. "best_tax" takes, per
@@ -52,7 +54,8 @@ base = importlib.import_module("09_baseline_pfam")
 SPLITS = ["d005", "d015", "d025", "d040"]
 T = {"d005": 0.05, "d015": 0.15, "d025": 0.25, "d040": 0.40}
 TAX = ["taxonomy", "tax_logreg", "tax_forest"]
-MODELS = [*TAX, "tree_knn", "pfam_logreg", "network", "esm_network", "pfam_esm"]
+MODELS = [*TAX, "tree_knn", "pfam_logreg", "network", "esm_network", "pfam_esm", "attn"]
+NETS = ["network", "esm_network", "pfam_esm", "attn"]
 K, B = 10, 1000
 
 
@@ -85,10 +88,13 @@ def main():
     key = ["bacdive_id", "drug", "split"]
     net = pd.read_parquet("data/oof_mtl_all_pfam_amr_all30_gtdb.parquet")[[*key, "prob"]].merge(
         pd.read_parquet("data/oof_mtl_all_esm_k20000_amr_all30_gtdb.parquet")[[*key, "prob"]],
-        on=key, suffixes=("", "_esm"), validate="one_to_one")
+        on=key, suffixes=("", "_esm"), validate="one_to_one").merge(
+        pd.read_parquet("data/oof_attn_esm_amr_all30_gtdb.parquet")[[*key, "prob"]]
+        .rename(columns={"prob": "prob_attn"}), on=key, validate="one_to_one")
     net["network"] = (net.prob > 0.5).astype(int)
     net["esm_network"] = (net.prob_esm > 0.5).astype(int)
     net["pfam_esm"] = ((net.prob + net.prob_esm) / 2 > 0.5).astype(int)
+    net["attn"] = (net.prob_attn > 0.5).astype(int)
     net["split"] = net.split.str.replace("fold_", "", regex=False)
 
     rows = []
@@ -123,7 +129,7 @@ def main():
                     "nearest": near, **pred}))
         print(f"  {drug[:30]:30s} done", flush=True)
     d = pd.concat(rows, ignore_index=True).merge(
-        net[[*key, "network", "esm_network", "pfam_esm"]], on=key)
+        net[[*key, *NETS]], on=key)
     d.to_parquet("data/oof_gtdb_eval.parquet", index=False)
     drugs = sorted(d.drug.unique())
     print(f"{len(d):,} out-of-fold predictions, all {len(MODELS)} models", flush=True)
@@ -169,7 +175,7 @@ def main():
                             "lo": np.quantile(v, .025), "hi": np.quantile(v, .975)})
         summary.append({"split": s, "t": T[s], "model": "best_tax", "mcc": best_full,
                         "lo": np.quantile(best_b, .025), "hi": np.quantile(best_b, .975)})
-        for mdl in ["network", "esm_network", "pfam_esm"]:
+        for mdl in NETS:
             diff = M[:, :, cols.index(mdl)].mean(1) - best_b
             summary.append({"split": s, "t": T[s], "model": f"{mdl}_minus_best_tax",
                             "mcc": full[:, cols.index(mdl)].mean() - best_full,
@@ -182,18 +188,17 @@ def main():
         lambda r: f"{r.mcc:+.2f} [{r.lo:+.2f},{r.hi:+.2f}]"
         if r.model.endswith("_minus_best_tax") else f"{r.mcc:.2f} [{r.lo:.2f},{r.hi:.2f}]",
         axis=1))
-    order = [*MODELS, "best_tax", "network_minus_best_tax", "esm_network_minus_best_tax",
-             "pfam_esm_minus_best_tax"]
+    order = [*MODELS, "best_tax", *[f"{m}_minus_best_tax" for m in NETS]]
     tab = show.pivot(index="model", columns="split", values="cell").reindex(order)[SPLITS]
     tab.columns = [f"t>{T[s]:.2f}" for s in SPLITS]
     print("\nmean MCC over the 8 drugs [95% cluster-bootstrap interval]; every test "
           "genome is more than t from all training genomes on the GTDB tree:\n")
     print(tab.to_string())
 
-    print("\nper drug: networks vs best taxonomy reference (diff = Pfam network, diff_pe = Pfam + ESM-2)")
-    pd_ = piv[["best_tax", "network", "pfam_esm"]].round(2)
+    print("\nper drug: networks vs best taxonomy reference (diff = Pfam network, diff_attn = attention)")
+    pd_ = piv[["best_tax", "network", "attn"]].round(2)
     pd_["diff"] = (piv.network - piv.best_tax).round(2)
-    pd_["diff_pe"] = (piv.pfam_esm - piv.best_tax).round(2)
+    pd_["diff_attn"] = (piv.attn - piv.best_tax).round(2)
     w = pd_.unstack("split").swaplevel(axis=1)[SPLITS]
     w.index = [i[:15] for i in w.index]
     print(w.to_string())

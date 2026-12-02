@@ -611,6 +611,55 @@ Compute: CJ's PC only (no RCAC). AMR arm first, metabolite arm as extension.
      genomes are excluded, so numbers are not directly comparable with the
      rank-based splits.
 
+11. **Attention network on ESM-2 (2026-12-02): reading every protein.**
+   The k-means step in 14 throws away which protein is which and how
+   strongly it resembles anything. An attention network (gated attention
+   multiple-instance learning, Ilse et al. 2018) instead reads every
+   protein of a genome and learns, per drug, how much weight each one gets.
+   - `24_esm_pca.py`: 1,280 → 256 numbers per protein by PCA (fitted on 1M
+     proteins, no labels; keeps 93.3% of the variance, reconstruction
+     cosine 0.996), so all 9.36M proteins fit on the GPU (4.8 GB).
+   - `25_attention_mil.py`: protein → 128 hidden → one attention head per
+     drug (63, multi-task as in 16) → weighted average of proteins →
+     P(resistant). Same labels, strains, splits and folds as 16 on the
+     GTDB splits; 5 seeds per fold averaged; group hold-out for early
+     stopping. Settings were fixed before seeing results, except that one
+     timing fold's test score was printed while checking speed. 100
+     networks in 1.6 h (GPU throttled to ~50% with `gpu_throttle.py`, max
+     73 °C, 2 heat pauses). `--final` trains 5 seeds on all strains and
+     saves the 20 most-attended proteins per genome per drug.
+   - Result (22, mean MCC over the 8 drugs):
+
+     | | t > 0.05 | t > 0.15 | t > 0.25 | t > 0.40 |
+     |---|---|---|---|---|
+     | Attention network | 0.38 | 0.32 | 0.28 | 0.25 |
+     | Best taxonomy reference | 0.38 | 0.32 | 0.29 | 0.26 |
+     | Attention − best taxonomy | −0.00 [−0.03, +0.03] | +0.00 [−0.05, +0.05] | −0.01 [−0.07, +0.05] | −0.01 [−0.05, +0.04] |
+     | Pfam network (for reference) | 0.40 | 0.36 | 0.35 | 0.30 |
+
+     **The attention network ties taxonomy at every distance and is below
+     the Pfam network** (and below the simpler ESM-2 clusters network up to
+     family distance). Reading every protein did not help.
+   - What it attends to (`26_attention_interpret.py`, in-sample on the
+     `--final` models): **never known resistance genes.** For every drug
+     the most-attended protein / top 5 / top 20 is an AMRFinderPlus AMR
+     gene in ≤ 0.8% of genomes, at or below chance; a gene of the drug's
+     own class is in the top 5 for 0% of the resistant carriers. Instead
+     the top proteins are outer-membrane systems (TonB-dependent receptors,
+     SusD/RagB: the Bacteroidetes nutrient-uptake machinery), flagellar
+     parts and transposases. Some of this follows the label through
+     lineage: in gentamicin-resistant genomes SusD/TonB proteins are in the
+     top 5 2–6× more often than in susceptible ones (Bacteroidetes, often
+     intrinsically aminoglycoside-resistant), and RND efflux pumps are
+     favoured in chloramphenicol-resistant genomes (0.20–0.24 vs 0.09–0.14).
+     The same genome shares 43% of its top-5 proteins across drugs. So the
+     network mostly recognises *what kind of bacterium* a genome is, which
+     is why it scores like taxonomy. Same conclusion as step 9 for Pfam.
+   - Caveats: attention weight ≠ mechanism; the interpretation is
+     in-sample; one fixed setting was tried (no tuning), so a better-tuned
+     attention model may do better, though nothing here suggests a large
+     gain; PCA to 256 numbers loses 7% of the variance.
+
 ## Environment
 
 - miniforge + mamba, env `g2p`, Python 3.11; recreate with

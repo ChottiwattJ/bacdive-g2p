@@ -1,0 +1,8 @@
+fit on 1,000,000 proteins (15 s): top 256 components keep 93.3% of the variance (top 10: 61.3%)
+  projected 200,000 / 9,363,100 (16 s)
+  projected 2,200,000 / 9,363,100 (21 s)
+  projected 4,200,000 / 9,363,100 (27 s)
+  projected 6,200,000 / 9,363,100 (32 s)
+  projected 8,200,000 / 9,363,100 (40 s)
+check: reconstructed vs original fingerprint, mean cosine 0.9962
+wrote data\esm\esm2_t33_650M_UR50D/emb_pca256.f16 and pca256.npz (45 s) | GPU busy 0.1 min, rested 0.1 min, heat pauses 0 (0.0 min), max core temp seen 37 C

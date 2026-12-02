@@ -6,8 +6,7 @@ Standalone HTML with an inline SVG (no plotting library needed): one line
 per model, 95% cluster-bootstrap bands for the network and the best
 taxonomy reference, direct labels, hover tooltips on every point, light
 and dark themes, and the numbers in a table underneath. Palette: the
-validated default categorical slots 1-5 (blue, orange, aqua, yellow,
-magenta).
+validated default categorical slots 1-4 (blue, orange, aqua, yellow).
 """
 
 from __future__ import annotations
@@ -19,13 +18,15 @@ import pandas as pd
 SERIES = [  # model, label, light, dark, band?
     ("network", "Pfam network", "#257de0", "#338ced", True),
     ("best_tax", "Best taxonomy reference", "#f47230", "#e76624", True),
-    ("tree_knn", "Nearest relatives on GTDB tree", "#00b894", "#00a888", False),
-    ("pfam_logreg", "Pfam logistic regression", "#f2a600", "#d28e05", False),
-    ("pfam_esm", "Pfam + ESM-2 networks", "#ee7fac", "#e24d8b", False),
+    ("attn", "ESM-2 attention network", "#00b894", "#00a888", False),
 ]
-TABLE_ONLY = [  # rows in the table, no line (keeps the chart readable)
-    ("esm_network", "ESM-2 network alone"),
+TABLE_ONLY = [  # rows in the table, no line (crossing lines: 3 hues is the all-pairs colour-blind cap)
+    ("esm_network", "ESM-2 clusters network"),
+    ("pfam_esm", "Pfam + ESM-2 networks (average)"),
+    ("pfam_logreg", "Pfam logistic regression"),
+    ("tree_knn", "Nearest relatives on GTDB tree"),
     ("network_minus_best_tax", "Pfam network − best taxonomy"),
+    ("attn_minus_best_tax", "Attention − best taxonomy"),
     ("pfam_esm_minus_best_tax", "Pfam + ESM-2 − best taxonomy"),
 ]
 XLAB = {"d005": ["t > 0.05", "≈ genus"], "d015": ["t > 0.15", "≈ family"],
@@ -125,10 +126,10 @@ th, td {{ text-align:left; padding:6px 8px; border-bottom:1px solid var(--grid);
 {css_series}
 </style></head>
 <body><main>
-<h1>Genome model vs relatedness, as test genomes get further from training</h1>
+<h1>Genome models vs relatedness, as test genomes get further from training</h1>
 <p>Every test genome is more than t from every training genome on the GTDB tree. Shaded: 95% cluster-bootstrap interval. Hover a point for its value.</p>
 <div class="legend">{legend}</div>
-<svg viewBox="0 0 {W} {H}" role="img" aria-label="Line chart of mean MCC at four distance thresholds for five models; values in the table below">
+<svg viewBox="0 0 {W} {H}" role="img" aria-label="Line chart of mean MCC at four distance thresholds for three models; values in the table below">
 {''.join(parts)}
 </svg>
 <div class="scroll"><table><caption style="text-align:left;color:var(--ink2);padding-bottom:4px">Mean MCC over the 8 drugs [95% interval]</caption>

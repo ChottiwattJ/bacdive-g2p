@@ -1,0 +1,10 @@
+loaded 9,363,100 protein fingerprints x 256 to the GPU (2 s, 4.8 GB)
+D:\GitRepository\bacdive-g2p\src\25_attention_mil.py:226: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  bags = Bags(E, torch.as_tensor(gm.uidx.to_numpy(), device=DEV),
+2,383 strains | 63 drugs (8 scored) | 12,430 labels | proteins per genome median 3905, max 12900
+  final seed 0 done (97 s, best epoch 36)
+  final seed 1 done (150 s, best epoch 17)
+  final seed 2 done (218 s, best epoch 23)
+  final seed 3 done (270 s, best epoch 15)
+  final seed 4 done (339 s, best epoch 30)
+wrote data/attn_top.parquet and data/models/attn_esm_seed*.pt (341 s) | GPU busy 2.6 min, rested 2.6 min, heat pauses 0 (0.0 min), max core temp seen 71 C

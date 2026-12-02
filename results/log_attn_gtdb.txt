@@ -1,0 +1,135 @@
+loaded 9,363,100 protein fingerprints x 256 to the GPU (2 s, 4.8 GB)
+D:\GitRepository\bacdive-g2p\src\25_attention_mil.py:226: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  bags = Bags(E, torch.as_tensor(gm.uidx.to_numpy(), device=DEV),
+2,383 strains | 63 drugs (8 scored) | 12,430 labels | proteins per genome median 3905, max 12900
+    fold_d005 fold 0 seed 0: best epoch 37 (81 s)
+    fold_d005 fold 0 seed 1: best epoch 43 (85 s)
+    fold_d005 fold 0 seed 2: best epoch 44 (95 s)
+    fold_d005 fold 0 seed 3: best epoch 28 (63 s)
+    fold_d005 fold 0 seed 4: best epoch 64 (119 s)
+  fold_d005 fold 0 done (444 s) | GPU busy 3.4 min, rested 3.4 min, heat pauses 0 (0.0 min), max core temp seen 67 C
+    fold_d005 fold 1 seed 0: best epoch 44 (83 s)
+    fold_d005 fold 1 seed 1: best epoch 19 (44 s)
+    fold_d005 fold 1 seed 2: best epoch 33 (65 s)
+    fold_d005 fold 1 seed 3: best epoch 50 (96 s)
+    fold_d005 fold 1 seed 4: best epoch 28 (58 s)
+  fold_d005 fold 1 done (790 s) | GPU busy 6.1 min, rested 6.1 min, heat pauses 0 (0.0 min), max core temp seen 69 C
+    fold_d005 fold 2 seed 0: best epoch 44 (89 s)
+    fold_d005 fold 2 seed 1: best epoch 18 (45 s)
+    fold_d005 fold 2 seed 2: best epoch 26 (58 s)
+    fold_d005 fold 2 seed 3: best epoch 23 (54 s)
+    fold_d005 fold 2 seed 4: best epoch 24 (55 s)
+  fold_d005 fold 2 done (1091 s) | GPU busy 8.5 min, rested 8.5 min, heat pauses 0 (0.0 min), max core temp seen 70 C
+    fold_d005 fold 3 seed 0: best epoch 35 (69 s)
+    fold_d005 fold 3 seed 1: best epoch 67 (108 s)
+    fold_d005 fold 3 seed 2: best epoch 24 (51 s)
+    fold_d005 fold 3 seed 3: best epoch 33 (65 s)
+    fold_d005 fold 3 seed 4: best epoch 58 (94 s)
+  fold_d005 fold 3 done (1477 s) | GPU busy 11.5 min, rested 11.5 min, heat pauses 0 (0.0 min), max core temp seen 70 C
+    fold_d005 fold 4 seed 0: best epoch 24 (55 s)
+    fold_d005 fold 4 seed 1: best epoch 61 (108 s)
+    fold_d005 fold 4 seed 2: best epoch 22 (51 s)
+    fold_d005 fold 4 seed 3: best epoch 35 (72 s)
+    fold_d005 fold 4 seed 4: best epoch 75 (124 s)
+  fold_d005 fold 4 done (1888 s) | GPU busy 14.7 min, rested 14.7 min, heat pauses 0 (0.0 min), max core temp seen 70 C
+    fold_d015 fold 0 seed 0: best epoch 39 (79 s)
+    fold_d015 fold 0 seed 1: best epoch 10 (32 s)
+    fold_d015 fold 0 seed 2: best epoch 47 (85 s)
+    fold_d015 fold 0 seed 3: best epoch 22 (50 s)
+    fold_d015 fold 0 seed 4: best epoch 28 (64 s)
+  fold_d015 fold 0 done (2199 s) | GPU busy 17.1 min, rested 17.1 min, heat pauses 0 (0.0 min), max core temp seen 70 C
+    fold_d015 fold 1 seed 0: best epoch 21 (46 s)
+    fold_d015 fold 1 seed 1: best epoch 31 (57 s)
+    fold_d015 fold 1 seed 2: best epoch 16 (40 s)
+    fold_d015 fold 1 seed 3: best epoch 21 (49 s)
+    fold_d015 fold 1 seed 4: best epoch 30 (56 s)
+  fold_d015 fold 1 done (2446 s) | GPU busy 19.0 min, rested 19.0 min, heat pauses 0 (0.0 min), max core temp seen 71 C
+    fold_d015 fold 2 seed 0: best epoch 23 (53 s)
+    fold_d015 fold 2 seed 1: best epoch 25 (58 s)
+    fold_d015 fold 2 seed 2: best epoch 23 (53 s)
+    fold_d015 fold 2 seed 3: best epoch 25 (60 s)
+    fold_d015 fold 2 seed 4: best epoch 22 (55 s)
+  fold_d015 fold 2 done (2725 s) | GPU busy 21.2 min, rested 21.2 min, heat pauses 0 (0.0 min), max core temp seen 71 C
+    fold_d015 fold 3 seed 0: best epoch 40 (65 s)
+    [throttle] GPU 72 C > 72 C: pausing until < 65 C
+    fold_d015 fold 3 seed 1: best epoch 42 (84 s)
+    fold_d015 fold 3 seed 2: best epoch 24 (50 s)
+    fold_d015 fold 3 seed 3: best epoch 29 (62 s)
+    fold_d015 fold 3 seed 4: best epoch 18 (44 s)
+  fold_d015 fold 3 done (3031 s) | GPU busy 23.5 min, rested 23.5 min, heat pauses 1 (0.2 min), max core temp seen 72 C
+    fold_d015 fold 4 seed 0: best epoch 67 (113 s)
+    fold_d015 fold 4 seed 1: best epoch 18 (48 s)
+    fold_d015 fold 4 seed 2: best epoch 27 (59 s)
+    fold_d015 fold 4 seed 3: best epoch 10 (35 s)
+    fold_d015 fold 4 seed 4: best epoch 37 (76 s)
+  fold_d015 fold 4 done (3362 s) | GPU busy 26.1 min, rested 26.1 min, heat pauses 1 (0.2 min), max core temp seen 72 C
+    fold_d025 fold 0 seed 0: best epoch 25 (60 s)
+    fold_d025 fold 0 seed 1: best epoch 17 (43 s)
+    fold_d025 fold 0 seed 2: best epoch 17 (36 s)
+    fold_d025 fold 0 seed 3: best epoch 22 (49 s)
+    fold_d025 fold 0 seed 4: best epoch 18 (44 s)
+  fold_d025 fold 0 done (3594 s) | GPU busy 27.9 min, rested 27.9 min, heat pauses 1 (0.2 min), max core temp seen 72 C
+    fold_d025 fold 1 seed 0: best epoch 32 (65 s)
+    fold_d025 fold 1 seed 1: best epoch 10 (35 s)
+    fold_d025 fold 1 seed 2: best epoch 25 (53 s)
+    fold_d025 fold 1 seed 3: best epoch 7 (29 s)
+    fold_d025 fold 1 seed 4: best epoch 10 (33 s)
+  fold_d025 fold 1 done (3810 s) | GPU busy 29.6 min, rested 29.6 min, heat pauses 1 (0.2 min), max core temp seen 72 C
+    fold_d025 fold 2 seed 0: best epoch 37 (74 s)
+    fold_d025 fold 2 seed 1: best epoch 13 (38 s)
+    fold_d025 fold 2 seed 2: best epoch 14 (41 s)
+    fold_d025 fold 2 seed 3: best epoch 31 (57 s)
+    fold_d025 fold 2 seed 4: best epoch 12 (35 s)
+  fold_d025 fold 2 done (4056 s) | GPU busy 31.5 min, rested 31.5 min, heat pauses 1 (0.2 min), max core temp seen 72 C
+    fold_d025 fold 3 seed 0: best epoch 11 (37 s)
+    fold_d025 fold 3 seed 1: best epoch 21 (53 s)
+    fold_d025 fold 3 seed 2: best epoch 26 (56 s)
+    [throttle] GPU 73 C > 72 C: pausing until < 65 C
+    fold_d025 fold 3 seed 3: best epoch 36 (72 s)
+    fold_d025 fold 3 seed 4: best epoch 14 (41 s)
+  fold_d025 fold 3 done (4315 s) | GPU busy 33.4 min, rested 33.4 min, heat pauses 2 (0.3 min), max core temp seen 73 C
+    fold_d025 fold 4 seed 0: best epoch 16 (44 s)
+    fold_d025 fold 4 seed 1: best epoch 19 (46 s)
+    fold_d025 fold 4 seed 2: best epoch 10 (29 s)
+    fold_d025 fold 4 seed 3: best epoch 23 (55 s)
+    fold_d025 fold 4 seed 4: best epoch 14 (39 s)
+  fold_d025 fold 4 done (4528 s) | GPU busy 35.1 min, rested 35.1 min, heat pauses 2 (0.3 min), max core temp seen 73 C
+    fold_d040 fold 0 seed 0: best epoch 27 (52 s)
+    fold_d040 fold 0 seed 1: best epoch 16 (38 s)
+    fold_d040 fold 0 seed 2: best epoch 35 (69 s)
+    fold_d040 fold 0 seed 3: best epoch 26 (60 s)
+    fold_d040 fold 0 seed 4: best epoch 27 (63 s)
+  fold_d040 fold 0 done (4810 s) | GPU busy 37.3 min, rested 37.3 min, heat pauses 2 (0.3 min), max core temp seen 73 C
+    fold_d040 fold 1 seed 0: best epoch 20 (52 s)
+    fold_d040 fold 1 seed 1: best epoch 7 (31 s)
+    fold_d040 fold 1 seed 2: best epoch 21 (42 s)
+    fold_d040 fold 1 seed 3: best epoch 33 (68 s)
+    fold_d040 fold 1 seed 4: best epoch 22 (56 s)
+  fold_d040 fold 1 done (5059 s) | GPU busy 39.2 min, rested 39.2 min, heat pauses 2 (0.3 min), max core temp seen 73 C
+    fold_d040 fold 2 seed 0: best epoch 55 (107 s)
+    fold_d040 fold 2 seed 1: best epoch 14 (39 s)
+    fold_d040 fold 2 seed 2: best epoch 22 (50 s)
+    fold_d040 fold 2 seed 3: best epoch 38 (61 s)
+    fold_d040 fold 2 seed 4: best epoch 13 (38 s)
+  fold_d040 fold 2 done (5354 s) | GPU busy 41.6 min, rested 41.6 min, heat pauses 2 (0.3 min), max core temp seen 73 C
+    fold_d040 fold 3 seed 0: best epoch 16 (39 s)
+    fold_d040 fold 3 seed 1: best epoch 14 (21 s)
+    fold_d040 fold 3 seed 2: best epoch 27 (64 s)
+    fold_d040 fold 3 seed 3: best epoch 25 (55 s)
+    fold_d040 fold 3 seed 4: best epoch 17 (39 s)
+  fold_d040 fold 3 done (5572 s) | GPU busy 43.2 min, rested 43.2 min, heat pauses 2 (0.3 min), max core temp seen 73 C
+    fold_d040 fold 4 seed 0: best epoch 10 (33 s)
+    fold_d040 fold 4 seed 1: best epoch 33 (57 s)
+    fold_d040 fold 4 seed 2: best epoch 25 (57 s)
+    fold_d040 fold 4 seed 3: best epoch 13 (38 s)
+    fold_d040 fold 4 seed 4: best epoch 9 (31 s)
+  fold_d040 fold 4 done (5788 s) | GPU busy 44.9 min, rested 44.9 min, heat pauses 2 (0.3 min), max core temp seen 73 C
+
+mean MCC over the 8 drugs (pooled out-of-fold):
+split
+d005    0.377
+d015    0.321
+d025    0.281
+d040    0.252
+best epoch over 100 networks: median 24, range 7-75
+wrote results/baseline_attn_esm_amr_all30_gtdb.csv and data/oof_attn_esm_amr_all30_gtdb.parquet (5788 s) | GPU busy 44.9 min, rested 44.9 min, heat pauses 2 (0.3 min), max core temp seen 73 C
